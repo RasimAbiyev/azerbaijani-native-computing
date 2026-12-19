@@ -122,3 +122,132 @@ Pending research.
 ## 10. References
 
 All references must be verifiable and accurately attributed.
+
+# Initial Prior-Art Findings
+**Research date:** 2026-12-19
+
+## AZERLANG
+
+### 1. AzLang
+Repository:
+https://github.com/AzLangProgramingLanguage/AzLang
+
+Description:
+An Azerbaijani-syntax programming language project.
+
+Reported components:
+- AST
+- Transpiler
+- Validator
+- Core components
+
+Status:
+Direct prior art. Full source-code and implementation analysis required.
+
+### 2. Azedev AzLang
+Website:
+https://www.azedev.com/
+
+Description:
+A minimal programming language listed as a beta product.
+
+Status:
+Direct prior art. Compiler architecture and language specification
+require further investigation.
+
+### 3. WorldLang
+Repository:
+https://github.com/ZiadRabea/WorldLang
+
+Description:
+A multilingual programming language interpreter supporting
+31 natural languages, including Azerbaijani.
+
+Status:
+Relevant multilingual programming prior art.
+
+## AZERLM
+
+### 1. Khazri 3
+Model:
+https://huggingface.co/Yusiko/khazri-3
+
+Reported characteristics:
+- Approximately 1 billion parameters.
+- Trained from scratch.
+- Azerbaijani, English, Russian and Turkish.
+- Dedicated tokenizer.
+
+Status:
+Direct prior art for Azerbaijani-focused foundation models.
+
+### 2. Prometheus
+Website:
+https://llm.az/prometheus/
+
+Description:
+A model marketed as natively built for Azerbaijani.
+
+Status:
+Direct prior art. Independent technical verification required.
+
+### 3. SIBA Meristem 1.0
+Model:
+https://huggingface.co/aghasalim/siba-meristem-1.0
+
+Description:
+A multilingual model adapter based on Qwen.
+
+Status:
+Relevant prior art for Azerbaijani multilingual model adaptation.
+
+### 4. Open Foundation Models for Azerbaijani Language
+
+Publication:
+https://aclanthology.org/2024.sigturk-1.2/
+
+Authors:
+Jafar Isbarov, Kavsar Huseynova, Elvin Mammadov,
+Mammad Hajili and Duygu Ataman.
+
+Year: 2024
+
+Contributions:
+- Azerbaijani text corpus.
+- Encoder-only language models.
+- Evaluation datasets.
+- Comparative model evaluation.
+
+Status:
+Established academic prior art.
+
+### 5. Azercell and AWS
+
+Publication:
+https://aws.amazon.com/blogs/machine-learning/training-azerbaijani-language-models-on-amazon-sagemaker-ai/
+
+Date: 2026-05-28
+
+Reported contributions:
+- Custom Azerbaijani tokenizer.
+- Continued pretraining.
+- LoRA fine-tuning.
+- Token efficiency improvements.
+
+Status:
+Relevant industrial prior art.
+
+## Preliminary Research Assessment
+
+The existence of Azerbaijani-syntax programming languages and
+Azerbaijani-focused foundation models is established.
+
+Therefore, ANC must not claim originality based solely on
+creating either component.
+
+The potential research contribution may instead concern
+their formal integration, linguistic architecture,
+compiler semantics, and verifiable execution.
+
+Further investigation is required before any novelty claim.
+
