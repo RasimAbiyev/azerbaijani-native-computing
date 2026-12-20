@@ -1,7 +1,7 @@
 {
   "dataset_id": "AZERLANG-GRAMMAR-VALIDATION-001",
   "title": "AZERLANG Preliminary Grammar Validation Corpus",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "created": "2026-12-20",
   "project": "ANC",
   "component": "AZERLANG",
@@ -26,10 +26,10 @@
     "rationale": "Reason and limitation."
   },
   "summary": {
-    "total_cases": 75,
+    "total_cases": 78,
     "categories": {
-      "accept_or_semantic_warning": 39,
-      "reject": 27,
+      "accept_or_semantic_warning": 41,
+      "reject": 28,
       "semantic_error_expected": 1,
       "deferred": 1,
       "lexical_only": 7
@@ -626,7 +626,7 @@
       "source": "dəyişən s = \"abc\\",
       "expected_parse": "reject",
       "expected_ast_shape": "—",
-      "rationale": "String reaches EOF immediately after an escape introducer; emit one malformed/unterminated string diagnostic without cascading errors."
+      "rationale": "String reaches EOF immediately after an escape introducer; emit one LEX_INCOMPLETE_ESCAPE diagnostic over the trailing backslash and one ERROR token for the full string, without cascading errors."
     },
     {
       "id": "AZG-075",
@@ -635,6 +635,30 @@
       "expected_parse": "lexical_only",
       "expected_ast_shape": "—",
       "rationale": "Comment trivia separates but does not merge the two keyword tokens in the logical OR phrase və ya."
+    },
+    {
+      "id": "AZG-076",
+      "category": "remainder_operator",
+      "source": "dəyişən qalıq = 7 % 3;",
+      "expected_parse": "accept_or_semantic_warning",
+      "expected_ast_shape": "—",
+      "rationale": "Dedicated positive grammar/lexical coverage for the remainder operator already listed in MultiplicativeExpression."
+    },
+    {
+      "id": "AZG-077",
+      "category": "word_form_logical_negation",
+      "source": "dəyişən nəticə = deyil doğru;",
+      "expected_parse": "accept_or_semantic_warning",
+      "expected_ast_shape": "—",
+      "rationale": "Confirms the provisional word-form unary logical negation spelling selected by the grammar."
+    },
+    {
+      "id": "AZG-078",
+      "category": "symbolic_bang_not_unary_operator",
+      "source": "dəyişən nəticə = !doğru;",
+      "expected_parse": "reject",
+      "expected_ast_shape": "—",
+      "rationale": "BANG remains a lexical token, but symbolic ! is not a unary-expression operator in the current provisional grammar; != remains a separate inequality token."
     }
   ]
 }
