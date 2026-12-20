@@ -5,7 +5,7 @@
     "lexical_model": "research/AZERLANG_LEXICAL_MODEL.md",
     "literal_comment_specification": "research/AZERLANG_LITERAL_COMMENT_SPECIFICATION.md",
     "grammar": "research/AZERLANG_SYNTAX_GRAMMAR_ARCHITECTURE.md",
-    "grammar_corpus_version": "0.3.0"
+    "grammar_corpus_version": "0.4.0"
   },
   "status": "provisional_expected_tokenization_not_executed",
   "offset_unit": "Unicode code points; zero-based start/end offsets",
