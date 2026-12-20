@@ -280,11 +280,11 @@ The following mapping resolves the immediate inventory gaps found during grammar
 
 Apply maximal munch to overlapping spellings: `==` before `=`, `!=` before `!`, `<=` before `<`, `>=` before `>`, `->` before `-`, and `..` before `.`. The two-character tokens are distinct; a lone dot remains DOT.
 
-The initial grammar does not include compound assignments, increment/decrement, bitwise operators, or symbolic logical operators. They must not be accepted accidentally.
+The initial grammar does not include compound assignments, increment/decrement, bitwise operators, or symbolic logical operators. BANG is listed as a candidate token, but its logical-negation role remains unresolved. Other unlisted symbolic operators must not be accepted accidentally.
 
 ### 14.2 Reserved keyword inventory
 
-The following exact, case-sensitive spellings are reserved candidate keywords:
+The following exact, case-sensitive spellings are candidate KEYWORD tokens:
 
 | Spelling | Role |
 |---|---|
@@ -300,24 +300,31 @@ The following exact, case-sensitive spellings are reserved candidate keywords:
 | `qaytar` | Return |
 | `və` | Logical AND |
 | `ya` | Second token of logical OR phrase |
-| `deyil` | Candidate logical negation |
-| `doğru` | Boolean true literal |
-| `yanlış` | Boolean false literal |
-| `boş` | Null-like literal |
+| `deyil` | Candidate logical negation; parser-level use remains unresolved |
 
 The lexer emits each word as an individual KEYWORD token. The parser recognizes `əks` followed by `halda`, and `və` followed by `ya`, as two-token productions. Whitespace and comments may occur between these tokens because trivia is skipped by the parser-facing token stream. No morphology or fuzzy matching is involved.
 
 The spelling `və` is a single AND operator. The sequence `və ya` is OR. The grammar must use these exact token sequences; `ya` alone has no logical-operator meaning.
 
-### 14.3 Built-in type names
+### 14.3 Boolean and null literal spellings
+
+| Spelling | Token kind | Value |
+|---|---|---|
+| `doğru` | BOOLEAN | `true` |
+| `yanlış` | BOOLEAN | `false` |
+| `boş` | NULL | `null` |
+
+These spellings are recognized as dedicated literal token kinds, not generic KEYWORD tokens. The parser consumes the corresponding literal kinds in primary expressions.
+ 
+### 14.4 Built-in type names
 
 The initial policy is to tokenize `Tam`, `Həqiqi`, `Mətn`, and `Məntiqi` as ordinary IDENTIFIER tokens. The type resolver recognizes them as predeclared built-in type symbols in type positions. This avoids adding type names to the reserved-keyword set and leaves room for user-defined type names subject to scope and shadowing rules, which remain to be specified.
 
-### 14.4 Layout and trivia
+### 14.5 Layout and trivia
 
 The grammar baseline uses braces and semicolons. NEWLINE is trivia, not a statement terminator; INDENT and DEDENT are not emitted. Spaces, tabs, and line endings separate tokens. Comments are trivia and cannot fuse adjacent word tokens into one token. The exact comment delimiters remain open, but comment contents must not alter keyword matching or operator recognition.
 
-### 14.5 Lexical boundary examples
+### 14.6 Lexical boundary examples
 
 - `vəya` is one IDENTIFIER, not the two-token phrase `və ya`.
 - `və /*comment*/ ya` is the two-keyword sequence if block comments are later adopted; otherwise the example is invalid under the selected comment policy.
