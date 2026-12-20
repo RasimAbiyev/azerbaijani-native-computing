@@ -83,15 +83,15 @@
     },
     {
       "id": "AZM-004",
-      "surface": "kitabı",
+      "surface": "qələmi",
       "category": "basic_case",
       "target_analysis": "accusative",
       "morphemes": [
-        "kitab",
-        "-ı"
+        "qələm",
+        "-i"
       ],
       "status": "ambiguous_candidate",
-      "note": "Can also be analyzed as kitab + third-person singular possessive; context is required."
+      "note": "Can be analyzed as qələm + accusative or qələm + third-person singular possessive; context is required."
     },
     {
       "id": "AZM-005",
