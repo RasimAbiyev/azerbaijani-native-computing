@@ -26,7 +26,7 @@ Identifier token values use NFC normalization while preserving the raw lexeme. S
 
 ## 4. Diagnostic identifiers
 
-Provisional stable diagnostic codes include LEX_UNTERMINATED_BLOCK_COMMENT, LEX_NEWLINE_IN_STRING, LEX_INVALID_ESCAPE, LEX_UNTERMINATED_STRING, LEX_MALFORMED_NUMBER, and LEX_UNEXPECTED_CHARACTER. Exact recovery behavior may change after implementation review, but codes should remain stable within a released lexer version.
+Provisional stable diagnostic codes include LEX_UNTERMINATED_BLOCK_COMMENT, LEX_NEWLINE_IN_STRING, LEX_INVALID_ESCAPE, LEX_INCOMPLETE_ESCAPE, LEX_UNTERMINATED_STRING, LEX_MALFORMED_NUMBER, and LEX_UNEXPECTED_CHARACTER. Exact recovery behavior may change after implementation review, but codes should remain stable within a released lexer version.
 
 ## 5. Recovery conventions
 
@@ -40,10 +40,10 @@ The expected behavior is one ERROR token for a malformed lexical construct where
 4. BOOLEAN and NULL specialize the generic literal inventory and must not be emitted as identifiers or generic keywords.
 5. Trivia is omitted in v1; a future lossless token/trivia stream may be needed for formatter and IDE support.
 6. The v0.3.0 corpus now includes LF, CRLF, and bare-CR coordinate cases. Their expected positions pass structural checks; bare-CR acceptance remains provisional.
-7. Logical negation is unresolved between the candidate word `deyil`, symbolic `!`, or both. The current grammar and lexical inventory are not yet aligned on this choice.
-8. The `%` operator is in the candidate inventory and grammar but lacks a dedicated corpus case.
+7. The current provisional grammar selects keyword `deyil` for unary logical negation. `!` remains a BANG lexical token but is not accepted as unary negation; `!=` remains NOT_EQUAL.
+8. The `%` operator now has a dedicated positive corpus case (AZG-076).
 7. The oracle is not an executable conformance suite until an implementation is compared against it.
 
 ## 7. Next step
 
-Continue manual review of all 75 cases, especially malformed-number recovery, invalid-string recovery, Unicode identifier classification, and source positions. AZG-074 leaves the diagnostic classification for a backslash immediately before EOF unresolved. AZG-053 was corrected to keep the semicolon outside the malformed-string ERROR token. Do not freeze the token contract or implement the lexer until this and the remaining inventory decisions are resolved. AST and semantic-model design should follow after lexical behavior is stable.
+Continue manual review of the expanded 78-case corpus, especially malformed-number recovery, invalid-string recovery, Unicode identifier classification, and source positions. AZG-074 now uses the dedicated LEX_INCOMPLETE_ESCAPE diagnostic for a backslash immediately before EOF. AZG-053 was corrected to keep the semicolon outside the malformed-string ERROR token. AZG-074 now has an explicit incomplete-escape diagnostic. Do not freeze the token contract or implement the lexer until this and the remaining inventory decisions are resolved. AST and semantic-model design should follow after lexical behavior is stable.
