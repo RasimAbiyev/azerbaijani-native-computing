@@ -1,7 +1,7 @@
 # AZERLANG Token Oracle — Desk Audit
 
 **Date:** 2026-12-20  
-**Status:** Structural audit passed; 78-case desk review extended; token contract remains provisional  
+**Status:** Structural audit passed; 80-case desk review extended; token contract remains provisional  
 **Phase:** Phase 1 — Prior Art, Literature Review & Novelty Assessment
 
 ## 1. Scope and limitations
@@ -10,7 +10,7 @@ This audit covers grammar/lexical corpus v0.4.0 and expected-token oracle v1. Th
 
 ## 2. Structural audit
 
-- Corpus: 78 cases.
+- Corpus: 80 cases.
 - Oracle: 78 cases, with exact case-ID and source-string alignment.
 - Expected token records: 771.
 - ERROR tokens: 15.
@@ -54,7 +54,11 @@ AZG-076 adds a positive `%` remainder-operator case. AZG-077 confirms the word-f
 - AZG-073 preserves decomposed source spelling while using NFC identifier value.
 - AZG-053 malformed-string recovery keeps the semicolon outside the ERROR token.
 
-## 5. Remaining blockers
+## 5. Unicode research update
+
+A separate `research/AZERLANG_UNICODE_IDENTIFIER_RESEARCH.md` records the Python 3.13/UCD 15.1.0 baseline, the absence of direct XID query functions in Python 3.13, and the recommended pinned XID range-table strategy. The available analysis runtime was Python 3.13.5; the user's Windows Python 3.13.9 environment has not been executed in this session. AZG-079 and AZG-080 add Azerbaijani-letter and dotted/dotless-I coverage.
+
+## 6. Remaining blockers
 
 - Review malformed-number recovery and all string-recovery cases against a future executable lexer.
 - Decide public/editor offset conventions; internal code-point offsets remain the proposal.
@@ -63,8 +67,8 @@ AZG-076 adds a positive `%` remainder-operator case. AZG-077 confirms the word-f
 - Obtain native-speaker and independent language-design review.
 - Consider whether BANG should remain reserved as a lexical token in a future language release; it is not a unary operator in the current grammar draft.
 
-## 6. Conclusion and next step
+## 7. Conclusion and next step
 
-The 78-case corpus and oracle have passed structural consistency checks after the latest additions. Logical negation and incomplete-escape recovery now have explicit provisional rules, and the remainder operator has direct test coverage. The token contract is still not frozen: full inventory review, runtime Unicode capability inspection, native-speaker review, and future implementation-based differential testing remain outstanding.
+The 80-case corpus and oracle have passed structural consistency checks after the latest additions. Logical negation and incomplete-escape recovery now have explicit provisional rules, and the remainder operator has direct test coverage. The token contract is still not frozen: full inventory review, runtime Unicode capability inspection, native-speaker review, and future implementation-based differential testing remain outstanding.
 
 Next: inspect Python 3.13 Unicode database capabilities without starting lexer implementation, then complete a final terminal-inventory matrix and freeze only the parts that are sufficiently specified.
