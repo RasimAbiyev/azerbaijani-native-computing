@@ -99,8 +99,8 @@ The following is a candidate token inventory, not a final syntax decision.
 | Names | IDENTIFIER, QUOTED_IDENTIFIER | Unicode-aware; morphology off by default |
 | Keywords | KEYWORD | Exact reserved spellings |
 | Literals | INTEGER, FLOAT, STRING, BOOLEAN, NULL | Exact forms and escape rules remain to be specified |
-| Operators | PLUS, MINUS, STAR, SLASH, ASSIGN, EQUAL, NOT_EQUAL, LESS, GREATER, etc. | Longest-match rule |
-| Delimiters | LPAREN, RPAREN, LBRACE, RBRACE, LBRACKET, RBRACKET, COMMA, COLON, DOT | Final punctuation set open |
+| Operators | PLUS, MINUS, STAR, SLASH, PERCENT, ASSIGN, EQUAL, NOT_EQUAL, LESS, LESS_EQUAL, GREATER, GREATER_EQUAL, ARROW, RANGE, BANG | Exact spellings below; longest-match rule |
+| Delimiters | LPAREN, RPAREN, LBRACE, RBRACE, LBRACKET, RBRACKET, COMMA, COLON, SEMICOLON, DOT | Explicit statement terminator |
 | Layout | NEWLINE, INDENT, DEDENT or explicit separators | Depends on syntax direction |
 | Special | EOF, ERROR | Required for robust diagnostics |
 
@@ -246,3 +246,87 @@ Tests should assert token kinds, exact source spans, normalized identifier keys,
 4. Python Language Reference, *Lexical Analysis*, for a mature example of XID-based identifier rules and lexical normalization. https://docs.python.org/3/reference/lexical_analysis.html
 
 These references provide general Unicode and lexer design guidance. They do not determine AZERLANG's language-specific syntax.
+
+## 14. Provisional token contract aligned with the grammar draft
+
+The following mapping resolves the immediate inventory gaps found during grammar validation. It is a provisional contract for research consistency, not a frozen language specification.
+
+### 14.1 Exact punctuation and operator spellings
+
+| Token kind | Spelling |
+|---|---|
+| PLUS | `+` |
+| MINUS | `-` |
+| STAR | `*` |
+| SLASH | `/` |
+| PERCENT | `%` |
+| ASSIGN | `=` |
+| EQUAL | `==` |
+| NOT_EQUAL | `!=` |
+| LESS | `<` |
+| LESS_EQUAL | `<=` |
+| GREATER | `>` |
+| GREATER_EQUAL | `>=` |
+| ARROW | `->` |
+| RANGE | `..` |
+| BANG | `!` |
+| DOT | `.` |
+| COMMA | `,` |
+| COLON | `:` |
+| SEMICOLON | `;` |
+| LPAREN / RPAREN | `(` / `) ` |
+| LBRACE / RBRACE | `{` / `}` |
+| LBRACKET / RBRACKET | `[` / `]` |
+
+Apply maximal munch to overlapping spellings: `==` before `=`, `!=` before `!`, `<=` before `<`, `>=` before `>`, `->` before `-`, and `..` before `.`. The two-character tokens are distinct; a lone dot remains DOT.
+
+The initial grammar does not include compound assignments, increment/decrement, bitwise operators, or symbolic logical operators. They must not be accepted accidentally.
+
+### 14.2 Reserved keyword inventory
+
+The following exact, case-sensitive spellings are reserved candidate keywords:
+
+| Spelling | Role |
+|---|---|
+| `modul` | Module declaration |
+| `dəyişən` | Mutable declaration |
+| `sabit` | Constant declaration |
+| `funksiya` | Function declaration |
+| `əgər` | Conditional |
+| `əks` | First token of alternative-branch phrase |
+| `halda` | Second token of alternative-branch phrase |
+| `dövr` | Loop |
+| `içində` | Loop-header marker |
+| `qaytar` | Return |
+| `və` | Logical AND |
+| `ya` | Second token of logical OR phrase |
+| `deyil` | Candidate logical negation |
+| `doğru` | Boolean true literal |
+| `yanlış` | Boolean false literal |
+| `boş` | Null-like literal |
+
+The lexer emits each word as an individual KEYWORD token. The parser recognizes `əks` followed by `halda`, and `və` followed by `ya`, as two-token productions. Whitespace and comments may occur between these tokens because trivia is skipped by the parser-facing token stream. No morphology or fuzzy matching is involved.
+
+The spelling `və` is a single AND operator. The sequence `və ya` is OR. The grammar must use these exact token sequences; `ya` alone has no logical-operator meaning.
+
+### 14.3 Built-in type names
+
+The initial policy is to tokenize `Tam`, `Həqiqi`, `Mətn`, and `Məntiqi` as ordinary IDENTIFIER tokens. The type resolver recognizes them as predeclared built-in type symbols in type positions. This avoids adding type names to the reserved-keyword set and leaves room for user-defined type names subject to scope and shadowing rules, which remain to be specified.
+
+### 14.4 Layout and trivia
+
+The grammar baseline uses braces and semicolons. NEWLINE is trivia, not a statement terminator; INDENT and DEDENT are not emitted. Spaces, tabs, and line endings separate tokens. Comments are trivia and cannot fuse adjacent word tokens into one token. The exact comment delimiters remain open, but comment contents must not alter keyword matching or operator recognition.
+
+### 14.5 Lexical boundary examples
+
+- `vəya` is one IDENTIFIER, not the two-token phrase `və ya`.
+- `və /*comment*/ ya` is the two-keyword sequence if block comments are later adopted; otherwise the example is invalid under the selected comment policy.
+- `əks halda` is two KEYWORD tokens, not one phrase token.
+- `a..b` yields IDENTIFIER, RANGE, IDENTIFIER.
+- `a.b` yields IDENTIFIER, DOT, IDENTIFIER.
+- `a...b` yields IDENTIFIER, RANGE, DOT, IDENTIFIER under maximal munch.
+- Built-in type names are identifiers and are resolved by the type environment, not keyword tokenization.
+
+## 15. Remaining lexical decisions
+
+This alignment does not settle quoted identifiers, comment delimiters, exact numeric grammar, string escapes, multiline strings, Unicode security-warning policy, or whether `deyil` is retained alongside `!`. These remain explicit open decisions. The grammar and corpus must not claim those features are finalized.
