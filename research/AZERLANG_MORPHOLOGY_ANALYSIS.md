@@ -211,9 +211,27 @@ This is a proposed test-set design. No such 30-example dataset has been created 
 - [x] Identified ambiguity classes relevant to a compiler.
 - [ ] Validate all illustrative ambiguity examples with a dedicated Azerbaijani grammar and native-speaker review.
 - [ ] Clarify MorAz software licensing with authors or a clearly licensed release.
-- [ ] Build an independently annotated 30+ item morphology test set.
+- [x] Create a 30-item provisional morphology candidate set (`benchmarks/azerlang/morphology_candidate_cases.json`); labels are not gold-standard validated.
+- [ ] Independently validate and annotate the 30 candidate items with grammar references and native-speaker review.
 - [ ] Compare analyzer alternatives and assess HFST build feasibility.
 - [ ] Specify a conventional baseline and one morphology-aware syntax prototype.
 - [ ] Decide whether the hybrid design is justified by measured results.
 
 **Status:** Initial morphology analysis documented. No AZERLANG implementation has been started. No final architecture or dependency decision has been made.
+
+
+## 11. Candidate morphology test-set artifact
+
+A 30-item provisional candidate dataset has been added at:
+
+`benchmarks/azerlang/morphology_candidate_cases.json`
+
+Coverage includes:
+- Six core nominal case forms.
+- Plural + case combinations.
+- Possessive + case combinations.
+- Selected present, past, negative, and future verb forms.
+- Front/back vowel-harmony examples and a buffer-consonant example.
+- Candidate lexical/morphological ambiguity cases.
+
+**Important quality boundary:** the file is explicitly marked `candidate_research_data_not_gold_standard`. The segmentations and labels are working annotations, not verified gold labels. Grammar review and independent native-speaker validation remain outstanding. It has not been run against MorAz or another analyzer. It is not yet a benchmark result and no accuracy metric can be reported.
