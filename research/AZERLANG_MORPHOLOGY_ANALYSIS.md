@@ -182,16 +182,16 @@ Do not yet write a final surface syntax. First define:
 
 ### Proposed test categories
 
-A first manually annotated evaluation set should contain at least 30 examples:
+A 30-item provisional candidate set now exists at `benchmarks/azerlang/morphology_candidate_cases.json`. Its current composition is:
 
-1. 6 unambiguous basic case forms.
-2. 6 number + case combinations.
+1. 6 basic nominal case forms.
+2. 6 plural + case combinations.
 3. 6 possessive + case combinations.
-4. 6 ambiguous surface forms, including `kitabı` and `evin`.
-5. 3 loanword cases.
-6. 3 unknown-name / identifier cases.
+4. 6 verb-inflection examples.
+5. 3 harmony/allomorphy examples.
+6. 3 ambiguity candidates.
 
-This is a proposed test-set design. No such 30-example dataset has been created or evaluated in this research step.
+This is a candidate research dataset, not a validated benchmark. It does not yet include a dedicated loanword/unknown-identifier subtest. A preliminary source-based review is documented in `AZERLANG_MORPHOLOGY_CANDIDATE_REVIEW.md`; native-speaker and independent linguist validation remain outstanding.
 
 ## 9. Current findings
 
@@ -209,10 +209,12 @@ This is a proposed test-set design. No such 30-example dataset has been created 
 - [x] Verified repository metadata, build approach, source layout, and absence of a declared license in inspected metadata/root listing.
 - [x] Recorded MorAz's published no-analysis rate and average ambiguity count.
 - [x] Identified ambiguity classes relevant to a compiler.
-- [ ] Validate all illustrative ambiguity examples with a dedicated Azerbaijani grammar and native-speaker review.
+- [x] Conduct preliminary reference-based desk review of candidate annotations; record corrections and limitations in `AZERLANG_MORPHOLOGY_CANDIDATE_REVIEW.md`.
+- [ ] Validate all illustrative ambiguity examples with a dedicated modern Standard North Azerbaijani grammar and native-speaker review.
 - [ ] Clarify MorAz software licensing with authors or a clearly licensed release.
 - [x] Create a 30-item provisional morphology candidate set (`benchmarks/azerlang/morphology_candidate_cases.json`); labels are not gold-standard validated.
-- [ ] Independently validate and annotate the 30 candidate items with grammar references and native-speaker review.
+- [x] Perform preliminary desk review against published Azerbaijani linguistic references and correct identified annotation issues.
+- [ ] Independently validate and annotate the 30 candidate items with native-speaker and linguist review.
 - [ ] Compare analyzer alternatives and assess HFST build feasibility.
 - [ ] Specify a conventional baseline and one morphology-aware syntax prototype.
 - [ ] Decide whether the hybrid design is justified by measured results.
@@ -235,3 +237,15 @@ Coverage includes:
 - Candidate lexical/morphological ambiguity cases.
 
 **Important quality boundary:** the file is explicitly marked `candidate_research_data_not_gold_standard`. The segmentations and labels are working annotations, not verified gold labels. Grammar review and independent native-speaker validation remain outstanding. It has not been run against MorAz or another analyzer. It is not yet a benchmark result and no accuracy metric can be reported.
+
+
+## 12. Preliminary candidate review update
+
+The 30-item candidate set was reviewed against Campbell & King (2013), *Compendium of the World's Languages*, Azerbaijani entry, pp. 153–156, and Ghaffarvand Mokari & Werner (2017). The dataset was updated to version 0.1.1.
+
+Notable changes:
+- `kitabın` is now marked as a potential genitive / second-person possessive ambiguity.
+- `qapıya` uses the suffix representation `-(y)a`, rather than treating the glide and vowel as two independent grammatical suffixes.
+- `evinin` and `gələcək` remain context-sensitive candidates pending validation.
+
+The review is documented in `research/AZERLANG_MORPHOLOGY_CANDIDATE_REVIEW.md`. The Cambridge phonetic description includes a Tabriz/South Azerbaijani recording basis; it is used only with that dialect-scope caveat. The dataset remains provisional and is not a gold standard.
