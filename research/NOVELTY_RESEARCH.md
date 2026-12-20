@@ -2,7 +2,7 @@
 
 **Project:** Azerbaijani Native Computing (ANC)
 
-**Research Status:** Not Started
+**Research Status:** In Progress — initial prior-art findings, AZERLANG design comparison, MorAz source inspection, and a provisional morphology candidate set are documented; systematic AZERLM and integrated-architecture review remains incomplete.
 
 **Objective:** Establish the scientific and technical novelty of ANC
 through systematic investigation of existing research and implementations.
