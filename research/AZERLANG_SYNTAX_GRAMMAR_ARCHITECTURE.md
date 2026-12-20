@@ -123,7 +123,7 @@ The grammar should permit comments between tokens, but comments do not terminate
 | Boolean true/false | `doğru`, `yanlış` | Provisional |
 | Null-like value | `boş` | Provisional |
 
-The lexer may recognize a multi-word phrase such as `əks halda` as two keyword tokens; the parser combines them in the relevant production. This avoids treating whitespace-containing phrases as single lexical tokens.
+The lexer emits `əks` and `halda` as two separate KEYWORD tokens. The parser combines them in the relevant production; whitespace and comments remain trivia and do not create a phrase token.
 
 Candidate primitive type names might include `Tam`, `Həqiqi`, `Mətn`, and `Məntiqi`. They are not fixed here. A decision is needed on whether built-in types are reserved keywords or predeclared identifiers.
 
@@ -146,10 +146,9 @@ The grammar is token-oriented: Unicode identifier and literal internals belong t
 ### 6.2 Program and declarations
 
 ```ebnf
-Program              ::= { TopLevelDeclaration } EOF ;
+Program              ::= [ ModuleDeclaration ] { TopLevelDeclaration } EOF ;
 
-TopLevelDeclaration  ::= ModuleDeclaration
-                       | FunctionDeclaration
+TopLevelDeclaration  ::= FunctionDeclaration
                        | VariableDeclaration
                        | ConstantDeclaration ;
 
@@ -173,7 +172,7 @@ FunctionType         ::= "(" [ TypeList ] ")" "->" TypeExpression ;
 TypeList             ::= TypeExpression { "," TypeExpression } ;
 ```
 
-The module declaration is optional at file level only if the project later defines a default-module rule. The initial grammar above permits it as a top-level declaration but does not yet constrain module placement or uniqueness. Those constraints belong in a subsequent grammar revision or semantic rule.
+The module declaration is optional and, when present, must be the first and only module declaration in a source file. This is encoded syntactically by placing the optional ModuleDeclaration before the repeated TopLevelDeclaration production.
 
 A variable declaration may omit an initializer only when an explicit type is present; this is a semantic constraint to formalize. A constant must have an initializer syntactically.
 
@@ -259,7 +258,7 @@ MultiplicativeExpression
                      ::= UnaryExpression
                          { ( "*" | "/" | "%" ) UnaryExpression } ;
 
-UnaryExpression      ::= ( "!" | "-" | "+" | "deyil" ) UnaryExpression
+UnaryExpression      ::= ( BANG | MINUS | PLUS | KEYWORD("deyil") ) UnaryExpression
                        | PostfixExpression ;
 
 PostfixExpression    ::= PrimaryExpression
@@ -433,3 +432,18 @@ A conventional Azerbaijani-flavored grammar is the necessary baseline. A hybrid 
 The EBNF above is a first reviewable draft, not a frozen specification. No lexer, parser, AST, compiler, or runtime implementation has been started as a result of this document.
 
 **Recommended next research task:** define the AZERLANG AST and semantic model against this grammar, but only after reviewing the open syntax decisions and creating the grammar validation corpus.
+
+## 14. Lexer contract cross-reference
+
+The provisional token contract is recorded in `research/AZERLANG_LEXICAL_MODEL.md`, section 14. The current grammar assumes:
+- Exact, case-sensitive KEYWORD tokens for all reserved words.
+- `əks` + `halda` as two keyword tokens.
+- `və` as logical AND and `və` + `ya` as logical OR.
+- `modul` as an optional first declaration in a source file.
+- `..` as one RANGE token, distinct from DOT.
+- `->` as one ARROW token.
+- `Tam`, `Həqiqi`, `Mətn`, and `Məntiqi` as IDENTIFIER tokens resolved as predeclared types in type positions.
+- Semicolons as explicit statement terminators; newlines are trivia.
+- No INDENT/DEDENT tokens in this grammar baseline.
+
+The EBNF's quoted terminal notation remains a readable shorthand for these token kinds. A future machine-readable grammar should name token kinds explicitly and must be generated from one authoritative terminal inventory.
