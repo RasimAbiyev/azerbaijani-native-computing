@@ -7053,11 +7053,98 @@
           }
         ]
       }
+    },
+    {
+      "id": "AZG-075",
+      "source": "dəyişən x = a və /* qeyd */ ya b;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "x",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "x"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "a",
+            "start": 12,
+            "end": 13,
+            "line": 1,
+            "column": 13,
+            "value": "a"
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "və",
+            "start": 14,
+            "end": 16,
+            "line": 1,
+            "column": 15,
+            "value": "və"
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "ya",
+            "start": 28,
+            "end": 30,
+            "line": 1,
+            "column": 29,
+            "value": "ya"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "b",
+            "start": 31,
+            "end": 32,
+            "line": 1,
+            "column": 32,
+            "value": "b"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 32,
+            "end": 33,
+            "line": 1,
+            "column": 33
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 33,
+            "end": 33,
+            "line": 1,
+            "column": 34
+          }
+        ],
+        "diagnostics": []
+      }
     }
   ],
   "summary": {
-    "cases": 74,
-    "tokens": 739,
+    "cases": 75,
+    "tokens": 748,
     "errors": 15,
     "diagnostics": 15,
     "diagnosticCases": 13
