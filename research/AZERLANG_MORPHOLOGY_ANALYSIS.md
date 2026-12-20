@@ -241,7 +241,7 @@ Coverage includes:
 
 ## 12. Preliminary candidate review update
 
-The 30-item candidate set was reviewed against Campbell & King (2013), *Compendium of the World's Languages*, Azerbaijani entry, pp. 153–156, and Ghaffarvand Mokari & Werner (2017). The dataset was updated to version 0.1.1.
+The 30-item candidate set was reviewed against Campbell & King (2013), *Compendium of the World's Languages*, Azerbaijani entry, pp. 153–156, and Ghaffarvand Mokari & Werner (2017). The dataset was updated to version 0.1.2, including alternative analyses and sentence-context pairs for seven ambiguous/context-sensitive forms.
 
 Notable changes:
 - `kitabın` is now marked as a potential genitive / second-person possessive ambiguity.
@@ -249,3 +249,6 @@ Notable changes:
 - `evinin` and `gələcək` remain context-sensitive candidates pending validation.
 
 The review is documented in `research/AZERLANG_MORPHOLOGY_CANDIDATE_REVIEW.md`. The Cambridge phonetic description includes a Tabriz/South Azerbaijani recording basis; it is used only with that dialect-scope caveat. The dataset remains provisional and is not a gold standard.
+
+
+The dataset now includes seven contextual disambiguation groups for `kitabın`, `qələmi`, `evinin`, `gələcək`, `kitabı`, `evin`, and `yaz`. These paired contexts illustrate how syntax or possessor pronouns can select among candidate readings. They remain provisional and require native-speaker validation.
