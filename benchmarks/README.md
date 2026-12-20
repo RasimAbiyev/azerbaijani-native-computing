@@ -8,8 +8,8 @@ Evaluation datasets, metrics, and benchmarks for ANC components.
 
 File: `azerlang/grammar_validation_cases.json`
 
-- Version: 0.2.1
-- 61 preliminary syntax, lexical, literal, and comment cases aligned to the provisional lexer/grammar contract.
+- Version: 0.3.0
+- 74 preliminary syntax, lexical, literal, and comment cases aligned to the provisional lexer/grammar contract.
 - Covers declarations, functions, assignments, control flow, expressions, precedence, calls, indexing, Unicode identifiers, numeric and string literals, comments, and malformed input.
 - Includes explicit pending cases for unresolved lexer and syntax decisions.
 - Not an executable parser test suite or gold-standard dataset.
@@ -29,7 +29,7 @@ File: `../research/AZERLANG_LITERAL_COMMENT_SPECIFICATION.md`
 
 File: `azerlang/token_oracle_v1.json`
 
-- Contains expected token streams for all 61 cases in grammar validation corpus v0.2.1.
+- Contains expected token streams for all 74 cases in grammar validation corpus v0.3.0.
 - Records token kinds, lexemes, source spans, line/column positions, decoded string values, and lexical diagnostics.
 - Uses Unicode code-point offsets and one-based line/column coordinates.
 - Specification oracle only; not produced by or verified against a lexer implementation.
