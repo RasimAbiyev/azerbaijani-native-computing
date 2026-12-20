@@ -258,7 +258,7 @@ MultiplicativeExpression
                      ::= UnaryExpression
                          { ( "*" | "/" | "%" ) UnaryExpression } ;
 
-UnaryExpression      ::= ( BANG | MINUS | PLUS | KEYWORD("deyil") ) UnaryExpression
+UnaryExpression      ::= ( MINUS | PLUS | KEYWORD("deyil") ) UnaryExpression
                        | PostfixExpression ;
 
 PostfixExpression    ::= PrimaryExpression
@@ -296,7 +296,7 @@ Comparison chaining is intentionally not admitted by this grammar: a comparison 
 
 Assignment is a statement in this draft, not an expression. This avoids implicit assignment values and assignment chaining at the initial stage.
 
-The spellings `və`, `və ya`, and `deyil` are candidate logical operators. Symbolic alternatives such as `&&`, `||`, and `!` remain open. The final choice should be tested for readability, keyboard accessibility, consistency, and lexical ambiguity.
+The initial grammar selects the Azerbaijani word `deyil` for unary logical negation. The `!` spelling remains a lexical BANG token for maximal-munch compatibility and possible future reconsideration, but it is not a unary operator in this grammar version. The `!=` spelling remains the inequality operator. This is a provisional language-design decision, not a claim of native-speaker validation.
 
 ## 7. Worked syntax examples
 
