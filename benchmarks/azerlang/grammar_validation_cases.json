@@ -1,12 +1,12 @@
 {
   "dataset_id": "AZERLANG-GRAMMAR-VALIDATION-001",
   "title": "AZERLANG Preliminary Grammar Validation Corpus",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-12-20",
   "project": "ANC",
   "component": "AZERLANG",
   "phase": "Phase 1 - Prior Art, Literature Review & Novelty Assessment",
-  "status": "preliminary_unvalidated_grammar_test_corpus",
+  "status": "provisional_corpus_aligned_to_lexer_grammar_contract",
   "intended_use": "Reviewable syntax test cases for the preliminary EBNF grammar. Not an executable parser test suite, gold standard, or evidence of a working compiler.",
   "grammar_reference": "research/AZERLANG_SYNTAX_GRAMMAR_ARCHITECTURE.md",
   "annotation_policy": {
@@ -15,7 +15,7 @@
     "native_speaker_review_required": true,
     "grammar_review_required": true,
     "semantic_checks_separated_from_syntax": true,
-    "note": "Expectations follow the current draft. Pending/conflict/deferred labels identify unresolved lexical or language-design dependencies, not parser results."
+    "note": "Expectations follow the aligned provisional lexer/grammar contract. Parser implementation and execution do not exist. Deferred cases identify unresolved design dependencies."
   },
   "fields": {
     "id": "Stable test ID.",
@@ -28,9 +28,10 @@
   "summary": {
     "total_cases": 45,
     "categories": {
-      "accept_or_semantic_warning": 25,
+      "accept_or_semantic_warning": 29,
       "reject": 14,
-      "lexical_or_design_pending": 6
+      "semantic_error_expected": 1,
+      "deferred": 1
     }
   },
   "cases": [
@@ -326,9 +327,9 @@
       "id": "AZG-037",
       "category": "nfc_collision",
       "source": "dəyişən é = 1; dəyişən é = 2;",
-      "expected_parse": "lexical_policy_conflict",
-      "expected_ast_shape": "—",
-      "rationale": "NFC keys collide; same-scope duplicate diagnostic expected."
+      "expected_parse": "accept_with_semantic_error",
+      "expected_ast_shape": "Two VariableDeclaration nodes; semantic duplicate-symbol diagnostic",
+      "rationale": "Both spellings normalize to the same NFC identifier key. Parsing can succeed; same-scope duplicate declaration must be diagnosed during semantic analysis."
     },
     {
       "id": "AZG-038",
@@ -358,33 +359,33 @@
       "id": "AZG-041",
       "category": "logical_word_operator",
       "source": "dəyişən nəticə = a və ya b;",
-      "expected_parse": "lexical_policy_pending",
+      "expected_parse": "accept",
       "expected_ast_shape": "—",
-      "rationale": "Lexer policy for multi-word logical operators needed."
+      "rationale": "Lexer policy for multi-word logical operators needed. Resolved by the provisional token contract in AZERLANG_LEXICAL_MODEL.md section 14."
     },
     {
       "id": "AZG-042",
       "category": "range_token",
       "source": "dövr (i içində 1..5) { f(i); }",
-      "expected_parse": "lexical_policy_pending",
+      "expected_parse": "accept",
       "expected_ast_shape": "—",
-      "rationale": "Lexer inventory must include '..'."
+      "rationale": "Lexer inventory must include '..'. Resolved by the provisional token contract in AZERLANG_LEXICAL_MODEL.md section 14."
     },
     {
       "id": "AZG-043",
       "category": "module_keyword",
       "source": "modul əsas;",
-      "expected_parse": "lexical_policy_pending",
+      "expected_parse": "accept",
       "expected_ast_shape": "—",
-      "rationale": "Lexer inventory must include 'modul'."
+      "rationale": "Lexer inventory must include 'modul'. Resolved by the provisional token contract in AZERLANG_LEXICAL_MODEL.md section 14."
     },
     {
       "id": "AZG-044",
       "category": "type_name_token",
       "source": "dəyişən x: Tam = 1;",
-      "expected_parse": "lexical_policy_pending",
+      "expected_parse": "accept",
       "expected_ast_shape": "—",
-      "rationale": "Decide keyword versus predeclared identifier."
+      "rationale": "Decide keyword versus predeclared identifier. Resolved by the provisional token contract in AZERLANG_LEXICAL_MODEL.md section 14."
     },
     {
       "id": "AZG-045",
