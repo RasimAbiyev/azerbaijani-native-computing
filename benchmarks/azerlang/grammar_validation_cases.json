@@ -28,10 +28,11 @@
   "summary": {
     "total_cases": 74,
     "categories": {
-      "accept_or_semantic_warning": 45,
+      "accept_or_semantic_warning": 39,
       "reject": 27,
       "semantic_error_expected": 1,
-      "deferred": 1
+      "deferred": 1,
+      "lexical_only": 6
     }
   },
   "cases": [
