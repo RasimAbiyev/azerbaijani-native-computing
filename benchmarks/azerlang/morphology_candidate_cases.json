@@ -1,7 +1,7 @@
 {
   "dataset_id": "AZERLANG-MORPH-CANDIDATES-001",
   "title": "AZERLANG Azerbaijani Morphology Candidate Test Set",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "created": "2026-12-20",
   "project": "ANC",
   "component": "AZERLANG",
@@ -34,7 +34,7 @@
     "analyzer_outputs_included": false,
     "native_speaker_review_required": true,
     "grammar_review_required": true,
-    "note": "The set has undergone a preliminary desk review against Campbell & King (2013), Azerbaijani entry pp. 153–156, and the Cambridge IPA description. It is still not a gold standard: several examples are illustrative rather than directly attested in the cited grammar, ambiguity labels need native-speaker validation, and analyzer outputs have not been collected.",
+    "note": "The set has undergone a preliminary desk review against Campbell & King (2013), Azerbaijani entry pp. 153–156, and the Cambridge IPA description. It is still not a gold standard: several examples are illustrative rather than directly attested in the cited grammar, ambiguity labels need native-speaker validation, and analyzer outputs have not been collected. Context pairs and alternative analyses are illustrative candidate annotations; they also require native-speaker validation.",
     "review_stage": "preliminary_reference_review"
   },
   "fields": {
@@ -68,7 +68,31 @@
         "-ın"
       ],
       "status": "ambiguous_candidate",
-      "note": "Potentially ambiguous between genitive (of the book) and second-person singular possessive (your book); the cited Azerbaijani morphology table gives overlapping -ın⁴ forms. Confirm usage and analysis with native-speaker/context judgments."
+      "note": "Potentially ambiguous between genitive (of the book) and second-person singular possessive (your book); the cited Azerbaijani morphology table gives overlapping -ın⁴ forms. Confirm usage and analysis with native-speaker/context judgments.",
+      "alternative_analyses": [
+        {
+          "segmentation": [
+            "kitab",
+            "-ın"
+          ],
+          "features": [
+            "NOUN",
+            "GENITIVE"
+          ],
+          "reading": "of the book"
+        },
+        {
+          "segmentation": [
+            "kitab",
+            "-ın"
+          ],
+          "features": [
+            "NOUN",
+            "POSS_2SG"
+          ],
+          "reading": "your book"
+        }
+      ]
     },
     {
       "id": "AZM-003",
@@ -92,7 +116,31 @@
         "-i"
       ],
       "status": "ambiguous_candidate",
-      "note": "Potentially accusative or third-person singular possessive; context is required."
+      "note": "Potentially accusative or third-person singular possessive; context is required.",
+      "alternative_analyses": [
+        {
+          "segmentation": [
+            "qələm",
+            "-i"
+          ],
+          "features": [
+            "NOUN",
+            "ACCUSATIVE"
+          ],
+          "reading": "the pen as a definite object"
+        },
+        {
+          "segmentation": [
+            "qələm",
+            "-i"
+          ],
+          "features": [
+            "NOUN",
+            "POSS_3SG"
+          ],
+          "reading": "his/her pen"
+        }
+      ]
     },
     {
       "id": "AZM-005",
@@ -229,8 +277,36 @@
         "-in",
         "-in"
       ],
-      "status": "context_sensitive_candidate",
-      "note": "Working analysis: ev + second-person singular possessive -in + genitive -in ('of your house'). Exact segmentation and potential alternative readings require native-speaker/context validation."
+      "status": "ambiguous_candidate",
+      "note": "Potential ambiguity between ev-in-in (second-person singular possessive + genitive) and ev-i-nin (third-person singular possessive + genitive); surrounding possessor context distinguishes the reading.",
+      "alternative_analyses": [
+        {
+          "segmentation": [
+            "ev",
+            "-in",
+            "-in"
+          ],
+          "features": [
+            "NOUN",
+            "POSS_2SG",
+            "GENITIVE"
+          ],
+          "reading": "of your house"
+        },
+        {
+          "segmentation": [
+            "ev",
+            "-i",
+            "-nin"
+          ],
+          "features": [
+            "NOUN",
+            "POSS_3SG",
+            "GENITIVE"
+          ],
+          "reading": "of his/her house"
+        }
+      ]
     },
     {
       "id": "AZM-016",
@@ -335,7 +411,32 @@
         "-əcək"
       ],
       "status": "context_sensitive_candidate",
-      "note": "Future form with zero-marked third-person singular is a candidate reading; -acaq/-əcək also participates in future verbal-noun/participle formations, so clause context is needed."
+      "note": "Future form with zero-marked third-person singular is a candidate reading; -acaq/-əcək also participates in future verbal-noun/participle formations, so clause context is needed.",
+      "alternative_analyses": [
+        {
+          "segmentation": [
+            "gəl",
+            "-əcək"
+          ],
+          "features": [
+            "VERB",
+            "FUTURE",
+            "3SG_ZERO"
+          ],
+          "reading": "he/she will come"
+        },
+        {
+          "segmentation": [
+            "gəl",
+            "-əcək"
+          ],
+          "features": [
+            "VERBAL_NOUN_OR_PARTICIPLE",
+            "FUTURE"
+          ],
+          "reading": "future / that will come, depending on syntax"
+        }
+      ]
     },
     {
       "id": "AZM-024",
@@ -396,7 +497,31 @@
         "-ı"
       ],
       "status": "ambiguous_candidate",
-      "note": "Same surface form can encode accusative or third-person singular possession."
+      "note": "Same surface form can encode accusative or third-person singular possession.",
+      "alternative_analyses": [
+        {
+          "segmentation": [
+            "qələm",
+            "-i"
+          ],
+          "features": [
+            "NOUN",
+            "ACCUSATIVE"
+          ],
+          "reading": "the pen as a definite object"
+        },
+        {
+          "segmentation": [
+            "qələm",
+            "-i"
+          ],
+          "features": [
+            "NOUN",
+            "POSS_3SG"
+          ],
+          "reading": "his/her pen"
+        }
+      ]
     },
     {
       "id": "AZM-029",
@@ -408,7 +533,31 @@
         "-in"
       ],
       "status": "ambiguous_candidate",
-      "note": "Same surface form can encode genitive or second-person singular possession."
+      "note": "Same surface form can encode genitive or second-person singular possession.",
+      "alternative_analyses": [
+        {
+          "segmentation": [
+            "ev",
+            "-in"
+          ],
+          "features": [
+            "NOUN",
+            "POSS_2SG"
+          ],
+          "reading": "your house"
+        },
+        {
+          "segmentation": [
+            "ev",
+            "-in"
+          ],
+          "features": [
+            "NOUN",
+            "GENITIVE"
+          ],
+          "reading": "of the house"
+        }
+      ]
     },
     {
       "id": "AZM-030",
@@ -419,7 +568,28 @@
         "yaz"
       ],
       "status": "ambiguous_candidate",
-      "note": "Can be a noun meaning summer or the imperative form of the verb 'to write'."
+      "note": "Can be a noun meaning summer or the imperative form of the verb 'to write'.",
+      "alternative_analyses": [
+        {
+          "segmentation": [
+            "yaz"
+          ],
+          "features": [
+            "NOUN"
+          ],
+          "reading": "summer"
+        },
+        {
+          "segmentation": [
+            "yaz"
+          ],
+          "features": [
+            "VERB",
+            "IMPERATIVE_2SG"
+          ],
+          "reading": "write!"
+        }
+      ]
     }
   ],
   "sources": [
@@ -465,5 +635,112 @@
       "Cambridge IPA article's recorded variety is Tabriz/South Azerbaijani; its dialect scope must be respected"
     ],
     "status": "preliminary_desk_review_not_gold_standard"
-  }
+  },
+  "context_examples": [
+    {
+      "case_id": "AZM-002",
+      "contexts": [
+        {
+          "sentence": "Kitabın buradadır.",
+          "reading": "Your book is here.",
+          "disambiguating_cue": "Predicate relation; possessive reading."
+        },
+        {
+          "sentence": "Kitabın üz qabığı cırılıb.",
+          "reading": "The book's cover is torn.",
+          "disambiguating_cue": "Genitive possessor in a noun phrase."
+        }
+      ]
+    },
+    {
+      "case_id": "AZM-004",
+      "contexts": [
+        {
+          "sentence": "Mən qələmi götürdüm.",
+          "reading": "I took the pen.",
+          "disambiguating_cue": "Definite direct object."
+        },
+        {
+          "sentence": "Onun qələmi itdi.",
+          "reading": "His/her pen was lost.",
+          "disambiguating_cue": "Third-person possession."
+        }
+      ]
+    },
+    {
+      "case_id": "AZM-015",
+      "contexts": [
+        {
+          "sentence": "Sənin evinin qapısı açıqdır.",
+          "reading": "The door of your house is open.",
+          "disambiguating_cue": "Possessor pronoun sənin selects second-person possessive analysis."
+        },
+        {
+          "sentence": "Onun evinin qapısı açıqdır.",
+          "reading": "The door of his/her house is open.",
+          "disambiguating_cue": "Possessor pronoun onun selects third-person possessive analysis."
+        }
+      ]
+    },
+    {
+      "case_id": "AZM-028",
+      "contexts": [
+        {
+          "sentence": "Mən kitabı oxudum.",
+          "reading": "I read the book.",
+          "disambiguating_cue": "Definite direct object."
+        },
+        {
+          "sentence": "Onun kitabı yenidir.",
+          "reading": "His/her book is new.",
+          "disambiguating_cue": "Third-person possession."
+        }
+      ]
+    },
+    {
+      "case_id": "AZM-029",
+      "contexts": [
+        {
+          "sentence": "Evin böyükdür.",
+          "reading": "Your house is big.",
+          "disambiguating_cue": "Second-person possessive predicate."
+        },
+        {
+          "sentence": "Evin qapısı açıqdır.",
+          "reading": "The house's door is open.",
+          "disambiguating_cue": "Genitive possessor in a noun phrase."
+        }
+      ]
+    },
+    {
+      "case_id": "AZM-030",
+      "contexts": [
+        {
+          "sentence": "Yaz gəldi.",
+          "reading": "Summer has arrived.",
+          "disambiguating_cue": "Noun as clause subject."
+        },
+        {
+          "sentence": "Yaz bunu.",
+          "reading": "Write this.",
+          "disambiguating_cue": "Imperative verb with object."
+        }
+      ]
+    },
+    {
+      "case_id": "AZM-023",
+      "contexts": [
+        {
+          "sentence": "O sabah gələcək.",
+          "reading": "He/she will come tomorrow.",
+          "disambiguating_cue": "Finite future predicate."
+        },
+        {
+          "sentence": "Gələcək nəsil bunu dəyişəcək.",
+          "reading": "The future generation will change this.",
+          "disambiguating_cue": "Future participial/adjectival modifier."
+        }
+      ]
+    }
+  ]
 }
