@@ -44,7 +44,9 @@ The compiler should therefore maintain:
 - normalized identifier key: NFC form used for symbol lookup;
 - source span: offsets into the original source buffer.
 
-This policy needs explicit tests using composed and decomposed forms of Azerbaijani letters. It must never normalize string literal contents.
+This policy needs explicit tests using composed and decomposed forms of Azerbaijani letters. It must never normalize string literal contents. See `research/AZERLANG_UNICODE_IDENTIFIER_RESEARCH.md` for the Python 3.13/UCD 15.1.0 compatibility analysis and the recommended pinned XID-table strategy.
+
+Python 3.13 does not expose direct `unicodedata.isxidstart()` or `unicodedata.isxidcontinue()` functions. The implementation must not infer XID membership from general categories alone. A version-pinned XID range table derived from Unicode 15.1.0 `DerivedCoreProperties.txt` is the preferred reproducible route, subject to final version approval.
 
 ## 4. Identifier model
 
