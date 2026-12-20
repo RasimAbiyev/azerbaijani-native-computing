@@ -24,3 +24,12 @@ File: `../research/AZERLANG_LITERAL_COMMENT_SPECIFICATION.md`
 - Defines `//` line comments and non-nested `/* ... */` block comments.
 - Documents lexical error recovery and source-span requirements.
 - All rules remain provisional and unimplemented.
+
+### Expected tokenization oracle
+
+File: `azerlang/token_oracle_v1.json`
+
+- Contains expected token streams for all 60 cases in grammar validation corpus v0.2.0.
+- Records token kinds, lexemes, source spans, line/column positions, decoded string values, and lexical diagnostics.
+- Uses Unicode code-point offsets and one-based line/column coordinates.
+- Specification oracle only; not produced by or verified against a lexer implementation.
