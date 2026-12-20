@@ -1,7 +1,7 @@
 {
   "dataset_id": "AZERLANG-GRAMMAR-VALIDATION-001",
   "title": "AZERLANG Preliminary Grammar Validation Corpus",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "created": "2026-12-20",
   "project": "ANC",
   "component": "AZERLANG",
@@ -26,10 +26,10 @@
     "rationale": "Reason and limitation."
   },
   "summary": {
-    "total_cases": 60,
+    "total_cases": 61,
     "categories": {
       "accept_or_semantic_warning": 37,
-      "reject": 21,
+      "reject": 22,
       "semantic_error_expected": 1,
       "deferred": 1
     }
@@ -514,6 +514,14 @@
       "expected_parse": "reject",
       "expected_ast_shape": "—",
       "rationale": "Missing closing quote emits a lexical diagnostic."
+    },
+    {
+      "id": "AZG-061",
+      "category": "malformed_multiple_decimal_points",
+      "source": "dəyişən n = 1.2.3;",
+      "expected_parse": "reject",
+      "expected_ast_shape": "—",
+      "rationale": "A numeric-like sequence with a second decimal point is a lexical error, not FLOAT DOT INTEGER."
     }
   ]
 }
