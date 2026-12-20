@@ -334,3 +334,7 @@ This alignment does not settle quoted identifiers, comment delimiters, exact num
 ## 16. Literal and comment profile
 
 The detailed provisional rules for numeric literals, string delimiters and escapes, line/block comments, whitespace, and lexical recovery are specified in `research/AZERLANG_LITERAL_COMMENT_SPECIFICATION.md`. That document is authoritative for this narrow topic until its decisions are reviewed. The rules remain provisional and have not been implemented or executed.
+
+## 17. Expected tokenization oracle
+
+The provisional expected token streams for the current 60-case lexical/grammar corpus are recorded in `benchmarks/azerlang/token_oracle_v1.json`. Each token records kind, raw lexeme, zero-based Unicode code-point offsets, and one-based line/column coordinates. Trivia is omitted from the parser-facing stream, and every case ends with EOF. This oracle is a specification artifact; it is not lexer output and has not been executed against an implementation.
