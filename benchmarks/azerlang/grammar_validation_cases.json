@@ -1,7 +1,7 @@
 {
   "dataset_id": "AZERLANG-GRAMMAR-VALIDATION-001",
   "title": "AZERLANG Preliminary Grammar Validation Corpus",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "created": "2026-12-20",
   "project": "ANC",
   "component": "AZERLANG",
@@ -26,10 +26,10 @@
     "rationale": "Reason and limitation."
   },
   "summary": {
-    "total_cases": 61,
+    "total_cases": 74,
     "categories": {
-      "accept_or_semantic_warning": 37,
-      "reject": 22,
+      "accept_or_semantic_warning": 45,
+      "reject": 27,
       "semantic_error_expected": 1,
       "deferred": 1
     }
@@ -522,6 +522,110 @@
       "expected_parse": "reject",
       "expected_ast_shape": "—",
       "rationale": "A numeric-like sequence with a second decimal point is a lexical error, not FLOAT DOT INTEGER."
+    },
+    {
+      "id": "AZG-062",
+      "category": "boolean_and_null_literals",
+      "source": "dəyişən a = doğru; dəyişən b = yanlış; dəyişən c = boş;",
+      "expected_parse": "accept",
+      "expected_ast_shape": "—",
+      "rationale": "Three declarations with BOOLEAN(true), BOOLEAN(false), and NULL(null) literals."
+    },
+    {
+      "id": "AZG-063",
+      "category": "operator_longest_match_matrix",
+      "source": "a..b; a.b; a->b; a-b; a==b; a=b; a<=b; a<b; a>=b; a>b; a!=b; !a;",
+      "expected_parse": "lexical_only",
+      "expected_ast_shape": "—",
+      "rationale": "Longest-match coverage for each overlapping operator and its single-character form."
+    },
+    {
+      "id": "AZG-064",
+      "category": "crlf_positions",
+      "source": "dəyişən a = 1;\r\nçap(a);",
+      "expected_parse": "lexical_only",
+      "expected_ast_shape": "—",
+      "rationale": "CRLF is one logical line ending; raw offsets retain both code points."
+    },
+    {
+      "id": "AZG-065",
+      "category": "lf_positions",
+      "source": "dəyişən a = 1;\nçap(a);",
+      "expected_parse": "lexical_only",
+      "expected_ast_shape": "—",
+      "rationale": "LF is one logical line ending."
+    },
+    {
+      "id": "AZG-066",
+      "category": "bare_cr_positions",
+      "source": "dəyişən a = 1;\rçap(a);",
+      "expected_parse": "lexical_only",
+      "expected_ast_shape": "—",
+      "rationale": "Bare CR is provisionally accepted as one logical line ending."
+    },
+    {
+      "id": "AZG-067",
+      "category": "comment_separated_else_phrase",
+      "source": "əgər (a) { f(); } əks /* ara qeyd */ halda { g(); }",
+      "expected_parse": "lexical_only",
+      "expected_ast_shape": "—",
+      "rationale": "Comment trivia separates but does not merge the two keyword tokens in the else phrase."
+    },
+    {
+      "id": "AZG-068",
+      "category": "valid_unicode_escape",
+      "source": "dəyişən s = \"A\\u{41}B\";",
+      "expected_parse": "accept",
+      "expected_ast_shape": "—",
+      "rationale": "Valid Unicode scalar escape U+0041 decodes to the letter A."
+    },
+    {
+      "id": "AZG-069",
+      "category": "surrogate_unicode_escape",
+      "source": "dəyişən s = \"\\u{D800}\";",
+      "expected_parse": "reject",
+      "expected_ast_shape": "—",
+      "rationale": "Surrogate code points are not Unicode scalar values."
+    },
+    {
+      "id": "AZG-070",
+      "category": "out_of_range_unicode_escape",
+      "source": "dəyişən s = \"\\u{110000}\";",
+      "expected_parse": "reject",
+      "expected_ast_shape": "—",
+      "rationale": "Values above U+10FFFF are invalid Unicode scalar values."
+    },
+    {
+      "id": "AZG-071",
+      "category": "empty_unicode_escape",
+      "source": "dəyişən s = \"\\u{}\";",
+      "expected_parse": "reject",
+      "expected_ast_shape": "—",
+      "rationale": "Unicode escape body must contain one to six hexadecimal digits."
+    },
+    {
+      "id": "AZG-072",
+      "category": "malformed_unicode_escape",
+      "source": "dəyişən s = \"\\u{12G4}\";",
+      "expected_parse": "reject",
+      "expected_ast_shape": "—",
+      "rationale": "Non-hexadecimal characters are invalid in Unicode escapes."
+    },
+    {
+      "id": "AZG-073",
+      "category": "decomposed_identifier_offsets",
+      "source": "dəyişən é = 1; çap(é);",
+      "expected_parse": "lexical_only",
+      "expected_ast_shape": "—",
+      "rationale": "Decomposed identifier uses e plus combining acute; token offsets count Unicode code points and identifier value is NFC."
+    },
+    {
+      "id": "AZG-074",
+      "category": "string_ends_after_backslash",
+      "source": "dəyişən s = \"abc\\",
+      "expected_parse": "reject",
+      "expected_ast_shape": "—",
+      "rationale": "String reaches EOF immediately after an escape introducer; emit one malformed/unterminated string diagnostic without cascading errors."
     }
   ]
 }
