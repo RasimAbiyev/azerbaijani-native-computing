@@ -8,7 +8,7 @@ Evaluation datasets, metrics, and benchmarks for ANC components.
 
 File: `azerlang/grammar_validation_cases.json`
 
-- Version: 0.2.0
+- Version: 0.2.1
 - 61 preliminary syntax, lexical, literal, and comment cases aligned to the provisional lexer/grammar contract.
 - Covers declarations, functions, assignments, control flow, expressions, precedence, calls, indexing, Unicode identifiers, numeric and string literals, comments, and malformed input.
 - Includes explicit pending cases for unresolved lexer and syntax decisions.
