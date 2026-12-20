@@ -4,7 +4,8 @@
   "based_on": {
     "lexical_model": "research/AZERLANG_LEXICAL_MODEL.md",
     "literal_comment_specification": "research/AZERLANG_LITERAL_COMMENT_SPECIFICATION.md",
-    "grammar": "research/AZERLANG_SYNTAX_GRAMMAR_ARCHITECTURE.md"
+    "grammar": "research/AZERLANG_SYNTAX_GRAMMAR_ARCHITECTURE.md",
+    "grammar_corpus_version": "0.2.1"
   },
   "status": "provisional_expected_tokenization_not_executed",
   "offset_unit": "Unicode code points; zero-based start/end offsets",
@@ -5452,6 +5453,74 @@
             "line": 1,
             "column": 13,
             "end": 19
+          }
+        ]
+      }
+    },
+    {
+      "id": "AZG-061",
+      "source": "dəyişən n = 1.2.3;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "n",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "n"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "ERROR",
+            "lexeme": "1.2.3",
+            "start": 12,
+            "end": 17,
+            "line": 1,
+            "column": 13
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 17,
+            "end": 18,
+            "line": 1,
+            "column": 18
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 18,
+            "end": 18,
+            "line": 1,
+            "column": 19
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "LEX_MALFORMED_NUMBER",
+            "message": "Malformed numeric literal with repeated decimal point",
+            "start": 12,
+            "line": 1,
+            "column": 13,
+            "end": 17
           }
         ]
       }
