@@ -34,7 +34,7 @@ Sources:
 
 ## 3. Dataset corrections made
 
-The candidate JSON was updated to version 0.1.1.
+The candidate JSON was updated to version 0.1.2.
 
 ### AZM-002 — `kitabın`
 
@@ -50,9 +50,11 @@ Reason: the cited reference describes the dative as a single suffix with a glide
 
 ### AZM-015 — `evinin`
 
-Retained as `context_sensitive_candidate`, not a confirmed ambiguity.
+Retained as `ambiguous_candidate` with two working analyses:
+- `ev-in-in`: second-person singular possessive + genitive (“of your house”).
+- `ev-i-nin`: third-person singular possessive + genitive (“of his/her house”).
 
-Working analysis: `ev + -in + -in` (second-person singular possessive + genitive). This requires native-speaker/context confirmation.
+The candidate set now includes contrasting possessor contexts using `sənin` and `onun`. These analyses still require native-speaker and grammar review.
 
 ### AZM-023 — `gələcək`
 
@@ -64,7 +66,11 @@ A future finite third-person singular reading is possible, but `-acaq/-əcək` a
 
 Both `qələmi` and `kitabı` remain potential accusative vs third-person singular possessive forms. These are useful ambiguity candidates but are not yet validated as minimal pairs in actual usage contexts.
 
-## 4. MorAz: what its published evaluation does and does not show
+## 4. Contextual disambiguation examples added
+
+Version 0.1.2 adds alternative analyses and sentence contexts for seven forms: `kitabın`, `qələmi`, `evinin`, `gələcək`, `kitabı`, `evin`, and `yaz`. The examples contrast readings through syntactic context, possessor pronouns, or clause role. They are candidate judgments, not expert-validated gold data.
+
+## 5. MorAz: what its published evaluation does and does not show
 
 Özenç, Ehsani, and Solak (EMNLP 2018) evaluated MorAz on 10,890 distinct Azerbaijani words collected from BBC Azerbaijanca, after excluding tokens beginning with capital letters and removing punctuation. The paper reports that MorAz returned no analysis for 23.92% of those tokens; for tokens it did analyze, it returned an average of 1.96 analyses per word.
 
@@ -73,7 +79,7 @@ These are results for that paper's specific dataset and setup. They are not a un
 Source:
 - Özenç, Berke; Ehsani, Razieh; Solak, Ercan (2018), “MorAz: an Open-source Morphological Analyzer for Azerbaijani Turkish,” EMNLP System Demonstrations, pp. 25–29: https://aclanthology.org/D18-2005/
 
-## 5. Dataset composition and limitations
+## 6. Dataset composition and limitations
 
 The current 30 candidate cases are grouped as follows:
 
@@ -97,7 +103,7 @@ This is a small, deliberately constructed candidate set. It is not representativ
 - Negative and positive minimal pairs.
 - Cases where a suffix sequence has multiple plausible segmentations.
 
-## 6. Consequences for AZERLANG design
+## 7. Consequences for AZERLANG design
 
 The candidate set reinforces several compiler-design requirements:
 
@@ -107,7 +113,7 @@ The candidate set reinforces several compiler-design requirements:
 4. **Treat analyzer output as hypotheses, not gold truth.** MorAz's reported multiple analyses and unknown-word rate make this especially important.
 5. **Do not infer function-argument semantics directly from case labels.** A dative form may suggest a recipient/goal relation in natural language, but a programming-language mapping requires its own formal semantics and clear constraints.
 
-## 7. Validation still required
+## 8. Validation still required
 
 Before this dataset is used for quantitative claims:
 
@@ -120,4 +126,4 @@ Before this dataset is used for quantitative claims:
 - [ ] Add negative and out-of-vocabulary cases.
 - [ ] Define annotation agreement and evaluation metrics before reporting accuracy.
 
-**Conclusion:** The candidate set has received a preliminary source-based desk review and two explicit annotation corrections. It remains provisional. No validated benchmark, analyzer performance result, AZERLANG compiler implementation, or final language-design decision is claimed.
+**Conclusion:** The candidate set has received a preliminary source-based desk review, explicit annotation corrections, and illustrative contextual disambiguation examples. It remains provisional. No validated benchmark, analyzer performance result, AZERLANG compiler implementation, or final language-design decision is claimed.
