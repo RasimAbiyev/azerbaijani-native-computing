@@ -280,11 +280,11 @@ The following mapping resolves the immediate inventory gaps found during grammar
 
 Apply maximal munch to overlapping spellings: `==` before `=`, `!=` before `!`, `<=` before `<`, `>=` before `>`, `->` before `-`, and `..` before `.`. The two-character tokens are distinct; a lone dot remains DOT.
 
-The initial grammar does not include compound assignments, increment/decrement, bitwise operators, or symbolic logical operators. BANG is listed as a candidate token, but its logical-negation role remains unresolved. Other unlisted symbolic operators must not be accepted accidentally.
+The initial grammar does not include compound assignments, increment/decrement, bitwise operators, or symbolic logical operators. BANG (`!`) remains a recognized lexical token but has no unary-expression production in this grammar revision; `!=` remains NOT_EQUAL. Other unlisted symbolic operators must not be accepted accidentally.
 
 ### 14.2 Reserved keyword inventory
 
-The following exact, case-sensitive spellings are candidate KEYWORD tokens:
+The following exact, case-sensitive spellings are KEYWORD tokens in the current provisional inventory:
 
 | Spelling | Role |
 |---|---|
@@ -300,7 +300,7 @@ The following exact, case-sensitive spellings are candidate KEYWORD tokens:
 | `qaytar` | Return |
 | `və` | Logical AND |
 | `ya` | Second token of logical OR phrase |
-| `deyil` | Candidate logical negation; parser-level use remains unresolved |
+| `deyil` | Unary logical negation in the current provisional grammar |
 
 The lexer emits each word as an individual KEYWORD token. The parser recognizes `əks` followed by `halda`, and `və` followed by `ya`, as two-token productions. Whitespace and comments may occur between these tokens because trivia is skipped by the parser-facing token stream. No morphology or fuzzy matching is involved.
 
