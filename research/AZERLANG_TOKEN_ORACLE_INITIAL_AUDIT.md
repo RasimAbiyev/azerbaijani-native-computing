@@ -52,3 +52,41 @@ These checks establish internal consistency of the stored annotations only. They
 ## Conclusion
 
 The current oracle passes a structural desk audit for case/source alignment, token slices, EOF placement, and recorded line/column coordinates. It is not a validated conformance oracle: key token classes and boundary conditions remain untested, and there is no lexer implementation. The next task is to extend the corpus and oracle with the missing coverage, then repeat the audit. Lexer implementation remains deferred.
+
+## Corpus v0.3.0 extension
+
+The corpus and expected-token oracle were extended with AZG-062 through AZG-074.
+
+New coverage includes:
+- BOOLEAN literals `doğru` and `yanlış`, plus NULL literal `boş`.
+- A longest-match operator matrix for all specified overlapping operator pairs.
+- LF, CRLF, and bare-CR position cases.
+- A block comment between the two words in `əks halda`.
+- Valid Unicode escape and invalid surrogate, out-of-range, empty, and malformed escape cases.
+- A decomposed Unicode identifier followed by another token, for offset and NFC-value review.
+- A string ending immediately after a backslash at EOF.
+
+### v0.3.0 structural re-audit
+
+- Corpus: 74 cases.
+- Oracle: 74 cases; case IDs and source strings match one-to-one.
+- Expected token records: 739.
+- ERROR tokens and lexical diagnostics: 15 each, across 13 cases.
+- Token source-slice mismatches: 0.
+- EOF placement/count mismatches: 0.
+- Token line/column mismatches: 0.
+- BOOLEAN/NULL token-kind and value checks: passed.
+
+The new expected streams were produced by a one-off reference scanner used only to populate the research oracle. It is not part of the AZERLANG repository implementation, is not an AZERLANG lexer, and has not been independently reviewed. The generated expected streams still require manual review, especially malformed escape recovery and the string-at-EOF case.
+
+The corpus summary separates `lexical_only` cases from parser accept/reject classifications. Lexical-only cases are not claims about parser behavior.
+
+### Remaining blockers before lexer prototype
+
+1. Manually review every new expected token stream and diagnostic span.
+2. Decide exact diagnostic/recovery semantics for a backslash immediately before EOF.
+3. Review the operator matrix against the final operator inventory.
+4. Pin a Unicode data version only after selecting and checking the implementation/runtime.
+5. Keep the original source buffer and parser-facing token stream separate; a lossless trivia channel remains a future tooling design.
+
+The v0.3.0 audit is a structural consistency check, not an implementation conformance result. Lexer implementation remains deferred.
