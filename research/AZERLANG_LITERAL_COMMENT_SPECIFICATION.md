@@ -66,13 +66,13 @@ The provisional escape set is:
 | `\\0` | NUL |
 | `\\u{H...}` | Unicode scalar value, 1–6 hexadecimal digits |
 
-A Unicode escape must denote a valid Unicode scalar value: U+0000 through U+10FFFF, excluding surrogate code points U+D800–U+DFFF. Empty, overlong, malformed, out-of-range, or surrogate escapes are errors. Unknown escapes are errors; the lexer must not silently drop the backslash or preserve an ambiguous interpretation.
+A Unicode escape must denote a valid Unicode scalar value: U+0000 through U+10FFFF, excluding surrogate code points U+D800–U+DFFF. Empty, overlong, malformed, out-of-range, or surrogate escapes are errors. Unknown escapes are errors; the lexer must not silently drop the backslash or preserve an ambiguous interpretation. If EOF occurs immediately after an escape introducer (`\\`), emit `LEX_INCOMPLETE_ESCAPE`; the diagnostic range covers the backslash through EOF, while the single ERROR token covers the complete unterminated string.
 
 The treatment of NUL in downstream APIs and source-generation tools requires explicit safety review even though the escape is lexically representable.
 
 ### 3.3 Invalid strings
 
-An unterminated string, invalid escape, or raw line ending inside a string emits a lexical diagnostic and an ERROR token. The diagnostic should point to the opening quote and, where applicable, the offending escape or line ending.
+An unterminated string, invalid escape, incomplete escape at EOF, or raw line ending inside a string emits one lexical diagnostic and one ERROR token. For an incomplete escape, the diagnostic points to the trailing backslash; the ERROR token spans the whole string from its opening quote to EOF. For other string failures, the diagnostic points to the opening quote and, where applicable, the offending escape or line ending.
 
 ## 4. Comments and whitespace
 
