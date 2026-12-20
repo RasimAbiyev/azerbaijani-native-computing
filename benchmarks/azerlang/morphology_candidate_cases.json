@@ -1,7 +1,7 @@
 {
   "dataset_id": "AZERLANG-MORPH-CANDIDATES-001",
   "title": "AZERLANG Azerbaijani Morphology Candidate Test Set",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-12-20",
   "project": "ANC",
   "component": "AZERLANG",
@@ -34,7 +34,8 @@
     "analyzer_outputs_included": false,
     "native_speaker_review_required": true,
     "grammar_review_required": true,
-    "note": "Morpheme segmentation and feature labels are candidate annotations. Do not use these entries as gold labels until independently checked against a dedicated Azerbaijani grammar, native-speaker judgments, and analyzer output where available."
+    "note": "The set has undergone a preliminary desk review against Campbell & King (2013), Azerbaijani entry pp. 153–156, and the Cambridge IPA description. It is still not a gold standard: several examples are illustrative rather than directly attested in the cited grammar, ambiguity labels need native-speaker validation, and analyzer outputs have not been collected.",
+    "review_stage": "preliminary_reference_review"
   },
   "fields": {
     "id": "Stable case identifier.",
@@ -66,8 +67,8 @@
         "kitab",
         "-ın"
       ],
-      "status": "unambiguous_candidate",
-      "note": "Genitive form; suffix vowel follows the final vowel of the loanword."
+      "status": "ambiguous_candidate",
+      "note": "Potentially ambiguous between genitive (of the book) and second-person singular possessive (your book); the cited Azerbaijani morphology table gives overlapping -ın⁴ forms. Confirm usage and analysis with native-speaker/context judgments."
     },
     {
       "id": "AZM-003",
@@ -91,7 +92,7 @@
         "-i"
       ],
       "status": "ambiguous_candidate",
-      "note": "Can be analyzed as qələm + accusative or qələm + third-person singular possessive; context is required."
+      "note": "Potentially accusative or third-person singular possessive; context is required."
     },
     {
       "id": "AZM-005",
@@ -228,8 +229,8 @@
         "-in",
         "-in"
       ],
-      "status": "ambiguous_candidate",
-      "note": "Intended reading: your house + genitive; alternative segmentations/context must be checked."
+      "status": "context_sensitive_candidate",
+      "note": "Working analysis: ev + second-person singular possessive -in + genitive -in ('of your house'). Exact segmentation and potential alternative readings require native-speaker/context validation."
     },
     {
       "id": "AZM-016",
@@ -334,7 +335,7 @@
         "-əcək"
       ],
       "status": "context_sensitive_candidate",
-      "note": "Future form; person/number interpretation depends on clause context."
+      "note": "Future form with zero-marked third-person singular is a candidate reading; -acaq/-əcək also participates in future verbal-noun/participle formations, so clause context is needed."
     },
     {
       "id": "AZM-024",
@@ -380,11 +381,10 @@
       "target_analysis": "dative_buffer_y",
       "morphemes": [
         "qapı",
-        "-y",
-        "-a"
+        "-(y)a"
       ],
       "status": "unambiguous_candidate",
-      "note": "Dative after a vowel-final stem uses a buffer y."
+      "note": "Dative suffix is represented as the single morphosyntactic suffix -(y)a; the y is a glide/linking segment in the vowel-final-stem realization, not annotated as an independent grammatical suffix."
     },
     {
       "id": "AZM-028",
@@ -424,20 +424,19 @@
   ],
   "sources": [
     {
-      "citation": "Ghaffarvand Mokari & Werner (2017), Azerbaijani, Journal of the International Phonetic Association",
-      "url": "https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/azerbaijani/EC9EF0910D4B8B6C24937E5C49F59A82"
+      "citation": "Campbell, George L. & Gareth King (2013). Compendium of the World's Languages, 3rd ed., Azerbaijani entry, pp. 153–156. Routledge.",
+      "url": "https://api.pageplace.de/preview/DT0400.9781136258466_A23817185/preview-9781136258466_A23817185.pdf#page=189",
+      "scope": "General Azerbaijani phonology, case suffixes, plural, possessives, tense and negation examples."
     },
     {
-      "citation": "Erfani (2012), Azeri morphosyntax dissertation",
-      "url": "https://www.sfu.ca/~gerdts/teaching/ParisaErfani2012_Azeri_Morphosyntax.pdf"
+      "citation": "Ghaffarvand Mokari, Payam & Werner, Stefan (2017). Azerbaijani. Journal of the International Phonetic Association.",
+      "url": "https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/azerbaijani/EC9EF0910D4B8B6C24937E5C49F59A82",
+      "scope": "Phonetic and vowel-harmony reference; the article's recorded illustration is based on Tabriz/South Azerbaijani, so do not treat every dialect-specific statement as a North Azerbaijani standard rule."
     },
     {
-      "citation": "Özenç, Ehsani & Solak (2018), MorAz: an Open-source Morphological Analyzer for Azerbaijani Turkish",
-      "url": "https://aclanthology.org/D18-2005/"
-    },
-    {
-      "citation": "A Grammar of Contemporary Azerbaijani, Garibova & Aliyeva",
-      "url": "https://www.researchgate.net/publication/387296040_JALA_GARIBOVA_SABINA_ALIYEVA_A_GRAMMAR_OF_CONTEMPORARY_AZERBAIJANI_A_GRAMMAR_OF_CONTEMPORARY_AZERBAIJANI"
+      "citation": "Özenç, Berke; Ehsani, Razieh; Solak, Ercan (2018). MorAz: an Open-source Morphological Analyzer for Azerbaijani Turkish. EMNLP System Demonstrations.",
+      "url": "https://aclanthology.org/D18-2005/",
+      "scope": "Morphological analyzer prior art and future analyzer comparison; not a gold-label source."
     }
   ],
   "next_validation_steps": [
@@ -447,5 +446,24 @@
     "Record analyzer output separately from human gold annotations.",
     "Add negative, out-of-vocabulary, and dialect/orthography cases only after the initial set is validated.",
     "Define precision, recall, ambiguity-resolution accuracy, and unknown-word handling before benchmark claims."
-  ]
+  ],
+  "validation_summary": {
+    "reviewed_against": [
+      "Campbell & King (2013), Azerbaijani entry, pp. 153-156",
+      "Ghaffarvand Mokari & Werner (2017), Azerbaijani"
+    ],
+    "corrections": [
+      "AZM-002 marked potentially ambiguous: genitive vs second-person singular possessive",
+      "AZM-027 represents dative as -(y)a rather than splitting y and a into separate suffixes",
+      "AZM-015 and AZM-023 explicitly retained as context-sensitive candidates"
+    ],
+    "limitations": [
+      "No native-speaker validation",
+      "No independent linguist review",
+      "No MorAz or other analyzer run",
+      "Some examples are constructed forms derived from productive paradigms rather than quoted attestations",
+      "Cambridge IPA article's recorded variety is Tabriz/South Azerbaijani; its dialect scope must be respected"
+    ],
+    "status": "preliminary_desk_review_not_gold_standard"
+  }
 }
