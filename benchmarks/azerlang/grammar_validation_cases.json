@@ -26,13 +26,13 @@
     "rationale": "Reason and limitation."
   },
   "summary": {
-    "total_cases": 74,
+    "total_cases": 75,
     "categories": {
       "accept_or_semantic_warning": 39,
       "reject": 27,
       "semantic_error_expected": 1,
       "deferred": 1,
-      "lexical_only": 6
+      "lexical_only": 7
     }
   },
   "cases": [
@@ -627,6 +627,14 @@
       "expected_parse": "reject",
       "expected_ast_shape": "—",
       "rationale": "String reaches EOF immediately after an escape introducer; emit one malformed/unterminated string diagnostic without cascading errors."
+    },
+    {
+      "id": "AZG-075",
+      "category": "comment_separated_or_phrase",
+      "source": "dəyişən x = a və /* qeyd */ ya b;",
+      "expected_parse": "lexical_only",
+      "expected_ast_shape": "—",
+      "rationale": "Comment trivia separates but does not merge the two keyword tokens in the logical OR phrase və ya."
     }
   ]
 }
