@@ -55,22 +55,22 @@ The current oracle passes a structural desk audit for case/source alignment, tok
 
 ## Corpus v0.3.0 extension
 
-The corpus and expected-token oracle were extended with AZG-062 through AZG-074.
+The corpus and expected-token oracle were extended with AZG-062 through AZG-075.
 
 New coverage includes:
 - BOOLEAN literals `doğru` and `yanlış`, plus NULL literal `boş`.
 - A longest-match operator matrix for all specified overlapping operator pairs.
 - LF, CRLF, and bare-CR position cases.
-- A block comment between the two words in `əks halda`.
+- Block comments between the two words in both `əks halda` and `və ya`.
 - Valid Unicode escape and invalid surrogate, out-of-range, empty, and malformed escape cases.
 - A decomposed Unicode identifier followed by another token, for offset and NFC-value review.
 - A string ending immediately after a backslash at EOF.
 
 ### v0.3.0 structural re-audit
 
-- Corpus: 74 cases.
-- Oracle: 74 cases; case IDs and source strings match one-to-one.
-- Expected token records: 739.
+- Corpus: 75 cases.
+- Oracle: 75 cases; case IDs and source strings match one-to-one.
+- Expected token records: 748.
 - ERROR tokens and lexical diagnostics: 15 each, across 13 cases.
 - Token source-slice mismatches: 0.
 - EOF placement/count mismatches: 0.
