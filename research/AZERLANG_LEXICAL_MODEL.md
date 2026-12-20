@@ -330,3 +330,7 @@ The grammar baseline uses braces and semicolons. NEWLINE is trivia, not a statem
 ## 15. Remaining lexical decisions
 
 This alignment does not settle quoted identifiers, comment delimiters, exact numeric grammar, string escapes, multiline strings, Unicode security-warning policy, or whether `deyil` is retained alongside `!`. These remain explicit open decisions. The grammar and corpus must not claim those features are finalized.
+
+## 16. Literal and comment profile
+
+The detailed provisional rules for numeric literals, string delimiters and escapes, line/block comments, whitespace, and lexical recovery are specified in `research/AZERLANG_LITERAL_COMMENT_SPECIFICATION.md`. That document is authoritative for this narrow topic until its decisions are reviewed. The rules remain provisional and have not been implemented or executed.
