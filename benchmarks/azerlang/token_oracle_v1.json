@@ -1,0 +1,5460 @@
+{
+  "schema": "azerlang-token-oracle-v1",
+  "dataset_id": "AZERLANG-GRAMMAR-VALIDATION-001",
+  "based_on": {
+    "lexical_model": "research/AZERLANG_LEXICAL_MODEL.md",
+    "literal_comment_specification": "research/AZERLANG_LITERAL_COMMENT_SPECIFICATION.md",
+    "grammar": "research/AZERLANG_SYNTAX_GRAMMAR_ARCHITECTURE.md"
+  },
+  "status": "provisional_expected_tokenization_not_executed",
+  "offset_unit": "Unicode code points; zero-based start/end offsets",
+  "line_column": "one-based; CRLF treated as one logical line ending",
+  "token_record": "kind, lexeme, start, end, line, column; value included for decoded strings, normalized identifiers, booleans and null",
+  "trivia_policy": "whitespace and comments omitted from token array; comments separate adjacent lexemes",
+  "eof_policy": "one EOF token appended to every case",
+  "cases": [
+    {
+      "id": "AZG-001",
+      "source": "",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 0,
+            "end": 0,
+            "line": 1,
+            "column": 1
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-002",
+      "source": "modul hesablayici;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "modul",
+            "start": 0,
+            "end": 5,
+            "line": 1,
+            "column": 1,
+            "value": "modul"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "hesablayici",
+            "start": 6,
+            "end": 17,
+            "line": 1,
+            "column": 7,
+            "value": "hesablayici"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 17,
+            "end": 18,
+            "line": 1,
+            "column": 18
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 18,
+            "end": 18,
+            "line": 1,
+            "column": 19
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-003",
+      "source": "dəyişən say: Tam = 0;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "say",
+            "start": 8,
+            "end": 11,
+            "line": 1,
+            "column": 9,
+            "value": "say"
+          },
+          {
+            "kind": "COLON",
+            "lexeme": ":",
+            "start": 11,
+            "end": 12,
+            "line": 1,
+            "column": 12
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "Tam",
+            "start": 13,
+            "end": 16,
+            "line": 1,
+            "column": 14,
+            "value": "Tam"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 17,
+            "end": 18,
+            "line": 1,
+            "column": 18
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "0",
+            "start": 19,
+            "end": 20,
+            "line": 1,
+            "column": 20,
+            "value": "0"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 20,
+            "end": 21,
+            "line": 1,
+            "column": 21
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 21,
+            "end": 21,
+            "line": 1,
+            "column": 22
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-004",
+      "source": "dəyişən say = 0;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "say",
+            "start": 8,
+            "end": 11,
+            "line": 1,
+            "column": 9,
+            "value": "say"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 12,
+            "end": 13,
+            "line": 1,
+            "column": 13
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "0",
+            "start": 14,
+            "end": 15,
+            "line": 1,
+            "column": 15,
+            "value": "0"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 15,
+            "end": 16,
+            "line": 1,
+            "column": 16
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 16,
+            "end": 16,
+            "line": 1,
+            "column": 17
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-005",
+      "source": "dəyişən say;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "say",
+            "start": 8,
+            "end": 11,
+            "line": 1,
+            "column": 9,
+            "value": "say"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 11,
+            "end": 12,
+            "line": 1,
+            "column": 12
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 12,
+            "end": 12,
+            "line": 1,
+            "column": 13
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-006",
+      "source": "sabit limit: Tam = 10;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "sabit",
+            "start": 0,
+            "end": 5,
+            "line": 1,
+            "column": 1,
+            "value": "sabit"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "limit",
+            "start": 6,
+            "end": 11,
+            "line": 1,
+            "column": 7,
+            "value": "limit"
+          },
+          {
+            "kind": "COLON",
+            "lexeme": ":",
+            "start": 11,
+            "end": 12,
+            "line": 1,
+            "column": 12
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "Tam",
+            "start": 13,
+            "end": 16,
+            "line": 1,
+            "column": 14,
+            "value": "Tam"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 17,
+            "end": 18,
+            "line": 1,
+            "column": 18
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "10",
+            "start": 19,
+            "end": 21,
+            "line": 1,
+            "column": 20,
+            "value": "10"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 21,
+            "end": 22,
+            "line": 1,
+            "column": 22
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 22,
+            "end": 22,
+            "line": 1,
+            "column": 23
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-007",
+      "source": "sabit limit: Tam;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "sabit",
+            "start": 0,
+            "end": 5,
+            "line": 1,
+            "column": 1,
+            "value": "sabit"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "limit",
+            "start": 6,
+            "end": 11,
+            "line": 1,
+            "column": 7,
+            "value": "limit"
+          },
+          {
+            "kind": "COLON",
+            "lexeme": ":",
+            "start": 11,
+            "end": 12,
+            "line": 1,
+            "column": 12
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "Tam",
+            "start": 13,
+            "end": 16,
+            "line": 1,
+            "column": 14,
+            "value": "Tam"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 16,
+            "end": 17,
+            "line": 1,
+            "column": 17
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 17,
+            "end": 17,
+            "line": 1,
+            "column": 18
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-008",
+      "source": "funksiya salamla() { qaytar; }",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "funksiya",
+            "start": 0,
+            "end": 8,
+            "line": 1,
+            "column": 1,
+            "value": "funksiya"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "salamla",
+            "start": 9,
+            "end": 16,
+            "line": 1,
+            "column": 10,
+            "value": "salamla"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 16,
+            "end": 17,
+            "line": 1,
+            "column": 17
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 17,
+            "end": 18,
+            "line": 1,
+            "column": 18
+          },
+          {
+            "kind": "LBRACE",
+            "lexeme": "{",
+            "start": 19,
+            "end": 20,
+            "line": 1,
+            "column": 20
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "qaytar",
+            "start": 21,
+            "end": 27,
+            "line": 1,
+            "column": 22,
+            "value": "qaytar"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 27,
+            "end": 28,
+            "line": 1,
+            "column": 28
+          },
+          {
+            "kind": "RBRACE",
+            "lexeme": "}",
+            "start": 29,
+            "end": 30,
+            "line": 1,
+            "column": 30
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 30,
+            "end": 30,
+            "line": 1,
+            "column": 31
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-009",
+      "source": "funksiya cəmlə(a: Tam, b: Tam) -> Tam { qaytar a + b; }",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "funksiya",
+            "start": 0,
+            "end": 8,
+            "line": 1,
+            "column": 1,
+            "value": "funksiya"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "cəmlə",
+            "start": 9,
+            "end": 14,
+            "line": 1,
+            "column": 10,
+            "value": "cəmlə"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 14,
+            "end": 15,
+            "line": 1,
+            "column": 15
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "a",
+            "start": 15,
+            "end": 16,
+            "line": 1,
+            "column": 16,
+            "value": "a"
+          },
+          {
+            "kind": "COLON",
+            "lexeme": ":",
+            "start": 16,
+            "end": 17,
+            "line": 1,
+            "column": 17
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "Tam",
+            "start": 18,
+            "end": 21,
+            "line": 1,
+            "column": 19,
+            "value": "Tam"
+          },
+          {
+            "kind": "COMMA",
+            "lexeme": ",",
+            "start": 21,
+            "end": 22,
+            "line": 1,
+            "column": 22
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "b",
+            "start": 23,
+            "end": 24,
+            "line": 1,
+            "column": 24,
+            "value": "b"
+          },
+          {
+            "kind": "COLON",
+            "lexeme": ":",
+            "start": 24,
+            "end": 25,
+            "line": 1,
+            "column": 25
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "Tam",
+            "start": 26,
+            "end": 29,
+            "line": 1,
+            "column": 27,
+            "value": "Tam"
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 29,
+            "end": 30,
+            "line": 1,
+            "column": 30
+          },
+          {
+            "kind": "ARROW",
+            "lexeme": "->",
+            "start": 31,
+            "end": 33,
+            "line": 1,
+            "column": 32
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "Tam",
+            "start": 34,
+            "end": 37,
+            "line": 1,
+            "column": 35,
+            "value": "Tam"
+          },
+          {
+            "kind": "LBRACE",
+            "lexeme": "{",
+            "start": 38,
+            "end": 39,
+            "line": 1,
+            "column": 39
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "qaytar",
+            "start": 40,
+            "end": 46,
+            "line": 1,
+            "column": 41,
+            "value": "qaytar"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "a",
+            "start": 47,
+            "end": 48,
+            "line": 1,
+            "column": 48,
+            "value": "a"
+          },
+          {
+            "kind": "PLUS",
+            "lexeme": "+",
+            "start": 49,
+            "end": 50,
+            "line": 1,
+            "column": 50
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "b",
+            "start": 51,
+            "end": 52,
+            "line": 1,
+            "column": 52,
+            "value": "b"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 52,
+            "end": 53,
+            "line": 1,
+            "column": 53
+          },
+          {
+            "kind": "RBRACE",
+            "lexeme": "}",
+            "start": 54,
+            "end": 55,
+            "line": 1,
+            "column": 55
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 55,
+            "end": 55,
+            "line": 1,
+            "column": 56
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-010",
+      "source": "funksiya f(a) { qaytar; }",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "funksiya",
+            "start": 0,
+            "end": 8,
+            "line": 1,
+            "column": 1,
+            "value": "funksiya"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "f",
+            "start": 9,
+            "end": 10,
+            "line": 1,
+            "column": 10,
+            "value": "f"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "a",
+            "start": 11,
+            "end": 12,
+            "line": 1,
+            "column": 12,
+            "value": "a"
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 12,
+            "end": 13,
+            "line": 1,
+            "column": 13
+          },
+          {
+            "kind": "LBRACE",
+            "lexeme": "{",
+            "start": 14,
+            "end": 15,
+            "line": 1,
+            "column": 15
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "qaytar",
+            "start": 16,
+            "end": 22,
+            "line": 1,
+            "column": 17,
+            "value": "qaytar"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 22,
+            "end": 23,
+            "line": 1,
+            "column": 23
+          },
+          {
+            "kind": "RBRACE",
+            "lexeme": "}",
+            "start": 24,
+            "end": 25,
+            "line": 1,
+            "column": 25
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 25,
+            "end": 25,
+            "line": 1,
+            "column": 26
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-011",
+      "source": "funksiya f(a: Tam,) { qaytar; }",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "funksiya",
+            "start": 0,
+            "end": 8,
+            "line": 1,
+            "column": 1,
+            "value": "funksiya"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "f",
+            "start": 9,
+            "end": 10,
+            "line": 1,
+            "column": 10,
+            "value": "f"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "a",
+            "start": 11,
+            "end": 12,
+            "line": 1,
+            "column": 12,
+            "value": "a"
+          },
+          {
+            "kind": "COLON",
+            "lexeme": ":",
+            "start": 12,
+            "end": 13,
+            "line": 1,
+            "column": 13
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "Tam",
+            "start": 14,
+            "end": 17,
+            "line": 1,
+            "column": 15,
+            "value": "Tam"
+          },
+          {
+            "kind": "COMMA",
+            "lexeme": ",",
+            "start": 17,
+            "end": 18,
+            "line": 1,
+            "column": 18
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 18,
+            "end": 19,
+            "line": 1,
+            "column": 19
+          },
+          {
+            "kind": "LBRACE",
+            "lexeme": "{",
+            "start": 20,
+            "end": 21,
+            "line": 1,
+            "column": 21
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "qaytar",
+            "start": 22,
+            "end": 28,
+            "line": 1,
+            "column": 23,
+            "value": "qaytar"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 28,
+            "end": 29,
+            "line": 1,
+            "column": 29
+          },
+          {
+            "kind": "RBRACE",
+            "lexeme": "}",
+            "start": 30,
+            "end": 31,
+            "line": 1,
+            "column": 31
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 31,
+            "end": 31,
+            "line": 1,
+            "column": 32
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-012",
+      "source": "dəyişən say: Tam = 0; say = say + 1;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "say",
+            "start": 8,
+            "end": 11,
+            "line": 1,
+            "column": 9,
+            "value": "say"
+          },
+          {
+            "kind": "COLON",
+            "lexeme": ":",
+            "start": 11,
+            "end": 12,
+            "line": 1,
+            "column": 12
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "Tam",
+            "start": 13,
+            "end": 16,
+            "line": 1,
+            "column": 14,
+            "value": "Tam"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 17,
+            "end": 18,
+            "line": 1,
+            "column": 18
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "0",
+            "start": 19,
+            "end": 20,
+            "line": 1,
+            "column": 20,
+            "value": "0"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 20,
+            "end": 21,
+            "line": 1,
+            "column": 21
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "say",
+            "start": 22,
+            "end": 25,
+            "line": 1,
+            "column": 23,
+            "value": "say"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 26,
+            "end": 27,
+            "line": 1,
+            "column": 27
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "say",
+            "start": 28,
+            "end": 31,
+            "line": 1,
+            "column": 29,
+            "value": "say"
+          },
+          {
+            "kind": "PLUS",
+            "lexeme": "+",
+            "start": 32,
+            "end": 33,
+            "line": 1,
+            "column": 33
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "1",
+            "start": 34,
+            "end": 35,
+            "line": 1,
+            "column": 35,
+            "value": "1"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 35,
+            "end": 36,
+            "line": 1,
+            "column": 36
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 36,
+            "end": 36,
+            "line": 1,
+            "column": 37
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-013",
+      "source": "obyekt.sahə[0] = 3;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "obyekt",
+            "start": 0,
+            "end": 6,
+            "line": 1,
+            "column": 1,
+            "value": "obyekt"
+          },
+          {
+            "kind": "DOT",
+            "lexeme": ".",
+            "start": 6,
+            "end": 7,
+            "line": 1,
+            "column": 7
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "sahə",
+            "start": 7,
+            "end": 11,
+            "line": 1,
+            "column": 8,
+            "value": "sahə"
+          },
+          {
+            "kind": "LBRACKET",
+            "lexeme": "[",
+            "start": 11,
+            "end": 12,
+            "line": 1,
+            "column": 12
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "0",
+            "start": 12,
+            "end": 13,
+            "line": 1,
+            "column": 13,
+            "value": "0"
+          },
+          {
+            "kind": "RBRACKET",
+            "lexeme": "]",
+            "start": 13,
+            "end": 14,
+            "line": 1,
+            "column": 14
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 15,
+            "end": 16,
+            "line": 1,
+            "column": 16
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "3",
+            "start": 17,
+            "end": 18,
+            "line": 1,
+            "column": 18,
+            "value": "3"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 18,
+            "end": 19,
+            "line": 1,
+            "column": 19
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 19,
+            "end": 19,
+            "line": 1,
+            "column": 20
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-014",
+      "source": "dəyişən eyni: Məntiqi = a == b;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "eyni",
+            "start": 8,
+            "end": 12,
+            "line": 1,
+            "column": 9,
+            "value": "eyni"
+          },
+          {
+            "kind": "COLON",
+            "lexeme": ":",
+            "start": 12,
+            "end": 13,
+            "line": 1,
+            "column": 13
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "Məntiqi",
+            "start": 14,
+            "end": 21,
+            "line": 1,
+            "column": 15,
+            "value": "Məntiqi"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 22,
+            "end": 23,
+            "line": 1,
+            "column": 23
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "a",
+            "start": 24,
+            "end": 25,
+            "line": 1,
+            "column": 25,
+            "value": "a"
+          },
+          {
+            "kind": "EQUAL",
+            "lexeme": "==",
+            "start": 26,
+            "end": 28,
+            "line": 1,
+            "column": 27
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "b",
+            "start": 29,
+            "end": 30,
+            "line": 1,
+            "column": 30,
+            "value": "b"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 30,
+            "end": 31,
+            "line": 1,
+            "column": 31
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 31,
+            "end": 31,
+            "line": 1,
+            "column": 32
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-015",
+      "source": "əgər (say < 10) { say = say + 1; }",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "əgər",
+            "start": 0,
+            "end": 4,
+            "line": 1,
+            "column": 1,
+            "value": "əgər"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 5,
+            "end": 6,
+            "line": 1,
+            "column": 6
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "say",
+            "start": 6,
+            "end": 9,
+            "line": 1,
+            "column": 7,
+            "value": "say"
+          },
+          {
+            "kind": "LESS",
+            "lexeme": "<",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "10",
+            "start": 12,
+            "end": 14,
+            "line": 1,
+            "column": 13,
+            "value": "10"
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 14,
+            "end": 15,
+            "line": 1,
+            "column": 15
+          },
+          {
+            "kind": "LBRACE",
+            "lexeme": "{",
+            "start": 16,
+            "end": 17,
+            "line": 1,
+            "column": 17
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "say",
+            "start": 18,
+            "end": 21,
+            "line": 1,
+            "column": 19,
+            "value": "say"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 22,
+            "end": 23,
+            "line": 1,
+            "column": 23
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "say",
+            "start": 24,
+            "end": 27,
+            "line": 1,
+            "column": 25,
+            "value": "say"
+          },
+          {
+            "kind": "PLUS",
+            "lexeme": "+",
+            "start": 28,
+            "end": 29,
+            "line": 1,
+            "column": 29
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "1",
+            "start": 30,
+            "end": 31,
+            "line": 1,
+            "column": 31,
+            "value": "1"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 31,
+            "end": 32,
+            "line": 1,
+            "column": 32
+          },
+          {
+            "kind": "RBRACE",
+            "lexeme": "}",
+            "start": 33,
+            "end": 34,
+            "line": 1,
+            "column": 34
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 34,
+            "end": 34,
+            "line": 1,
+            "column": 35
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-016",
+      "source": "əgər (hazırdır) { qaytar; } əks halda { çap(0); }",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "əgər",
+            "start": 0,
+            "end": 4,
+            "line": 1,
+            "column": 1,
+            "value": "əgər"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 5,
+            "end": 6,
+            "line": 1,
+            "column": 6
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "hazırdır",
+            "start": 6,
+            "end": 14,
+            "line": 1,
+            "column": 7,
+            "value": "hazırdır"
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 14,
+            "end": 15,
+            "line": 1,
+            "column": 15
+          },
+          {
+            "kind": "LBRACE",
+            "lexeme": "{",
+            "start": 16,
+            "end": 17,
+            "line": 1,
+            "column": 17
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "qaytar",
+            "start": 18,
+            "end": 24,
+            "line": 1,
+            "column": 19,
+            "value": "qaytar"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 24,
+            "end": 25,
+            "line": 1,
+            "column": 25
+          },
+          {
+            "kind": "RBRACE",
+            "lexeme": "}",
+            "start": 26,
+            "end": 27,
+            "line": 1,
+            "column": 27
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "əks",
+            "start": 28,
+            "end": 31,
+            "line": 1,
+            "column": 29,
+            "value": "əks"
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "halda",
+            "start": 32,
+            "end": 37,
+            "line": 1,
+            "column": 33,
+            "value": "halda"
+          },
+          {
+            "kind": "LBRACE",
+            "lexeme": "{",
+            "start": 38,
+            "end": 39,
+            "line": 1,
+            "column": 39
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "çap",
+            "start": 40,
+            "end": 43,
+            "line": 1,
+            "column": 41,
+            "value": "çap"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 43,
+            "end": 44,
+            "line": 1,
+            "column": 44
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "0",
+            "start": 44,
+            "end": 45,
+            "line": 1,
+            "column": 45,
+            "value": "0"
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 45,
+            "end": 46,
+            "line": 1,
+            "column": 46
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 46,
+            "end": 47,
+            "line": 1,
+            "column": 47
+          },
+          {
+            "kind": "RBRACE",
+            "lexeme": "}",
+            "start": 48,
+            "end": 49,
+            "line": 1,
+            "column": 49
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 49,
+            "end": 49,
+            "line": 1,
+            "column": 50
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-017",
+      "source": "əgər (a) { f(); } əks halda əgər (b) { g(); }",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "əgər",
+            "start": 0,
+            "end": 4,
+            "line": 1,
+            "column": 1,
+            "value": "əgər"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 5,
+            "end": 6,
+            "line": 1,
+            "column": 6
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "a",
+            "start": 6,
+            "end": 7,
+            "line": 1,
+            "column": 7,
+            "value": "a"
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 7,
+            "end": 8,
+            "line": 1,
+            "column": 8
+          },
+          {
+            "kind": "LBRACE",
+            "lexeme": "{",
+            "start": 9,
+            "end": 10,
+            "line": 1,
+            "column": 10
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "f",
+            "start": 11,
+            "end": 12,
+            "line": 1,
+            "column": 12,
+            "value": "f"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 12,
+            "end": 13,
+            "line": 1,
+            "column": 13
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 13,
+            "end": 14,
+            "line": 1,
+            "column": 14
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 14,
+            "end": 15,
+            "line": 1,
+            "column": 15
+          },
+          {
+            "kind": "RBRACE",
+            "lexeme": "}",
+            "start": 16,
+            "end": 17,
+            "line": 1,
+            "column": 17
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "əks",
+            "start": 18,
+            "end": 21,
+            "line": 1,
+            "column": 19,
+            "value": "əks"
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "halda",
+            "start": 22,
+            "end": 27,
+            "line": 1,
+            "column": 23,
+            "value": "halda"
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "əgər",
+            "start": 28,
+            "end": 32,
+            "line": 1,
+            "column": 29,
+            "value": "əgər"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 33,
+            "end": 34,
+            "line": 1,
+            "column": 34
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "b",
+            "start": 34,
+            "end": 35,
+            "line": 1,
+            "column": 35,
+            "value": "b"
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 35,
+            "end": 36,
+            "line": 1,
+            "column": 36
+          },
+          {
+            "kind": "LBRACE",
+            "lexeme": "{",
+            "start": 37,
+            "end": 38,
+            "line": 1,
+            "column": 38
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "g",
+            "start": 39,
+            "end": 40,
+            "line": 1,
+            "column": 40,
+            "value": "g"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 40,
+            "end": 41,
+            "line": 1,
+            "column": 41
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 41,
+            "end": 42,
+            "line": 1,
+            "column": 42
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 42,
+            "end": 43,
+            "line": 1,
+            "column": 43
+          },
+          {
+            "kind": "RBRACE",
+            "lexeme": "}",
+            "start": 44,
+            "end": 45,
+            "line": 1,
+            "column": 45
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 45,
+            "end": 45,
+            "line": 1,
+            "column": 46
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-018",
+      "source": "əks halda { f(); }",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "əks",
+            "start": 0,
+            "end": 3,
+            "line": 1,
+            "column": 1,
+            "value": "əks"
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "halda",
+            "start": 4,
+            "end": 9,
+            "line": 1,
+            "column": 5,
+            "value": "halda"
+          },
+          {
+            "kind": "LBRACE",
+            "lexeme": "{",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "f",
+            "start": 12,
+            "end": 13,
+            "line": 1,
+            "column": 13,
+            "value": "f"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 13,
+            "end": 14,
+            "line": 1,
+            "column": 14
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 14,
+            "end": 15,
+            "line": 1,
+            "column": 15
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 15,
+            "end": 16,
+            "line": 1,
+            "column": 16
+          },
+          {
+            "kind": "RBRACE",
+            "lexeme": "}",
+            "start": 17,
+            "end": 18,
+            "line": 1,
+            "column": 18
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 18,
+            "end": 18,
+            "line": 1,
+            "column": 19
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-019",
+      "source": "əgər () { f(); }",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "əgər",
+            "start": 0,
+            "end": 4,
+            "line": 1,
+            "column": 1,
+            "value": "əgər"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 5,
+            "end": 6,
+            "line": 1,
+            "column": 6
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 6,
+            "end": 7,
+            "line": 1,
+            "column": 7
+          },
+          {
+            "kind": "LBRACE",
+            "lexeme": "{",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "f",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11,
+            "value": "f"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 11,
+            "end": 12,
+            "line": 1,
+            "column": 12
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 12,
+            "end": 13,
+            "line": 1,
+            "column": 13
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 13,
+            "end": 14,
+            "line": 1,
+            "column": 14
+          },
+          {
+            "kind": "RBRACE",
+            "lexeme": "}",
+            "start": 15,
+            "end": 16,
+            "line": 1,
+            "column": 16
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 16,
+            "end": 16,
+            "line": 1,
+            "column": 17
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-020",
+      "source": "dövr (i içində 0..10) { çap(i); }",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dövr",
+            "start": 0,
+            "end": 4,
+            "line": 1,
+            "column": 1,
+            "value": "dövr"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 5,
+            "end": 6,
+            "line": 1,
+            "column": 6
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "i",
+            "start": 6,
+            "end": 7,
+            "line": 1,
+            "column": 7,
+            "value": "i"
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "içində",
+            "start": 8,
+            "end": 14,
+            "line": 1,
+            "column": 9,
+            "value": "içində"
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "0",
+            "start": 15,
+            "end": 16,
+            "line": 1,
+            "column": 16,
+            "value": "0"
+          },
+          {
+            "kind": "RANGE",
+            "lexeme": "..",
+            "start": 16,
+            "end": 18,
+            "line": 1,
+            "column": 17
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "10",
+            "start": 18,
+            "end": 20,
+            "line": 1,
+            "column": 19,
+            "value": "10"
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 20,
+            "end": 21,
+            "line": 1,
+            "column": 21
+          },
+          {
+            "kind": "LBRACE",
+            "lexeme": "{",
+            "start": 22,
+            "end": 23,
+            "line": 1,
+            "column": 23
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "çap",
+            "start": 24,
+            "end": 27,
+            "line": 1,
+            "column": 25,
+            "value": "çap"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 27,
+            "end": 28,
+            "line": 1,
+            "column": 28
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "i",
+            "start": 28,
+            "end": 29,
+            "line": 1,
+            "column": 29,
+            "value": "i"
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 29,
+            "end": 30,
+            "line": 1,
+            "column": 30
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 30,
+            "end": 31,
+            "line": 1,
+            "column": 31
+          },
+          {
+            "kind": "RBRACE",
+            "lexeme": "}",
+            "start": 32,
+            "end": 33,
+            "line": 1,
+            "column": 33
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 33,
+            "end": 33,
+            "line": 1,
+            "column": 34
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-021",
+      "source": "dövr (i içində 0 10) { çap(i); }",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dövr",
+            "start": 0,
+            "end": 4,
+            "line": 1,
+            "column": 1,
+            "value": "dövr"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 5,
+            "end": 6,
+            "line": 1,
+            "column": 6
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "i",
+            "start": 6,
+            "end": 7,
+            "line": 1,
+            "column": 7,
+            "value": "i"
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "içində",
+            "start": 8,
+            "end": 14,
+            "line": 1,
+            "column": 9,
+            "value": "içində"
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "0",
+            "start": 15,
+            "end": 16,
+            "line": 1,
+            "column": 16,
+            "value": "0"
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "10",
+            "start": 17,
+            "end": 19,
+            "line": 1,
+            "column": 18,
+            "value": "10"
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 19,
+            "end": 20,
+            "line": 1,
+            "column": 20
+          },
+          {
+            "kind": "LBRACE",
+            "lexeme": "{",
+            "start": 21,
+            "end": 22,
+            "line": 1,
+            "column": 22
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "çap",
+            "start": 23,
+            "end": 26,
+            "line": 1,
+            "column": 24,
+            "value": "çap"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 26,
+            "end": 27,
+            "line": 1,
+            "column": 27
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "i",
+            "start": 27,
+            "end": 28,
+            "line": 1,
+            "column": 28,
+            "value": "i"
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 28,
+            "end": 29,
+            "line": 1,
+            "column": 29
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 29,
+            "end": 30,
+            "line": 1,
+            "column": 30
+          },
+          {
+            "kind": "RBRACE",
+            "lexeme": "}",
+            "start": 31,
+            "end": 32,
+            "line": 1,
+            "column": 32
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 32,
+            "end": 32,
+            "line": 1,
+            "column": 33
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-022",
+      "source": "dövr (içində 0..10) { çap(0); }",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dövr",
+            "start": 0,
+            "end": 4,
+            "line": 1,
+            "column": 1,
+            "value": "dövr"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 5,
+            "end": 6,
+            "line": 1,
+            "column": 6
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "içində",
+            "start": 6,
+            "end": 12,
+            "line": 1,
+            "column": 7,
+            "value": "içində"
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "0",
+            "start": 13,
+            "end": 14,
+            "line": 1,
+            "column": 14,
+            "value": "0"
+          },
+          {
+            "kind": "RANGE",
+            "lexeme": "..",
+            "start": 14,
+            "end": 16,
+            "line": 1,
+            "column": 15
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "10",
+            "start": 16,
+            "end": 18,
+            "line": 1,
+            "column": 17,
+            "value": "10"
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 18,
+            "end": 19,
+            "line": 1,
+            "column": 19
+          },
+          {
+            "kind": "LBRACE",
+            "lexeme": "{",
+            "start": 20,
+            "end": 21,
+            "line": 1,
+            "column": 21
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "çap",
+            "start": 22,
+            "end": 25,
+            "line": 1,
+            "column": 23,
+            "value": "çap"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 25,
+            "end": 26,
+            "line": 1,
+            "column": 26
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "0",
+            "start": 26,
+            "end": 27,
+            "line": 1,
+            "column": 27,
+            "value": "0"
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 27,
+            "end": 28,
+            "line": 1,
+            "column": 28
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 28,
+            "end": 29,
+            "line": 1,
+            "column": 29
+          },
+          {
+            "kind": "RBRACE",
+            "lexeme": "}",
+            "start": 30,
+            "end": 31,
+            "line": 1,
+            "column": 31
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 31,
+            "end": 31,
+            "line": 1,
+            "column": 32
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-023",
+      "source": "dəyişən x: Tam = 1 + 2 * 3;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "x",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "x"
+          },
+          {
+            "kind": "COLON",
+            "lexeme": ":",
+            "start": 9,
+            "end": 10,
+            "line": 1,
+            "column": 10
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "Tam",
+            "start": 11,
+            "end": 14,
+            "line": 1,
+            "column": 12,
+            "value": "Tam"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 15,
+            "end": 16,
+            "line": 1,
+            "column": 16
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "1",
+            "start": 17,
+            "end": 18,
+            "line": 1,
+            "column": 18,
+            "value": "1"
+          },
+          {
+            "kind": "PLUS",
+            "lexeme": "+",
+            "start": 19,
+            "end": 20,
+            "line": 1,
+            "column": 20
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "2",
+            "start": 21,
+            "end": 22,
+            "line": 1,
+            "column": 22,
+            "value": "2"
+          },
+          {
+            "kind": "STAR",
+            "lexeme": "*",
+            "start": 23,
+            "end": 24,
+            "line": 1,
+            "column": 24
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "3",
+            "start": 25,
+            "end": 26,
+            "line": 1,
+            "column": 26,
+            "value": "3"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 26,
+            "end": 27,
+            "line": 1,
+            "column": 27
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 27,
+            "end": 27,
+            "line": 1,
+            "column": 28
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-024",
+      "source": "dəyişən x: Tam = -a * b;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "x",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "x"
+          },
+          {
+            "kind": "COLON",
+            "lexeme": ":",
+            "start": 9,
+            "end": 10,
+            "line": 1,
+            "column": 10
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "Tam",
+            "start": 11,
+            "end": 14,
+            "line": 1,
+            "column": 12,
+            "value": "Tam"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 15,
+            "end": 16,
+            "line": 1,
+            "column": 16
+          },
+          {
+            "kind": "MINUS",
+            "lexeme": "-",
+            "start": 17,
+            "end": 18,
+            "line": 1,
+            "column": 18
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "a",
+            "start": 18,
+            "end": 19,
+            "line": 1,
+            "column": 19,
+            "value": "a"
+          },
+          {
+            "kind": "STAR",
+            "lexeme": "*",
+            "start": 20,
+            "end": 21,
+            "line": 1,
+            "column": 21
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "b",
+            "start": 22,
+            "end": 23,
+            "line": 1,
+            "column": 23,
+            "value": "b"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 23,
+            "end": 24,
+            "line": 1,
+            "column": 24
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 24,
+            "end": 24,
+            "line": 1,
+            "column": 25
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-025",
+      "source": "dəyişən x: Məntiqi = a və b və ya c;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "x",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "x"
+          },
+          {
+            "kind": "COLON",
+            "lexeme": ":",
+            "start": 9,
+            "end": 10,
+            "line": 1,
+            "column": 10
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "Məntiqi",
+            "start": 11,
+            "end": 18,
+            "line": 1,
+            "column": 12,
+            "value": "Məntiqi"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 19,
+            "end": 20,
+            "line": 1,
+            "column": 20
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "a",
+            "start": 21,
+            "end": 22,
+            "line": 1,
+            "column": 22,
+            "value": "a"
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "və",
+            "start": 23,
+            "end": 25,
+            "line": 1,
+            "column": 24,
+            "value": "və"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "b",
+            "start": 26,
+            "end": 27,
+            "line": 1,
+            "column": 27,
+            "value": "b"
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "və",
+            "start": 28,
+            "end": 30,
+            "line": 1,
+            "column": 29,
+            "value": "və"
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "ya",
+            "start": 31,
+            "end": 33,
+            "line": 1,
+            "column": 32,
+            "value": "ya"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "c",
+            "start": 34,
+            "end": 35,
+            "line": 1,
+            "column": 35,
+            "value": "c"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 35,
+            "end": 36,
+            "line": 1,
+            "column": 36
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 36,
+            "end": 36,
+            "line": 1,
+            "column": 37
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-026",
+      "source": "dəyişən x: Məntiqi = a < b < c;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "x",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "x"
+          },
+          {
+            "kind": "COLON",
+            "lexeme": ":",
+            "start": 9,
+            "end": 10,
+            "line": 1,
+            "column": 10
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "Məntiqi",
+            "start": 11,
+            "end": 18,
+            "line": 1,
+            "column": 12,
+            "value": "Məntiqi"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 19,
+            "end": 20,
+            "line": 1,
+            "column": 20
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "a",
+            "start": 21,
+            "end": 22,
+            "line": 1,
+            "column": 22,
+            "value": "a"
+          },
+          {
+            "kind": "LESS",
+            "lexeme": "<",
+            "start": 23,
+            "end": 24,
+            "line": 1,
+            "column": 24
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "b",
+            "start": 25,
+            "end": 26,
+            "line": 1,
+            "column": 26,
+            "value": "b"
+          },
+          {
+            "kind": "LESS",
+            "lexeme": "<",
+            "start": 27,
+            "end": 28,
+            "line": 1,
+            "column": 28
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "c",
+            "start": 29,
+            "end": 30,
+            "line": 1,
+            "column": 30,
+            "value": "c"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 30,
+            "end": 31,
+            "line": 1,
+            "column": 31
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 31,
+            "end": 31,
+            "line": 1,
+            "column": 32
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-027",
+      "source": "dəyişən x = hesabla(a, obyekt.sahə);",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "x",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "x"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "hesabla",
+            "start": 12,
+            "end": 19,
+            "line": 1,
+            "column": 13,
+            "value": "hesabla"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 19,
+            "end": 20,
+            "line": 1,
+            "column": 20
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "a",
+            "start": 20,
+            "end": 21,
+            "line": 1,
+            "column": 21,
+            "value": "a"
+          },
+          {
+            "kind": "COMMA",
+            "lexeme": ",",
+            "start": 21,
+            "end": 22,
+            "line": 1,
+            "column": 22
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "obyekt",
+            "start": 23,
+            "end": 29,
+            "line": 1,
+            "column": 24,
+            "value": "obyekt"
+          },
+          {
+            "kind": "DOT",
+            "lexeme": ".",
+            "start": 29,
+            "end": 30,
+            "line": 1,
+            "column": 30
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "sahə",
+            "start": 30,
+            "end": 34,
+            "line": 1,
+            "column": 31,
+            "value": "sahə"
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 34,
+            "end": 35,
+            "line": 1,
+            "column": 35
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 35,
+            "end": 36,
+            "line": 1,
+            "column": 36
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 36,
+            "end": 36,
+            "line": 1,
+            "column": 37
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-028",
+      "source": "dəyişən x = siyahı[i + 1];",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "x",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "x"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "siyahı",
+            "start": 12,
+            "end": 18,
+            "line": 1,
+            "column": 13,
+            "value": "siyahı"
+          },
+          {
+            "kind": "LBRACKET",
+            "lexeme": "[",
+            "start": 18,
+            "end": 19,
+            "line": 1,
+            "column": 19
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "i",
+            "start": 19,
+            "end": 20,
+            "line": 1,
+            "column": 20,
+            "value": "i"
+          },
+          {
+            "kind": "PLUS",
+            "lexeme": "+",
+            "start": 21,
+            "end": 22,
+            "line": 1,
+            "column": 22
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "1",
+            "start": 23,
+            "end": 24,
+            "line": 1,
+            "column": 24,
+            "value": "1"
+          },
+          {
+            "kind": "RBRACKET",
+            "lexeme": "]",
+            "start": 24,
+            "end": 25,
+            "line": 1,
+            "column": 25
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 25,
+            "end": 26,
+            "line": 1,
+            "column": 26
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 26,
+            "end": 26,
+            "line": 1,
+            "column": 27
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-029",
+      "source": "icraEt();",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "icraEt",
+            "start": 0,
+            "end": 6,
+            "line": 1,
+            "column": 1,
+            "value": "icraEt"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 6,
+            "end": 7,
+            "line": 1,
+            "column": 7
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 7,
+            "end": 8,
+            "line": 1,
+            "column": 8
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 9,
+            "end": 9,
+            "line": 1,
+            "column": 10
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-030",
+      "source": "42;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "INTEGER",
+            "lexeme": "42",
+            "start": 0,
+            "end": 2,
+            "line": 1,
+            "column": 1,
+            "value": "42"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 2,
+            "end": 3,
+            "line": 1,
+            "column": 3
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 3,
+            "end": 3,
+            "line": 1,
+            "column": 4
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-031",
+      "source": "dəyişən x = 1",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "x",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "x"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "1",
+            "start": 12,
+            "end": 13,
+            "line": 1,
+            "column": 13,
+            "value": "1"
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 13,
+            "end": 13,
+            "line": 1,
+            "column": 14
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-032",
+      "source": "funksiya f() { qaytar;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "funksiya",
+            "start": 0,
+            "end": 8,
+            "line": 1,
+            "column": 1,
+            "value": "funksiya"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "f",
+            "start": 9,
+            "end": 10,
+            "line": 1,
+            "column": 10,
+            "value": "f"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 11,
+            "end": 12,
+            "line": 1,
+            "column": 12
+          },
+          {
+            "kind": "LBRACE",
+            "lexeme": "{",
+            "start": 13,
+            "end": 14,
+            "line": 1,
+            "column": 14
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "qaytar",
+            "start": 15,
+            "end": 21,
+            "line": 1,
+            "column": 16,
+            "value": "qaytar"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 21,
+            "end": 22,
+            "line": 1,
+            "column": 22
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 22,
+            "end": 22,
+            "line": 1,
+            "column": 23
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-033",
+      "source": "əgər (a < b { f(); }",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "əgər",
+            "start": 0,
+            "end": 4,
+            "line": 1,
+            "column": 1,
+            "value": "əgər"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 5,
+            "end": 6,
+            "line": 1,
+            "column": 6
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "a",
+            "start": 6,
+            "end": 7,
+            "line": 1,
+            "column": 7,
+            "value": "a"
+          },
+          {
+            "kind": "LESS",
+            "lexeme": "<",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "b",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11,
+            "value": "b"
+          },
+          {
+            "kind": "LBRACE",
+            "lexeme": "{",
+            "start": 12,
+            "end": 13,
+            "line": 1,
+            "column": 13
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "f",
+            "start": 14,
+            "end": 15,
+            "line": 1,
+            "column": 15,
+            "value": "f"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 15,
+            "end": 16,
+            "line": 1,
+            "column": 16
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 16,
+            "end": 17,
+            "line": 1,
+            "column": 17
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 17,
+            "end": 18,
+            "line": 1,
+            "column": 18
+          },
+          {
+            "kind": "RBRACE",
+            "lexeme": "}",
+            "start": 19,
+            "end": 20,
+            "line": 1,
+            "column": 20
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 20,
+            "end": 20,
+            "line": 1,
+            "column": 21
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-034",
+      "source": "dəyişən x = ;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "x",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "x"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 12,
+            "end": 13,
+            "line": 1,
+            "column": 13
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 13,
+            "end": 13,
+            "line": 1,
+            "column": 14
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-035",
+      "source": "dəyişən şəhərƏhali: Tam = 1;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "şəhərƏhali",
+            "start": 8,
+            "end": 18,
+            "line": 1,
+            "column": 9,
+            "value": "şəhərƏhali"
+          },
+          {
+            "kind": "COLON",
+            "lexeme": ":",
+            "start": 18,
+            "end": 19,
+            "line": 1,
+            "column": 19
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "Tam",
+            "start": 20,
+            "end": 23,
+            "line": 1,
+            "column": 21,
+            "value": "Tam"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 24,
+            "end": 25,
+            "line": 1,
+            "column": 25
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "1",
+            "start": 26,
+            "end": 27,
+            "line": 1,
+            "column": 27,
+            "value": "1"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 27,
+            "end": 28,
+            "line": 1,
+            "column": 28
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 28,
+            "end": 28,
+            "line": 1,
+            "column": 29
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-036",
+      "source": "dəyişən Ad = 1; dəyişən ad = 2;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "Ad",
+            "start": 8,
+            "end": 10,
+            "line": 1,
+            "column": 9,
+            "value": "Ad"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 11,
+            "end": 12,
+            "line": 1,
+            "column": 12
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "1",
+            "start": 13,
+            "end": 14,
+            "line": 1,
+            "column": 14,
+            "value": "1"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 14,
+            "end": 15,
+            "line": 1,
+            "column": 15
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 16,
+            "end": 23,
+            "line": 1,
+            "column": 17,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "ad",
+            "start": 24,
+            "end": 26,
+            "line": 1,
+            "column": 25,
+            "value": "ad"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 27,
+            "end": 28,
+            "line": 1,
+            "column": 28
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "2",
+            "start": 29,
+            "end": 30,
+            "line": 1,
+            "column": 30,
+            "value": "2"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 30,
+            "end": 31,
+            "line": 1,
+            "column": 31
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 31,
+            "end": 31,
+            "line": 1,
+            "column": 32
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-037",
+      "source": "dəyişən é = 1; dəyişən é = 2;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "é",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "é"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "1",
+            "start": 12,
+            "end": 13,
+            "line": 1,
+            "column": 13,
+            "value": "1"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 13,
+            "end": 14,
+            "line": 1,
+            "column": 14
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 15,
+            "end": 22,
+            "line": 1,
+            "column": 16,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "é",
+            "start": 23,
+            "end": 25,
+            "line": 1,
+            "column": 24,
+            "value": "é"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 26,
+            "end": 27,
+            "line": 1,
+            "column": 27
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "2",
+            "start": 28,
+            "end": 29,
+            "line": 1,
+            "column": 29,
+            "value": "2"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 29,
+            "end": 30,
+            "line": 1,
+            "column": 30
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 30,
+            "end": 30,
+            "line": 1,
+            "column": 31
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-038",
+      "source": "dəyişən əgər = 1;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "əgər",
+            "start": 8,
+            "end": 12,
+            "line": 1,
+            "column": 9,
+            "value": "əgər"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 13,
+            "end": 14,
+            "line": 1,
+            "column": 14
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "1",
+            "start": 15,
+            "end": 16,
+            "line": 1,
+            "column": 16,
+            "value": "1"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 16,
+            "end": 17,
+            "line": 1,
+            "column": 17
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 17,
+            "end": 17,
+            "line": 1,
+            "column": 18
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-039",
+      "source": "dəyişən `əgər` = 1;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "ERROR",
+            "lexeme": "`",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "əgər",
+            "start": 9,
+            "end": 13,
+            "line": 1,
+            "column": 10,
+            "value": "əgər"
+          },
+          {
+            "kind": "ERROR",
+            "lexeme": "`",
+            "start": 13,
+            "end": 14,
+            "line": 1,
+            "column": 14
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 15,
+            "end": 16,
+            "line": 1,
+            "column": 16
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "1",
+            "start": 17,
+            "end": 18,
+            "line": 1,
+            "column": 18,
+            "value": "1"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 18,
+            "end": 19,
+            "line": 1,
+            "column": 19
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 19,
+            "end": 19,
+            "line": 1,
+            "column": 20
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "LEX_UNEXPECTED_CHARACTER",
+            "message": "Unexpected character",
+            "start": 8,
+            "line": 1,
+            "column": 9,
+            "end": 9
+          },
+          {
+            "code": "LEX_UNEXPECTED_CHARACTER",
+            "message": "Unexpected character",
+            "start": 13,
+            "line": 1,
+            "column": 14,
+            "end": 14
+          }
+        ]
+      }
+    },
+    {
+      "id": "AZG-040",
+      "source": "dəyişən mətn: Mətn = \"I, İ, i, ı\";",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "mətn",
+            "start": 8,
+            "end": 12,
+            "line": 1,
+            "column": 9,
+            "value": "mətn"
+          },
+          {
+            "kind": "COLON",
+            "lexeme": ":",
+            "start": 12,
+            "end": 13,
+            "line": 1,
+            "column": 13
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "Mətn",
+            "start": 14,
+            "end": 18,
+            "line": 1,
+            "column": 15,
+            "value": "Mətn"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 19,
+            "end": 20,
+            "line": 1,
+            "column": 20
+          },
+          {
+            "kind": "STRING",
+            "lexeme": "\"I, İ, i, ı\"",
+            "start": 21,
+            "end": 33,
+            "line": 1,
+            "column": 22,
+            "value": "I, İ, i, ı"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 33,
+            "end": 34,
+            "line": 1,
+            "column": 34
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 34,
+            "end": 34,
+            "line": 1,
+            "column": 35
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-041",
+      "source": "dəyişən nəticə = a və ya b;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "nəticə",
+            "start": 8,
+            "end": 14,
+            "line": 1,
+            "column": 9,
+            "value": "nəticə"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 15,
+            "end": 16,
+            "line": 1,
+            "column": 16
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "a",
+            "start": 17,
+            "end": 18,
+            "line": 1,
+            "column": 18,
+            "value": "a"
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "və",
+            "start": 19,
+            "end": 21,
+            "line": 1,
+            "column": 20,
+            "value": "və"
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "ya",
+            "start": 22,
+            "end": 24,
+            "line": 1,
+            "column": 23,
+            "value": "ya"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "b",
+            "start": 25,
+            "end": 26,
+            "line": 1,
+            "column": 26,
+            "value": "b"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 26,
+            "end": 27,
+            "line": 1,
+            "column": 27
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 27,
+            "end": 27,
+            "line": 1,
+            "column": 28
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-042",
+      "source": "dövr (i içində 1..5) { f(i); }",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dövr",
+            "start": 0,
+            "end": 4,
+            "line": 1,
+            "column": 1,
+            "value": "dövr"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 5,
+            "end": 6,
+            "line": 1,
+            "column": 6
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "i",
+            "start": 6,
+            "end": 7,
+            "line": 1,
+            "column": 7,
+            "value": "i"
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "içində",
+            "start": 8,
+            "end": 14,
+            "line": 1,
+            "column": 9,
+            "value": "içində"
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "1",
+            "start": 15,
+            "end": 16,
+            "line": 1,
+            "column": 16,
+            "value": "1"
+          },
+          {
+            "kind": "RANGE",
+            "lexeme": "..",
+            "start": 16,
+            "end": 18,
+            "line": 1,
+            "column": 17
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "5",
+            "start": 18,
+            "end": 19,
+            "line": 1,
+            "column": 19,
+            "value": "5"
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 19,
+            "end": 20,
+            "line": 1,
+            "column": 20
+          },
+          {
+            "kind": "LBRACE",
+            "lexeme": "{",
+            "start": 21,
+            "end": 22,
+            "line": 1,
+            "column": 22
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "f",
+            "start": 23,
+            "end": 24,
+            "line": 1,
+            "column": 24,
+            "value": "f"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 24,
+            "end": 25,
+            "line": 1,
+            "column": 25
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "i",
+            "start": 25,
+            "end": 26,
+            "line": 1,
+            "column": 26,
+            "value": "i"
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 26,
+            "end": 27,
+            "line": 1,
+            "column": 27
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 27,
+            "end": 28,
+            "line": 1,
+            "column": 28
+          },
+          {
+            "kind": "RBRACE",
+            "lexeme": "}",
+            "start": 29,
+            "end": 30,
+            "line": 1,
+            "column": 30
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 30,
+            "end": 30,
+            "line": 1,
+            "column": 31
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-043",
+      "source": "modul əsas;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "modul",
+            "start": 0,
+            "end": 5,
+            "line": 1,
+            "column": 1,
+            "value": "modul"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "əsas",
+            "start": 6,
+            "end": 10,
+            "line": 1,
+            "column": 7,
+            "value": "əsas"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 11,
+            "end": 11,
+            "line": 1,
+            "column": 12
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-044",
+      "source": "dəyişən x: Tam = 1;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "x",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "x"
+          },
+          {
+            "kind": "COLON",
+            "lexeme": ":",
+            "start": 9,
+            "end": 10,
+            "line": 1,
+            "column": 10
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "Tam",
+            "start": 11,
+            "end": 14,
+            "line": 1,
+            "column": 12,
+            "value": "Tam"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 15,
+            "end": 16,
+            "line": 1,
+            "column": 16
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "1",
+            "start": 17,
+            "end": 18,
+            "line": 1,
+            "column": 18,
+            "value": "1"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 18,
+            "end": 19,
+            "line": 1,
+            "column": 19
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 19,
+            "end": 19,
+            "line": 1,
+            "column": 20
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-045",
+      "source": "çap(\"salam\");",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "çap",
+            "start": 0,
+            "end": 3,
+            "line": 1,
+            "column": 1,
+            "value": "çap"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 3,
+            "end": 4,
+            "line": 1,
+            "column": 4
+          },
+          {
+            "kind": "STRING",
+            "lexeme": "\"salam\"",
+            "start": 4,
+            "end": 11,
+            "line": 1,
+            "column": 5,
+            "value": "salam"
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 11,
+            "end": 12,
+            "line": 1,
+            "column": 12
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 12,
+            "end": 13,
+            "line": 1,
+            "column": 13
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 13,
+            "end": 13,
+            "line": 1,
+            "column": 14
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-046",
+      "source": "dəyişən say: Tam = 12345;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "say",
+            "start": 8,
+            "end": 11,
+            "line": 1,
+            "column": 9,
+            "value": "say"
+          },
+          {
+            "kind": "COLON",
+            "lexeme": ":",
+            "start": 11,
+            "end": 12,
+            "line": 1,
+            "column": 12
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "Tam",
+            "start": 13,
+            "end": 16,
+            "line": 1,
+            "column": 14,
+            "value": "Tam"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 17,
+            "end": 18,
+            "line": 1,
+            "column": 18
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "12345",
+            "start": 19,
+            "end": 24,
+            "line": 1,
+            "column": 20,
+            "value": "12345"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 24,
+            "end": 25,
+            "line": 1,
+            "column": 25
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 25,
+            "end": 25,
+            "line": 1,
+            "column": 26
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-047",
+      "source": "dəyişən ölçü: Həqiqi = 12.50;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "ölçü",
+            "start": 8,
+            "end": 12,
+            "line": 1,
+            "column": 9,
+            "value": "ölçü"
+          },
+          {
+            "kind": "COLON",
+            "lexeme": ":",
+            "start": 12,
+            "end": 13,
+            "line": 1,
+            "column": 13
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "Həqiqi",
+            "start": 14,
+            "end": 20,
+            "line": 1,
+            "column": 15,
+            "value": "Həqiqi"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 21,
+            "end": 22,
+            "line": 1,
+            "column": 22
+          },
+          {
+            "kind": "FLOAT",
+            "lexeme": "12.50",
+            "start": 23,
+            "end": 28,
+            "line": 1,
+            "column": 24,
+            "value": "12.50"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 28,
+            "end": 29,
+            "line": 1,
+            "column": 29
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 29,
+            "end": 29,
+            "line": 1,
+            "column": 30
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-048",
+      "source": "dəyişən n: Həqiqi = 6.02e23;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "n",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "n"
+          },
+          {
+            "kind": "COLON",
+            "lexeme": ":",
+            "start": 9,
+            "end": 10,
+            "line": 1,
+            "column": 10
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "Həqiqi",
+            "start": 11,
+            "end": 17,
+            "line": 1,
+            "column": 12,
+            "value": "Həqiqi"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 18,
+            "end": 19,
+            "line": 1,
+            "column": 19
+          },
+          {
+            "kind": "FLOAT",
+            "lexeme": "6.02e23",
+            "start": 20,
+            "end": 27,
+            "line": 1,
+            "column": 21,
+            "value": "6.02e23"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 27,
+            "end": 28,
+            "line": 1,
+            "column": 28
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 28,
+            "end": 28,
+            "line": 1,
+            "column": 29
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-049",
+      "source": "dövr (i içində 1..5) { çap(i); }",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dövr",
+            "start": 0,
+            "end": 4,
+            "line": 1,
+            "column": 1,
+            "value": "dövr"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 5,
+            "end": 6,
+            "line": 1,
+            "column": 6
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "i",
+            "start": 6,
+            "end": 7,
+            "line": 1,
+            "column": 7,
+            "value": "i"
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "içində",
+            "start": 8,
+            "end": 14,
+            "line": 1,
+            "column": 9,
+            "value": "içində"
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "1",
+            "start": 15,
+            "end": 16,
+            "line": 1,
+            "column": 16,
+            "value": "1"
+          },
+          {
+            "kind": "RANGE",
+            "lexeme": "..",
+            "start": 16,
+            "end": 18,
+            "line": 1,
+            "column": 17
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "5",
+            "start": 18,
+            "end": 19,
+            "line": 1,
+            "column": 19,
+            "value": "5"
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 19,
+            "end": 20,
+            "line": 1,
+            "column": 20
+          },
+          {
+            "kind": "LBRACE",
+            "lexeme": "{",
+            "start": 21,
+            "end": 22,
+            "line": 1,
+            "column": 22
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "çap",
+            "start": 23,
+            "end": 26,
+            "line": 1,
+            "column": 24,
+            "value": "çap"
+          },
+          {
+            "kind": "LPAREN",
+            "lexeme": "(",
+            "start": 26,
+            "end": 27,
+            "line": 1,
+            "column": 27
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "i",
+            "start": 27,
+            "end": 28,
+            "line": 1,
+            "column": 28,
+            "value": "i"
+          },
+          {
+            "kind": "RPAREN",
+            "lexeme": ")",
+            "start": 28,
+            "end": 29,
+            "line": 1,
+            "column": 29
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 29,
+            "end": 30,
+            "line": 1,
+            "column": 30
+          },
+          {
+            "kind": "RBRACE",
+            "lexeme": "}",
+            "start": 31,
+            "end": 32,
+            "line": 1,
+            "column": 32
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 32,
+            "end": 32,
+            "line": 1,
+            "column": 33
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-050",
+      "source": "dəyişən n = 1e+;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "n",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "n"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "ERROR",
+            "lexeme": "1e+",
+            "start": 12,
+            "end": 15,
+            "line": 1,
+            "column": 13
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 15,
+            "end": 16,
+            "line": 1,
+            "column": 16
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 16,
+            "end": 16,
+            "line": 1,
+            "column": 17
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "LEX_MALFORMED_NUMBER",
+            "message": "Malformed numeric literal",
+            "start": 12,
+            "line": 1,
+            "column": 13,
+            "end": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "AZG-051",
+      "source": "dəyişən n = 12abc;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "n",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "n"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "ERROR",
+            "lexeme": "12abc",
+            "start": 12,
+            "end": 17,
+            "line": 1,
+            "column": 13
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 17,
+            "end": 18,
+            "line": 1,
+            "column": 18
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 18,
+            "end": 18,
+            "line": 1,
+            "column": 19
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "LEX_MALFORMED_NUMBER",
+            "message": "Malformed numeric literal",
+            "start": 12,
+            "line": 1,
+            "column": 13,
+            "end": 17
+          }
+        ]
+      }
+    },
+    {
+      "id": "AZG-052",
+      "source": "dəyişən s: Mətn = \"sətir\\n\\t\\\"son\";",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "s",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "s"
+          },
+          {
+            "kind": "COLON",
+            "lexeme": ":",
+            "start": 9,
+            "end": 10,
+            "line": 1,
+            "column": 10
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "Mətn",
+            "start": 11,
+            "end": 15,
+            "line": 1,
+            "column": 12,
+            "value": "Mətn"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 16,
+            "end": 17,
+            "line": 1,
+            "column": 17
+          },
+          {
+            "kind": "STRING",
+            "lexeme": "\"sətir\\n\\t\\\"son\"",
+            "start": 18,
+            "end": 34,
+            "line": 1,
+            "column": 19,
+            "value": "sətir\n\t\"son"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 34,
+            "end": 35,
+            "line": 1,
+            "column": 35
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 35,
+            "end": 35,
+            "line": 1,
+            "column": 36
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-053",
+      "source": "dəyişən s = \"salam\\q\";",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "s",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "s"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "ERROR",
+            "lexeme": "\"salam\\q\";",
+            "start": 12,
+            "end": 22,
+            "line": 1,
+            "column": 13
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 22,
+            "end": 22,
+            "line": 1,
+            "column": 23
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "LEX_INVALID_ESCAPE",
+            "message": "Invalid string escape",
+            "start": 12,
+            "line": 1,
+            "column": 13,
+            "end": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "AZG-054",
+      "source": "dəyişən s = \"birinci\nikinci\";",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "s",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "s"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "ERROR",
+            "lexeme": "\"birinci",
+            "start": 12,
+            "end": 20,
+            "line": 1,
+            "column": 13
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "ikinci",
+            "start": 21,
+            "end": 27,
+            "line": 2,
+            "column": 1,
+            "value": "ikinci"
+          },
+          {
+            "kind": "ERROR",
+            "lexeme": "\";",
+            "start": 27,
+            "end": 29,
+            "line": 2,
+            "column": 7
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 29,
+            "end": 29,
+            "line": 2,
+            "column": 9
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "LEX_NEWLINE_IN_STRING",
+            "message": "Unescaped line ending in string",
+            "start": 12,
+            "line": 1,
+            "column": 13,
+            "end": 20
+          },
+          {
+            "code": "LEX_UNTERMINATED_STRING",
+            "message": "Unterminated string literal",
+            "start": 27,
+            "line": 2,
+            "column": 7,
+            "end": 29
+          }
+        ]
+      }
+    },
+    {
+      "id": "AZG-055",
+      "source": "dəyişən x = 1; // comment\nx = x + 1;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "x",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "x"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "1",
+            "start": 12,
+            "end": 13,
+            "line": 1,
+            "column": 13,
+            "value": "1"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 13,
+            "end": 14,
+            "line": 1,
+            "column": 14
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "x",
+            "start": 26,
+            "end": 27,
+            "line": 2,
+            "column": 1,
+            "value": "x"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 28,
+            "end": 29,
+            "line": 2,
+            "column": 3
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "x",
+            "start": 30,
+            "end": 31,
+            "line": 2,
+            "column": 5,
+            "value": "x"
+          },
+          {
+            "kind": "PLUS",
+            "lexeme": "+",
+            "start": 32,
+            "end": 33,
+            "line": 2,
+            "column": 7
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "1",
+            "start": 34,
+            "end": 35,
+            "line": 2,
+            "column": 9,
+            "value": "1"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 35,
+            "end": 36,
+            "line": 2,
+            "column": 10
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 36,
+            "end": 36,
+            "line": 2,
+            "column": 11
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-056",
+      "source": "dəyişən x = 1; /* note */ x = 2;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "x",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "x"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "1",
+            "start": 12,
+            "end": 13,
+            "line": 1,
+            "column": 13,
+            "value": "1"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 13,
+            "end": 14,
+            "line": 1,
+            "column": 14
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "x",
+            "start": 26,
+            "end": 27,
+            "line": 1,
+            "column": 27,
+            "value": "x"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 28,
+            "end": 29,
+            "line": 1,
+            "column": 29
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "2",
+            "start": 30,
+            "end": 31,
+            "line": 1,
+            "column": 31,
+            "value": "2"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 31,
+            "end": 32,
+            "line": 1,
+            "column": 32
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 32,
+            "end": 32,
+            "line": 1,
+            "column": 33
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-057",
+      "source": "dəyişən x = 1; /* not closed",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "x",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "x"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "1",
+            "start": 12,
+            "end": 13,
+            "line": 1,
+            "column": 13,
+            "value": "1"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 13,
+            "end": 14,
+            "line": 1,
+            "column": 14
+          },
+          {
+            "kind": "ERROR",
+            "lexeme": "/* not closed",
+            "start": 15,
+            "end": 28,
+            "line": 1,
+            "column": 16
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 28,
+            "end": 28,
+            "line": 1,
+            "column": 29
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "LEX_UNTERMINATED_BLOCK_COMMENT",
+            "message": "Unterminated block comment",
+            "start": 15,
+            "line": 1,
+            "column": 16,
+            "end": 28
+          }
+        ]
+      }
+    },
+    {
+      "id": "AZG-058",
+      "source": "dəyişən x = 8 / 2;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "x",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "x"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "8",
+            "start": 12,
+            "end": 13,
+            "line": 1,
+            "column": 13,
+            "value": "8"
+          },
+          {
+            "kind": "SLASH",
+            "lexeme": "/",
+            "start": 14,
+            "end": 15,
+            "line": 1,
+            "column": 15
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "2",
+            "start": 16,
+            "end": 17,
+            "line": 1,
+            "column": 17,
+            "value": "2"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 17,
+            "end": 18,
+            "line": 1,
+            "column": 18
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 18,
+            "end": 18,
+            "line": 1,
+            "column": 19
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-059",
+      "source": "dəyişən ad/* separator */soyad = 1;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "ad",
+            "start": 8,
+            "end": 10,
+            "line": 1,
+            "column": 9,
+            "value": "ad"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "soyad",
+            "start": 25,
+            "end": 30,
+            "line": 1,
+            "column": 26,
+            "value": "soyad"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 31,
+            "end": 32,
+            "line": 1,
+            "column": 32
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "1",
+            "start": 33,
+            "end": 34,
+            "line": 1,
+            "column": 34,
+            "value": "1"
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 34,
+            "end": 35,
+            "line": 1,
+            "column": 35
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 35,
+            "end": 35,
+            "line": 1,
+            "column": 36
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-060",
+      "source": "dəyişən s = \"salam;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "s",
+            "start": 8,
+            "end": 9,
+            "line": 1,
+            "column": 9,
+            "value": "s"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 10,
+            "end": 11,
+            "line": 1,
+            "column": 11
+          },
+          {
+            "kind": "ERROR",
+            "lexeme": "\"salam;",
+            "start": 12,
+            "end": 19,
+            "line": 1,
+            "column": 13
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 19,
+            "end": 19,
+            "line": 1,
+            "column": 20
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "LEX_UNTERMINATED_STRING",
+            "message": "Unterminated string literal",
+            "start": 12,
+            "line": 1,
+            "column": 13,
+            "end": 19
+          }
+        ]
+      }
+    }
+  ]
+}
