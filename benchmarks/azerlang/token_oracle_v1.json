@@ -7052,11 +7052,11 @@
         ],
         "diagnostics": [
           {
-            "code": "LEX_UNTERMINATED_STRING",
-            "message": "Unterminated string literal",
-            "start": 12,
+            "code": "LEX_INCOMPLETE_ESCAPE",
+            "message": "String escape introducer is incomplete at end of input",
+            "start": 16,
             "line": 1,
-            "column": 13,
+            "column": 17,
             "end": 17
           }
         ]
@@ -7148,11 +7148,225 @@
         ],
         "diagnostics": []
       }
+    },
+    {
+      "id": "AZG-076",
+      "source": "dəyişən qalıq = 7 % 3;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "qalıq",
+            "start": 8,
+            "end": 13,
+            "line": 1,
+            "column": 9,
+            "value": "qalıq"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 14,
+            "end": 15,
+            "line": 1,
+            "column": 15
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "7",
+            "start": 16,
+            "end": 17,
+            "line": 1,
+            "column": 17,
+            "value": 7
+          },
+          {
+            "kind": "PERCENT",
+            "lexeme": "%",
+            "start": 18,
+            "end": 19,
+            "line": 1,
+            "column": 19
+          },
+          {
+            "kind": "INTEGER",
+            "lexeme": "3",
+            "start": 20,
+            "end": 21,
+            "line": 1,
+            "column": 21,
+            "value": 3
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 21,
+            "end": 22,
+            "line": 1,
+            "column": 22
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 22,
+            "end": 22,
+            "line": 1,
+            "column": 23
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-077",
+      "source": "dəyişən nəticə = deyil doğru;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "nəticə",
+            "start": 8,
+            "end": 14,
+            "line": 1,
+            "column": 9,
+            "value": "nəticə"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 15,
+            "end": 16,
+            "line": 1,
+            "column": 16
+          },
+          {
+            "kind": "KEYWORD",
+            "lexeme": "deyil",
+            "start": 17,
+            "end": 22,
+            "line": 1,
+            "column": 18,
+            "value": "deyil"
+          },
+          {
+            "kind": "BOOLEAN",
+            "lexeme": "doğru",
+            "start": 23,
+            "end": 28,
+            "line": 1,
+            "column": 24,
+            "value": true
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 28,
+            "end": 29,
+            "line": 1,
+            "column": 29
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 29,
+            "end": 29,
+            "line": 1,
+            "column": 30
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AZG-078",
+      "source": "dəyişən nəticə = !doğru;",
+      "expected_lexing": {
+        "tokens": [
+          {
+            "kind": "KEYWORD",
+            "lexeme": "dəyişən",
+            "start": 0,
+            "end": 7,
+            "line": 1,
+            "column": 1,
+            "value": "dəyişən"
+          },
+          {
+            "kind": "IDENTIFIER",
+            "lexeme": "nəticə",
+            "start": 8,
+            "end": 14,
+            "line": 1,
+            "column": 9,
+            "value": "nəticə"
+          },
+          {
+            "kind": "ASSIGN",
+            "lexeme": "=",
+            "start": 15,
+            "end": 16,
+            "line": 1,
+            "column": 16
+          },
+          {
+            "kind": "BANG",
+            "lexeme": "!",
+            "start": 17,
+            "end": 18,
+            "line": 1,
+            "column": 18
+          },
+          {
+            "kind": "BOOLEAN",
+            "lexeme": "doğru",
+            "start": 18,
+            "end": 23,
+            "line": 1,
+            "column": 19,
+            "value": true
+          },
+          {
+            "kind": "SEMICOLON",
+            "lexeme": ";",
+            "start": 23,
+            "end": 24,
+            "line": 1,
+            "column": 24
+          },
+          {
+            "kind": "EOF",
+            "lexeme": "",
+            "start": 24,
+            "end": 24,
+            "line": 1,
+            "column": 25
+          }
+        ],
+        "diagnostics": []
+      }
     }
   ],
   "summary": {
-    "cases": 75,
-    "tokens": 748,
+    "cases": 78,
+    "tokens": 771,
     "errors": 15,
     "diagnostics": 15,
     "diagnosticCases": 13
