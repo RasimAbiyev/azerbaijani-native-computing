@@ -1,0 +1,451 @@
+{
+  "dataset_id": "AZERLANG-MORPH-CANDIDATES-001",
+  "title": "AZERLANG Azerbaijani Morphology Candidate Test Set",
+  "version": "0.1.0",
+  "created": "2026-12-20",
+  "project": "ANC",
+  "component": "AZERLANG",
+  "phase": "Phase 1 - Prior Art, Literature Review & Novelty Assessment",
+  "status": "candidate_research_data_not_gold_standard",
+  "intended_use": "Design and annotation scaffold for evaluating Azerbaijani morphological analysis relevant to AZERLANG. Not yet a validated benchmark and not an implementation test suite.",
+  "scope": {
+    "language": "Azerbaijani",
+    "variety": "Standard Azerbaijan Azerbaijani",
+    "script": "Latin",
+    "coverage": [
+      "six core nominal cases",
+      "plural + case",
+      "possessive + case",
+      "basic verb inflection",
+      "selected vowel harmony and buffer segment patterns",
+      "surface-form ambiguity"
+    ],
+    "exclusions": [
+      "dialectal variation",
+      "Cyrillic and Arabic scripts",
+      "comprehensive derivational morphology",
+      "full verbal paradigm",
+      "proper-name inflection"
+    ]
+  },
+  "annotation_policy": {
+    "labels_are_provisional": true,
+    "gold_standard": false,
+    "analyzer_outputs_included": false,
+    "native_speaker_review_required": true,
+    "grammar_review_required": true,
+    "note": "Morpheme segmentation and feature labels are candidate annotations. Do not use these entries as gold labels until independently checked against a dedicated Azerbaijani grammar, native-speaker judgments, and analyzer output where available."
+  },
+  "fields": {
+    "id": "Stable case identifier.",
+    "surface": "Observed orthographic surface form.",
+    "category": "Evaluation category.",
+    "target_analysis": "Intended analysis label, where applicable.",
+    "morphemes": "Candidate segmentation; buffer segments may be shown separately.",
+    "status": "Candidate ambiguity/analysis status.",
+    "note": "Reason for inclusion and known caveat."
+  },
+  "cases": [
+    {
+      "id": "AZM-001",
+      "surface": "kitab",
+      "category": "basic_case",
+      "target_analysis": "nominative",
+      "morphemes": [
+        "kitab"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "Noun stem in unmarked nominative form."
+    },
+    {
+      "id": "AZM-002",
+      "surface": "kitabın",
+      "category": "basic_case",
+      "target_analysis": "genitive",
+      "morphemes": [
+        "kitab",
+        "-ın"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "Genitive form; suffix vowel follows the final vowel of the loanword."
+    },
+    {
+      "id": "AZM-003",
+      "surface": "kitaba",
+      "category": "basic_case",
+      "target_analysis": "dative",
+      "morphemes": [
+        "kitab",
+        "-a"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "Dative/goal form."
+    },
+    {
+      "id": "AZM-004",
+      "surface": "kitabı",
+      "category": "basic_case",
+      "target_analysis": "accusative",
+      "morphemes": [
+        "kitab",
+        "-ı"
+      ],
+      "status": "ambiguous_candidate",
+      "note": "Can also be analyzed as kitab + third-person singular possessive; context is required."
+    },
+    {
+      "id": "AZM-005",
+      "surface": "kitabda",
+      "category": "basic_case",
+      "target_analysis": "locative",
+      "morphemes": [
+        "kitab",
+        "-da"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "Locative form."
+    },
+    {
+      "id": "AZM-006",
+      "surface": "kitabdan",
+      "category": "basic_case",
+      "target_analysis": "ablative",
+      "morphemes": [
+        "kitab",
+        "-dan"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "Ablative/source form."
+    },
+    {
+      "id": "AZM-007",
+      "surface": "evlər",
+      "category": "number_case",
+      "target_analysis": "plural_nominative",
+      "morphemes": [
+        "ev",
+        "-lər"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "Plural nominative."
+    },
+    {
+      "id": "AZM-008",
+      "surface": "evlərə",
+      "category": "number_case",
+      "target_analysis": "plural_dative",
+      "morphemes": [
+        "ev",
+        "-lər",
+        "-ə"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "Plural dative."
+    },
+    {
+      "id": "AZM-009",
+      "surface": "evlərdə",
+      "category": "number_case",
+      "target_analysis": "plural_locative",
+      "morphemes": [
+        "ev",
+        "-lər",
+        "-də"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "Plural locative."
+    },
+    {
+      "id": "AZM-010",
+      "surface": "evlərdən",
+      "category": "number_case",
+      "target_analysis": "plural_ablative",
+      "morphemes": [
+        "ev",
+        "-lər",
+        "-dən"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "Plural ablative."
+    },
+    {
+      "id": "AZM-011",
+      "surface": "kitablar",
+      "category": "number_case",
+      "target_analysis": "plural_nominative",
+      "morphemes": [
+        "kitab",
+        "-lar"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "Plural suffix follows the final back vowel of the loanword."
+    },
+    {
+      "id": "AZM-012",
+      "surface": "kitablara",
+      "category": "number_case",
+      "target_analysis": "plural_dative",
+      "morphemes": [
+        "kitab",
+        "-lar",
+        "-a"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "Plural dative; nominal sequence is stem + number + case."
+    },
+    {
+      "id": "AZM-013",
+      "surface": "evim",
+      "category": "possessive_case",
+      "target_analysis": "possessive_1sg_nominative",
+      "morphemes": [
+        "ev",
+        "-im"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "First-person singular possessive."
+    },
+    {
+      "id": "AZM-014",
+      "surface": "evimdə",
+      "category": "possessive_case",
+      "target_analysis": "possessive_1sg_locative",
+      "morphemes": [
+        "ev",
+        "-im",
+        "-də"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "Possessive suffix precedes locative."
+    },
+    {
+      "id": "AZM-015",
+      "surface": "evinin",
+      "category": "possessive_case",
+      "target_analysis": "possessive_2sg_genitive",
+      "morphemes": [
+        "ev",
+        "-in",
+        "-in"
+      ],
+      "status": "ambiguous_candidate",
+      "note": "Intended reading: your house + genitive; alternative segmentations/context must be checked."
+    },
+    {
+      "id": "AZM-016",
+      "surface": "evimizdə",
+      "category": "possessive_case",
+      "target_analysis": "possessive_1pl_locative",
+      "morphemes": [
+        "ev",
+        "-imiz",
+        "-də"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "First-person plural possessive plus locative."
+    },
+    {
+      "id": "AZM-017",
+      "surface": "kitabında",
+      "category": "possessive_case",
+      "target_analysis": "possessive_3sg_locative",
+      "morphemes": [
+        "kitab",
+        "-ı",
+        "-n",
+        "-da"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "Third-person singular possessive followed by locative; buffer n is represented explicitly."
+    },
+    {
+      "id": "AZM-018",
+      "surface": "kitabımızdan",
+      "category": "possessive_case",
+      "target_analysis": "possessive_1pl_ablative",
+      "morphemes": [
+        "kitab",
+        "-ımız",
+        "-dan"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "First-person plural possessive plus ablative."
+    },
+    {
+      "id": "AZM-019",
+      "surface": "gəlirəm",
+      "category": "verb_inflection",
+      "target_analysis": "present_1sg",
+      "morphemes": [
+        "gəl",
+        "-ir",
+        "-əm"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "Present-tense first-person singular; segmentation is a working hypothesis."
+    },
+    {
+      "id": "AZM-020",
+      "surface": "gəlirsən",
+      "category": "verb_inflection",
+      "target_analysis": "present_2sg",
+      "morphemes": [
+        "gəl",
+        "-ir",
+        "-sən"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "Present-tense second-person singular; segmentation is a working hypothesis."
+    },
+    {
+      "id": "AZM-021",
+      "surface": "gəldim",
+      "category": "verb_inflection",
+      "target_analysis": "past_1sg",
+      "morphemes": [
+        "gəl",
+        "-di",
+        "-m"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "Past-tense first-person singular."
+    },
+    {
+      "id": "AZM-022",
+      "surface": "gəlmədim",
+      "category": "verb_inflection",
+      "target_analysis": "negative_past_1sg",
+      "morphemes": [
+        "gəl",
+        "-mə",
+        "-di",
+        "-m"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "Negative past first-person singular."
+    },
+    {
+      "id": "AZM-023",
+      "surface": "gələcək",
+      "category": "verb_inflection",
+      "target_analysis": "future_3sg_or_unmarked",
+      "morphemes": [
+        "gəl",
+        "-əcək"
+      ],
+      "status": "context_sensitive_candidate",
+      "note": "Future form; person/number interpretation depends on clause context."
+    },
+    {
+      "id": "AZM-024",
+      "surface": "gələcəksən",
+      "category": "verb_inflection",
+      "target_analysis": "future_2sg",
+      "morphemes": [
+        "gəl",
+        "-əcək",
+        "-sən"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "Future second-person singular."
+    },
+    {
+      "id": "AZM-025",
+      "surface": "qızlar",
+      "category": "harmony_and_allomorphy",
+      "target_analysis": "plural_back_vowel",
+      "morphemes": [
+        "qız",
+        "-lar"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "Back-vowel environment selects -lar."
+    },
+    {
+      "id": "AZM-026",
+      "surface": "güllər",
+      "category": "harmony_and_allomorphy",
+      "target_analysis": "plural_front_vowel",
+      "morphemes": [
+        "gül",
+        "-lər"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "Front-vowel environment selects -lər."
+    },
+    {
+      "id": "AZM-027",
+      "surface": "qapıya",
+      "category": "harmony_and_allomorphy",
+      "target_analysis": "dative_buffer_y",
+      "morphemes": [
+        "qapı",
+        "-y",
+        "-a"
+      ],
+      "status": "unambiguous_candidate",
+      "note": "Dative after a vowel-final stem uses a buffer y."
+    },
+    {
+      "id": "AZM-028",
+      "surface": "kitabı",
+      "category": "ambiguity",
+      "target_analysis": "accusative_or_possessive_3sg",
+      "morphemes": [
+        "kitab",
+        "-ı"
+      ],
+      "status": "ambiguous_candidate",
+      "note": "Same surface form can encode accusative or third-person singular possession."
+    },
+    {
+      "id": "AZM-029",
+      "surface": "evin",
+      "category": "ambiguity",
+      "target_analysis": "genitive_or_possessive_2sg",
+      "morphemes": [
+        "ev",
+        "-in"
+      ],
+      "status": "ambiguous_candidate",
+      "note": "Same surface form can encode genitive or second-person singular possession."
+    },
+    {
+      "id": "AZM-030",
+      "surface": "yaz",
+      "category": "ambiguity",
+      "target_analysis": "noun_or_verb_imperative",
+      "morphemes": [
+        "yaz"
+      ],
+      "status": "ambiguous_candidate",
+      "note": "Can be a noun meaning summer or the imperative form of the verb 'to write'."
+    }
+  ],
+  "sources": [
+    {
+      "citation": "Ghaffarvand Mokari & Werner (2017), Azerbaijani, Journal of the International Phonetic Association",
+      "url": "https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/azerbaijani/EC9EF0910D4B8B6C24937E5C49F59A82"
+    },
+    {
+      "citation": "Erfani (2012), Azeri morphosyntax dissertation",
+      "url": "https://www.sfu.ca/~gerdts/teaching/ParisaErfani2012_Azeri_Morphosyntax.pdf"
+    },
+    {
+      "citation": "Özenç, Ehsani & Solak (2018), MorAz: an Open-source Morphological Analyzer for Azerbaijani Turkish",
+      "url": "https://aclanthology.org/D18-2005/"
+    },
+    {
+      "citation": "A Grammar of Contemporary Azerbaijani, Garibova & Aliyeva",
+      "url": "https://www.researchgate.net/publication/387296040_JALA_GARIBOVA_SABINA_ALIYEVA_A_GRAMMAR_OF_CONTEMPORARY_AZERBAIJANI_A_GRAMMAR_OF_CONTEMPORARY_AZERBAIJANI"
+    }
+  ],
+  "next_validation_steps": [
+    "Check each surface form and segmentation against a dedicated Azerbaijani grammar.",
+    "Obtain independent native-speaker judgments for every item, especially ambiguity labels.",
+    "Run a licensed and reproducible analyzer on all cases if an appropriate tool is available.",
+    "Record analyzer output separately from human gold annotations.",
+    "Add negative, out-of-vocabulary, and dialect/orthography cases only after the initial set is validated.",
+    "Define precision, recall, ambiguity-resolution accuracy, and unknown-word handling before benchmark claims."
+  ]
+}
