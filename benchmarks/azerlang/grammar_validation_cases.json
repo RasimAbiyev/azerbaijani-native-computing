@@ -1,7 +1,7 @@
 {
   "dataset_id": "AZERLANG-GRAMMAR-VALIDATION-001",
   "title": "AZERLANG Preliminary Grammar Validation Corpus",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "created": "2026-12-20",
   "project": "ANC",
   "component": "AZERLANG",
@@ -26,9 +26,9 @@
     "rationale": "Reason and limitation."
   },
   "summary": {
-    "total_cases": 78,
+    "total_cases": 80,
     "categories": {
-      "accept_or_semantic_warning": 41,
+      "accept_or_semantic_warning": 43,
       "reject": 28,
       "semantic_error_expected": 1,
       "deferred": 1,
@@ -659,6 +659,22 @@
       "expected_parse": "reject",
       "expected_ast_shape": "—",
       "rationale": "BANG remains a lexical token, but symbolic ! is not a unary-expression operator in the current provisional grammar; != remains a separate inequality token."
+    },
+    {
+      "id": "AZG-079",
+      "category": "azerbaijani_latin_identifier_characters",
+      "source": "dəyişən Ədəbi_çığır_İıÖöŞşÜü = 1;",
+      "expected_parse": "accept_or_semantic_warning",
+      "expected_ast_shape": "—",
+      "rationale": "Exercises Azerbaijani-specific Latin letters in one identifier; expected to be accepted as Unicode identifier characters under the provisional XID-based policy."
+    },
+    {
+      "id": "AZG-080",
+      "category": "dotted_dotless_i_identifier_distinction",
+      "source": "dəyişən I = 1; dəyişən İ = 2; dəyişən i = 3; dəyişən ı = 4;",
+      "expected_parse": "accept_or_semantic_warning",
+      "expected_ast_shape": "—",
+      "rationale": "Confirms I, İ, i, and ı are valid, case-sensitive identifier spellings and are not merged by locale-sensitive case folding."
     }
   ]
 }
