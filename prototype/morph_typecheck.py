@@ -220,6 +220,13 @@ def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analy
         for matched_stem in stems:
             suffixes = suffixes_for_stem(canonical)
             for case, suffix in suffixes.items():
+                # Stem-final alternation is licensed only before a
+                # vowel-initial suffix. Consonant-initial suffixes retain
+                # the underlying final consonant (for example, qovluq-da).
+                is_derived_alternant = matched_stem != canonical
+                suffix_is_vowel_initial = bool(suffix) and suffix[0] in BACK_VOWELS | FRONT_VOWELS
+                if is_derived_alternant and not suffix_is_vowel_initial:
+                    continue
                 if normalized == matched_stem + suffix:
                     candidate = Analysis(
                         surface, canonical, case, binding, matched_stem,
