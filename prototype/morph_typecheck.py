@@ -65,6 +65,38 @@ FRONT_VOWELS = frozenset("əeiöü")
 ROUNDED_BACK = frozenset("ou")
 ROUNDED_FRONT = frozenset("öü")
 
+@dataclass(frozen=True)
+class HarmonyFeatures:
+    """Phonological features used to select Azerbaijani suffix allomorphs."""
+    last_vowel: str
+    back: bool
+    rounded: bool
+    stem_ends_in_vowel: bool
+    high_vowel: str
+    low_vowel: str
+    nasal_buffer: str
+    glide_buffer: str
+
+
+def harmony_features(stem: str) -> HarmonyFeatures:
+    normalized = canonical_identifier(stem)
+    vowel = _last_vowel(normalized)
+    back = vowel in BACK_VOWELS
+    rounded = vowel in ROUNDED_BACK or vowel in ROUNDED_FRONT
+    final_is_vowel = normalized[-1] in BACK_VOWELS | FRONT_VOWELS
+    high_vowel = ("u" if back else "ü") if rounded else ("ı" if back else "i")
+    low_vowel = "a" if back else "ə"
+    return HarmonyFeatures(
+        last_vowel=vowel,
+        back=back,
+        rounded=rounded,
+        stem_ends_in_vowel=final_is_vowel,
+        high_vowel=high_vowel,
+        low_vowel=low_vowel,
+        nasal_buffer="n" if final_is_vowel else "",
+        glide_buffer="y" if final_is_vowel else "",
+    )
+
 # Declarative suffix patterns. {V} is the harmonic high vowel selected
 # from the stem; special lexical classes (for example "su") are not covered.
 POSSESSIVE_SUFFIX_PATTERNS = {
@@ -112,18 +144,12 @@ def _last_vowel(stem: str) -> str:
 
 def suffixes_for_stem(stem: str) -> dict[str, str]:
     """Return provisional case suffixes; d/t assimilation is not implemented."""
-    normalized = canonical_identifier(stem)
-    vowel = _last_vowel(normalized)
-    back = vowel in BACK_VOWELS
-    rounded = vowel in ROUNDED_BACK or vowel in ROUNDED_FRONT
-    case_vowel = ("u" if back else "ü") if rounded else ("ı" if back else "i")
-    dative_vowel = "a" if back else "ə"
-    vowel_final = normalized[-1] in BACK_VOWELS | FRONT_VOWELS
+    harmony = harmony_features(stem)
     features = {
-        "V": case_vowel,
-        "A": dative_vowel,
-        "N": "n" if vowel_final else "",
-        "Y": "y" if vowel_final else "",
+        "V": harmony.high_vowel,
+        "A": harmony.low_vowel,
+        "N": harmony.nasal_buffer,
+        "Y": harmony.glide_buffer,
     }
     return {
         case: pattern.format(**features)
@@ -169,13 +195,9 @@ def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analy
             # stems. Consonant-final and vowel-final paradigms are kept
             # separate because their possessive allomorphs differ.
             if matched_stem == canonical and matched_stem:
-                final_is_vowel = matched_stem[-1] in BACK_VOWELS | FRONT_VOWELS
-                vowel = _last_vowel(matched_stem)
-                back = vowel in BACK_VOWELS
-                rounded = vowel in ROUNDED_BACK or vowel in ROUNDED_FRONT
-                possessive_vowel = (
-                    "u" if back else "ü"
-                ) if rounded else ("ı" if back else "i")
+                harmony = harmony_features(matched_stem)
+                final_is_vowel = harmony.stem_ends_in_vowel
+                possessive_vowel = harmony.high_vowel
 
                 paradigm = (
                     "VOWEL_FINAL" if final_is_vowel else "CONSONANT_FINAL"
@@ -204,7 +226,7 @@ def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analy
                         # anası-na, anası-nda, anası-ndan.
                         # GEN/ACC already receive the regular vowel-final
                         # buffer n from suffixes_for_stem.
-                        case_suffixes["DAT"] = "n" + ("a" if back else "ə")
+                        case_suffixes["DAT"] = "n" + harmony.low_vowel
                         case_suffixes["LOC"] = "n" + case_suffixes["LOC"]
                         case_suffixes["ABL"] = "n" + case_suffixes["ABL"]
                     for case, case_suffix in case_suffixes.items():
