@@ -150,6 +150,7 @@ def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analy
                 possessive_suffixes = {
                     "1SG": possessive_vowel + "m",
                     "2SG": possessive_vowel + "n",
+                    "3SG": possessive_vowel,
                 }
                 for person, possessive_suffix in possessive_suffixes.items():
                     possessed_stem = matched_stem + possessive_suffix
