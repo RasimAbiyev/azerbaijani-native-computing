@@ -117,11 +117,15 @@ with vowel harmony. The surface `evi` is intentionally ambiguous:
 | --- | --- | --- |
 | `evi` | `ev` | ACC, possessive=NONE |
 | `evi` | `ev` | NOM, possessive=3SG |
+| `evinə` | `ev` | DAT, possessive=2SG |
 | `evinə` | `ev` | DAT, possessive=3SG |
+| `evindən` | `ev` | ABL, possessive=2SG |
 | `evindən` | `ev` | ABL, possessive=3SG |
 
-The two readings of `evi` must remain separate candidates. Semantic
-constraints may later select one; candidate order must not.
+The readings of `evi`, `evinə`, and `evindən` must remain separate
+candidates. In particular, 2SG and 3SG possessive case forms are homonymous
+in these fixtures. Semantic constraints may later select one; candidate
+order must not.
 
 This increment does not add vowel-final stems, plural possessives, or the
 complete 3SG case paradigm. The underlying case suffix generator remains
