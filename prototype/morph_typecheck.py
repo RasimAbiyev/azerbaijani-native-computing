@@ -137,17 +137,43 @@ def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analy
                     if candidate not in found:
                         found.append(candidate)
 
-            # Narrow 0.3.1 consonant-final 2SG possessive rule.
+            # 0.3.4: deliberately narrow possessive composition for
+            # consonant-final stems (1SG -Im, 2SG -In) plus case suffixes.
             if (matched_stem == canonical and matched_stem
                     and matched_stem[-1] not in BACK_VOWELS | FRONT_VOWELS):
-                if normalized == matched_stem + suffixes["GEN"]:
-                    candidate = Analysis(
-                        surface, canonical, "NOM", binding, matched_stem,
-                        possessive="2SG", rule_id="POSS_2SG_CONSONANT_FINAL",
-                        normalized_surface=normalized, binding_id=binding_id,
-                    )
-                    if candidate not in found:
-                        found.append(candidate)
+                vowel = _last_vowel(matched_stem)
+                back = vowel in BACK_VOWELS
+                rounded = vowel in ROUNDED_BACK or vowel in ROUNDED_FRONT
+                possessive_vowel = (
+                    "u" if back else "ü"
+                ) if rounded else ("ı" if back else "i")
+                possessive_suffixes = {
+                    "1SG": possessive_vowel + "m",
+                    "2SG": possessive_vowel + "n",
+                }
+                for person, possessive_suffix in possessive_suffixes.items():
+                    possessed_stem = matched_stem + possessive_suffix
+                    possessive_rule = f"POSS_{person}_CONSONANT_FINAL"
+                    if normalized == possessed_stem:
+                        candidate = Analysis(
+                            surface, canonical, "NOM", binding, matched_stem,
+                            possessive=person, rule_id=possessive_rule,
+                            normalized_surface=normalized, binding_id=binding_id,
+                        )
+                        if candidate not in found:
+                            found.append(candidate)
+
+                    for case, case_suffix in suffixes_for_stem(possessed_stem).items():
+                        if normalized == possessed_stem + case_suffix:
+                            candidate = Analysis(
+                                surface, canonical, case, binding, matched_stem,
+                                possessive=person,
+                                rule_id=f"{possessive_rule}_CASE_{case}",
+                                normalized_surface=normalized,
+                                binding_id=binding_id,
+                            )
+                            if candidate not in found:
+                                found.append(candidate)
     return found
 
 
