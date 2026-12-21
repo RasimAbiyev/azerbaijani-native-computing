@@ -1,0 +1,86 @@
+# ANC Phase 1 — Comparative Prior-Art Matrix
+
+**Status:** Working comparison; not a completed systematic literature review  
+**Scope:** Natural-language programming syntax, compiler architecture, morphology, type systems, formalization, and relevance to AZERLANG  
+**Last updated:** 2026-12-21
+
+## 1. Comparison principles
+
+This matrix distinguishes:
+- **Verified implementation evidence:** repository/source files inspected.
+- **Publication claims:** capabilities described by an academic paper.
+- **Project documentation:** claims made by project documentation but not independently executed in this review.
+- **Unknown / pending:** not yet established.
+
+A feature should not be marked as implemented merely because it appears in a roadmap or paper. The matrix is a working research artifact, not a claim that all prior art has been exhaustively identified.
+
+## 2. Comparative matrix
+
+| System | Natural-language surface | Independent grammar / parser | Morphology in semantics or typing | Static type system | Runtime / backend | Formal verification | Main relevance to AZERLANG |
+|---|---|---|---|---|---|---|---|
+| TPD (2004), Sercan Tutar | Turkish-syntax beginner language | Thesis describes a compiler and Turkish-syntax language; implementation details require further source inspection | No evidence identified so far | Thesis discusses procedural/functional language and list type; full type discipline requires inspection | Java code generation reported | Not established | Early Turkish-syntax programming-language prior art; prevents broad novelty claims |
+| Chameleon (2018), Bingöl et al. | Turkish programming language | Academic paper describes language design and implementation; source-level audit pending | No evidence identified so far | Needs detailed paper/source verification | Multiple platform output reported | Not established | Academic prior art for Turkish-language programming syntax |
+| WorldLang | 31 natural languages including Azerbaijani (project claim) | Recursive-descent parser; localization mapping used by shared parser | No; keyword/token localization rather than grammatical morphology in typing | Dynamic interpreter model | Python interpreter; optional modules and code execution | Not established | Multilingual localization baseline; demonstrates why keyword translation is not equivalent to an independent grammar |
+| AzLang | Repository associated with Azerbaijani language project; inspected keywords are English | Rust tokenizer, parser, AST, validator and transpiler | No Azerbaijani morphological typing established | Type inference and validation present but incomplete paths observed | FASM/ELF64 target documented; transpiler incomplete in inspected source | Not established | Direct Azerbaijani-associated compiler prior art; important architecture comparator |
+| Kip (2026) | Turkish morphosyntactic surface | Dedicated parser; morphological candidates retained | Yes; case suffixes influence argument alignment, overload selection, and type-directed disambiguation | Static functional type system; polymorphic ADTs and pattern matching | Current repo: Rust runtime, JS codegen, x86-64 Linux native compiler path; paper describes earlier Haskell implementation | Rocq formalization of a core calculus with progress, preservation, and elaboration correctness | Closest conceptual prior art for morphology-aware programming; AZERLANG needs an Azerbaijani-specific, measurable contribution |
+| MorAz (2018) | Not a programming language | Finite-state morphological analyzer, not a programming-language parser | Not a compiler type system | Not applicable | HFST/FST analyzer and paper-described service interface | Not established | Candidate linguistic subsystem / analyzer prior art; not a compiler architecture |
+
+## 3. Key findings
+
+### 3.1 Localization is not the same as morphosyntactic programming
+
+WorldLang demonstrates multilingual keyword localization through a shared parser configuration. That is useful prior art, but it does not establish morphology-aware type checking or an independently designed Azerbaijani grammar.
+
+### 3.2 Azerbaijani-associated compiler prior art exists
+
+AzLang is a real compiler project with tokenizer, parser, AST, validator, and transpiler components. The inspected current keyword mapping is English, and the inspected code did not establish an Azerbaijani-native morphology-aware grammar. Its incomplete implementation paths must be described precisely rather than dismissed.
+
+### 3.3 Morphology-aware programming is already established by Kip
+
+Kip is the strongest conceptual comparator in this matrix. It retains Turkish morphology through parsing and uses case labels in typed elaboration, overload resolution, and argument-role recovery. It also documents ambiguity handling and a formalized core calculus.
+
+Therefore, the general claim "using grammatical morphology as part of a programming language's type system" is not a novel ANC contribution by itself.
+
+### 3.4 Azerbaijani morphology resources are not the same as compiler semantics
+
+MorAz establishes Azerbaijani finite-state morphology prior art. It does not establish a programming language or compiler type system. An AZERLANG design may use an analyzer through a provider interface, but it must not confuse lexical/morphological analysis with semantic validation.
+
+### 3.5 Earlier Turkish-syntax projects remain relevant
+
+TPD and Chameleon establish that Turkish-language programming syntax predates Kip. Their precise technical capabilities and source availability should be further verified before fine-grained comparison.
+
+## 4. Candidate AZERLANG research differentiation
+
+The following are research hypotheses, not verified novelty claims:
+
+- A North Azerbaijani linguistic specification for compiler-facing morphology, independently validated against Azerbaijani grammar and corpus evidence.
+- A controlled comparison of alternative Azerbaijani syntax strategies: keyword localization, morphology-assisted syntax, and a constrained natural-language-like grammar.
+- Explicit modeling of Azerbaijani suffix allomorphy and ambiguity, including the effect on parsing, name resolution, and diagnostics.
+- A reproducible benchmark comparing AZERLANG and baseline approaches on Azerbaijani programming tasks.
+- A validated interface between Azerbaijani code-generation models and a deterministic, typed AZERLANG compiler.
+- Formal semantics for the implemented AZERLANG language subset, with proofs or machine-checkable properties where feasible.
+
+Any claim of contribution must be tied to an experiment, formal result, dataset, or implementation that distinguishes it from Kip and other prior art.
+
+## 5. Evidence and audit documents
+
+- `AZLANG_SOURCE_CODE_AUDIT.md` — repository-level audit of AzLang.
+- `MORAZ_SOURCE_CODE_AUDIT.md` — source-level audit of MorAz.
+- `KIP_SOURCE_CODE_AUDIT.md` — paper and current repository audit of Kip.
+- `MORPHOLOGY_INTEGRATION.md` — architecture note on optional morphology integration.
+- `NOVELTY_RESEARCH.md` — broad ANC prior-art investigation.
+
+## 6. Remaining verification work
+
+1. Obtain and inspect the full TPD thesis; confirm implementation architecture, grammar, type system, and Java backend details.
+2. Inspect the full Chameleon paper and any available implementation.
+3. Verify WorldLang version/commit and rerun selected tests if implementation claims are needed.
+4. Complete AzLang targeted tests for the suspected lexer non-progress path and inspect compiler output behavior.
+5. Review Kip's formalization repository and license independently; inspect TRmorph data provenance and redistribution terms.
+6. Systematically search OpenAlex, Crossref, Google Scholar, ACL Anthology, ACM DL, IEEE Xplore, arXiv, and patent databases for Azerbaijani programming languages, morphosyntactic programming, and Azerbaijani code generation.
+7. Build a complete BibTeX library and record search dates, query strings, inclusion criteria, and excluded records.
+8. Only then finalize the research-gap report.
+
+## 7. Current assessment
+
+Phase 1 remains **in progress**. The evidence already establishes several important prior-art families. The next decisive task is not to assert novelty, but to complete systematic discovery and define a narrow, falsifiable research question for AZERLANG.
