@@ -208,7 +208,7 @@ The baseline expectation from the inspected lexer is exact-string keyword matchi
 ## 9. Interpretation rules
 
 - Passing T01–T04 demonstrates basic execution of the tested Azerbaijani output, variable, conditional, and function constructs, not full language support.
-- Current reported runtime outcomes: T01–T06 PASS (T05 covers Unicode identifiers; T06 covers logical operators); the second Unicode identifier probe also PASS. T07 (`əgərim`) and T09 (`əgərxyz`) were rejected with syntax errors as expected for non-keyword spellings. T10 and T11 basic `dən` loops PASS. T12 (`qır`) and T13 (`davam_et`) also PASS for the tested forms; the loop's upper bound is exclusive in these examples. T14 (NFC identifier) and T15 (NFD identifier) each PASS when used consistently. T16 (uppercase `ƏGƏR`) was rejected. T17 cross-form lookup (NFC declaration, NFD reference) failed with `Runtime Error: 'şəhər' is not defined`. T18 initially appeared inconclusive in a shared process because it printed a stale value; the isolated rerun then failed with `Runtime Error: 'şəhər' is not defined`. Thus both cross-form directions fail in separate tests. T19 lowercase `əgər` passed.
+- Current reported runtime outcomes: T01–T06 PASS (T05 covers Unicode identifiers; T06 covers logical operators); the second Unicode identifier probe also PASS. T07 (`əgərim`) and T09 (`əgərxyz`) were rejected with syntax errors as expected for non-keyword spellings. T10 and T11 basic `dən` loops PASS. T12 (`qır`) and T13 (`davam_et`) also PASS for the tested forms; the loop's upper bound is exclusive in these examples. T14 (NFC identifier) and T15 (NFD identifier) each PASS when used consistently. T16 (uppercase `ƏGƏR`) was rejected. T17 cross-form lookup (NFC declaration, NFD reference) failed with `Runtime Error: 'şəhər' is not defined`. T18 initially appeared inconclusive in a shared process because it printed a stale value; the isolated rerun then failed with `Runtime Error: 'şəhər' is not defined`. Thus both cross-form directions fail in separate tests. T19 lowercase `əgər` passed. T20 confirmed keyword-like text is preserved inside a string; T21 confirmed a comment containing keyword spellings does not affect the following statement; T22 rejected `əgər` as an identifier, consistent with reserved-keyword behavior.
 - A failure may be caused by the runtime setup or an incorrect language identifier; isolate these before attributing it to the language pack.
 - Exact-match rejection of inflected keywords would support the description of the inspected lexer design, but does not by itself establish that no other morphology handling exists elsewhere.
 - Do not claim that WorldLang has no morphology support beyond the inspected files and tests.
@@ -322,6 +322,24 @@ The test was rerun in its own Python process to remove possible interpreter stat
 Observed: FAIL; runtime error `'şəhər' is not defined` when the NFC spelling was referenced after declaring the NFD spelling. This confirms that the two code-point sequences are not treated as equivalent identifiers in the tested case.
 
 Together, T17 and isolated T18 show that WorldLang accepts each spelling independently but does not equate the NFC and NFD forms during identifier lookup. The evidence supports literal/code-point-sensitive identifier matching for these cases; it does not establish the behavior of every Unicode sequence.
+
+### T20 — Keyword-like text inside a string
+
+Input: `çap_et("əgər dəyişən funksiya")`.
+
+Observed: PASS; stdout `əgər dəyişən funksiya`; `ERROR: None`. The keyword spellings remained ordinary string content.
+
+### T21 — Keyword-like text inside a comment
+
+Input contained a comment with `əgər dəyişən funksiya`, followed by `çap_et("comment-ok")`.
+
+Observed: PASS; stdout `comment-ok`; `ERROR: None`. The comment did not interfere with execution of the following statement.
+
+### T22 — Reserved keyword used as an identifier
+
+Input attempted to declare a variable named `əgər`.
+
+Observed: rejected with `Invalid Syntax: Expected identifier`, with the caret under `əgər`. This confirms that this tested keyword is reserved in variable-declaration position.
 
 ## 11. Source references
 
