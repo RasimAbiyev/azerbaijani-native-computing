@@ -142,3 +142,16 @@ Nihat Garibli's AZ-Eval provides parallel Azerbaijani-English factual short-answ
 ### 3.14 TurkicNLP (2026) — Azerbaijani NLP infrastructure
 
 The open-source TurkicNLP toolkit documents Azerbaijani Latin/Cyrillic support, FST and neural morphology, POS/lemma/dependency processing, transliteration, and a multi-backend pipeline. Its own roadmap identifies low Azerbaijani Apertium coverage (including missing common verbs), disambiguation issues, and limitations in morpheme-segmentation evaluation. It is an optional linguistic resource, not an independent programming-language compiler. Its documented Python/platform constraints also make it unsuitable as an assumed mandatory dependency for ANC's Windows/Python 3.13 environment. See `AZ_EVAL_TURKICNLP_PRIOR_ART_AUDIT.md`.
+
+
+### 3.15 AzLang — current Rust source snapshot (2026-12-21)
+
+Current main tree inspection confirms a Rust tokenizer/parser/AST/validator/transpiler/compiler architecture and an FASM/ELF64 target described in documentation. However, the inspected keyword table maps English keywords (`var`, `if`, `while`, `op`, `return`, types) to tokens; Azerbaijani letters are accepted incidentally through `char.is_alphanumeric()`. Several transpiler branches contain `todo!()`, `transpile_module()` returns an empty string, and compiler pipeline orchestration remains commented/TODO in the inspected snapshot. No build or tests were run. AzLang is independent compiler prior art, but source completeness and Azerbaijani-first implementation claims require careful version-specific qualification. Source audit: `AZLANG_NASIMI_AZLANG_NLP_SOURCE_AUDIT.md`.
+
+### 3.16 Nasimi 1.0 — current Python source-layer snapshot (2026-12-21)
+
+Nasimi supports Azerbaijani Latin (AZJ) and Arabic-script (AZB) keyword maps, phrase-level regex rewrites, Python `tokenize`, token-name substitution, Python source reconstruction, and execution via `runpy`. It is explicit about being an educational Python layer. It has no independent parser, AST, static type system, VM, or compiler backend in the inspected source. Regex phrase rewrites precede tokenization and need string/comment edge-case testing. The local playground executes arbitrary Python and is not sandboxed; default binding is loopback, but custom host binding changes exposure. Root license: MIT. Source audit: `AZLANG_NASIMI_AZLANG_NLP_SOURCE_AUDIT.md`.
+
+### 3.17 az-lang-nlp — Azerbaijani NLP toolkit (2026)
+
+A pure-Go Apache-2.0 NLP toolkit with Azerbaijani casing, Latin/Cyrillic transliteration, tokenization, morphology FSM/backtracking, spelling, normalization, and other text processors. Its `ComposeNFC` explicitly handles only selected Azerbaijani decomposed pairs and is not full Unicode NFC. The morphology source documents over-stemming and ambiguous parse ranking limitations. This is relevant optional language infrastructure, not a compiler lexer/parser/type system. Source audit: `AZLANG_NASIMI_AZLANG_NLP_SOURCE_AUDIT.md`.
