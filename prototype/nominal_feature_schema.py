@@ -64,7 +64,13 @@ def validate_feature_record(record: dict[str, Any]) -> None:
 
 
 def validate_analysis_group(records: list[dict[str, Any]]) -> None:
-    if len(records) < 2:
+    """Validate feature-level consistency for one ambiguity group.
+
+    Surface form and lemma are intentionally not checked here because this
+    feature-record schema does not contain lexical identity fields. A corpus
+    wrapper must ensure that all members refer to the same token/lemma.
+    """
+    if not isinstance(records, list) or len(records) < 2:
         raise FeatureValidationError("ambiguity group must contain at least two records")
     for item in records:
         validate_feature_record(item)
@@ -73,6 +79,17 @@ def validate_analysis_group(records: list[dict[str, Any]]) -> None:
         raise FeatureValidationError("group members must share analysis_group_id")
     if any(item["analysis_status"] != "AMBIGUOUS" for item in records):
         raise FeatureValidationError("all group members must be AMBIGUOUS")
+
+    # An ambiguity group must encode genuinely different feature analyses.
+    # Ignore the group ID/status themselves when comparing candidate content.
+    signatures = {
+        tuple(item[field] for field in (
+            "possessed_number", "possessive_person", "possessor_number",
+            "possessive_exponent", "case", "construction_type"))
+        for item in records
+    }
+    if len(signatures) != len(records):
+        raise FeatureValidationError("ambiguity group contains duplicate analyses")
 
 
 def migrate_legacy_features(*, number: str, case: str, possessive: str) -> dict[str, Any]:
