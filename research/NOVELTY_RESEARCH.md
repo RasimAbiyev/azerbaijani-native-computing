@@ -426,3 +426,59 @@ These are proposed research directions, not yet demonstrated novel contributions
 - WorldLang README and architecture description: https://github.com/ZiadRabea/WorldLang
 
 This is a source-level review of selected files on 2026-12-21, not a full audit or independent runtime test.
+
+## Comparative Prior-Art Matrix — AZERLANG
+**Research date:** 2026-12-21  
+**Scope:** Three identified projects relevant to Azerbaijani or multilingual programming syntax. This matrix compares only evidence recorded in the preceding reviews; it is not an exhaustive market or literature survey.
+
+### Project identity and evidence matrix
+
+| Criterion | AzLangProgramingLanguage/AzLang | Azedev / Prestgg1/AzLang | ZiadRabea/WorldLang |
+|---|---|---|---|
+| Project type | Azerbaijani-related programming-language project; docs reviewed | Azerbaijani-language programming-language beta | Multilingual Python interpreter |
+| Azerbaijani syntax evidence | Earlier documentation review found predominantly English-language keywords; full implementation audit pending | Azerbaijani keywords and examples publicly documented | Azerbaijani keyword JSON pack inspected |
+| Multilingual architecture | Not established in reviewed evidence | Not established in reviewed evidence | Language-specific JSON dictionaries and shared interpreter |
+| Lexer evidence | Not independently audited in this comparison | Source unavailable in reviewed session | Lexer source inspected |
+| Parser / grammar evidence | Documentation reports AST/transpiler/validator; grammar details need source verification | Not independently verified | Shared parser and AST node classes inspected |
+| Morphology-aware parsing | Not established | Not established | Not found in inspected files |
+| Type-system evidence | Not sufficiently verified | Documentation claims a strong type system | Generic runtime/parser features; no Azerbaijani-specific type system established |
+| Compiler / execution evidence | Documentation claims components; implementation details pending | Rust implementation claimed on project site; source not audited | Python interpreter architecture described; selected source inspected |
+| Runtime / benchmark evidence | No reproducible benchmark reviewed | No reproducible benchmark reviewed | No comparative benchmark run |
+| Evidence strength in this review | Low–medium; documentation-level | Medium for public syntax claims, low for internals | High for inspected keyword-loader/lexer/parser mechanisms |
+| Main relevance to ANC | Existing language project; verify syntax and actual implementation | Direct prior art for Azerbaijani-language syntax | Direct prior art for localized keywords in a shared multilingual interpreter |
+
+### Evidence interpretation
+
+The projects are not interchangeable and should not be merged into one generic “existing AzLang” entry:
+
+- `AzLangProgramingLanguage/AzLang` and `Prestgg1/AzLang` are distinct repositories.
+- The Azedev-linked project publicly demonstrates Azerbaijani syntax, but its internal implementation was not verified in this review.
+- WorldLang has the strongest source-level evidence among these three for a multilingual keyword-mapping design. Its inspected parser uses shared grammar structures and its lexer performs exact keyword matching.
+- None of the reviewed evidence establishes that these projects implement Azerbaijani suffix morphology as a productive part of parsing. This is an evidence gap, not proof that no such implementation exists elsewhere.
+
+### Preliminary implications for AZERLANG design
+
+The following should be treated as engineering requirements to investigate, not novelty claims:
+
+1. **Formal grammar:** publish a grammar specification with explicit lexical, syntactic, and semantic layers.
+2. **Morphological layer:** define which Azerbaijani inflections are legal in identifiers, declarations, commands, and other syntactic positions. Do not assume every natural-language inflection should be accepted as syntax.
+3. **Normalization policy:** specify Unicode normalization, Azerbaijani-specific letters, case handling, and identifier equality.
+4. **Ambiguity policy:** define how a token that could be an identifier, keyword, or inflected form is resolved, and how ambiguity is reported.
+5. **Compiler semantics:** define AST invariants, type rules, scope, evaluation order, and runtime behavior independently of surface-language wording.
+6. **Compatibility baseline:** implement a small controlled benchmark in which the same programs are represented using (a) fixed Azerbaijani keywords, (b) WorldLang-style exact keyword mapping, and (c) the proposed AZERLANG morphology-aware design.
+7. **Evaluation:** measure parse acceptance, false acceptance, false rejection, ambiguity resolution, diagnostics, and semantic equivalence. Include expert-reviewed gold examples and publish all test cases.
+
+### Current research position
+
+Based on the evidence currently documented, Azerbaijani-language keywords and multilingual keyword localization are established prior art. A claim that AZERLANG is the first Azerbaijani programming language, or that morphology-aware parsing is unprecedented, is not justified.
+
+The defensible next step is to specify a falsifiable technical hypothesis: whether a carefully bounded Azerbaijani morphology-aware syntax layer can improve expressive coverage or usability without increasing ambiguity or damaging deterministic parsing. That hypothesis must be tested against fixed-keyword baselines and reviewed by Azerbaijani linguists and compiler engineers.
+
+### Open verification tasks
+
+- Inspect the full source and release history of `AzLangProgramingLanguage/AzLang`.
+- Revisit the source repository linked by Azedev when its contents are accessible; verify compiler pipeline, grammar, and executable examples.
+- Run WorldLang's Azerbaijani keyword pack with minimal programs and record actual outputs/errors; inspect the repository's current example inventory.
+- Search academic databases and patent repositories for natural-language programming, agglutinative-language parsing, and morphology-aware programming-language front ends.
+- Confirm the Azerbaijani keyword translations and terminology with native-speaker review.
+
