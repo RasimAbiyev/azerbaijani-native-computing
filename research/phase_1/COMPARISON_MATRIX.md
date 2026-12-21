@@ -113,3 +113,13 @@ Any claim of contribution must be tied to an experiment, formal result, dataset,
 ## 7. Current assessment
 
 Phase 1 remains **in progress**. The evidence already establishes several important prior-art families. The next decisive task is not to assert novelty, but to complete systematic discovery and define a narrow, falsifiable research question for AZERLANG.
+
+
+### 3.10 Code-generation benchmark prior art (2023–2026)
+
+- **MCoNaLa (Wang et al., Findings of EACL 2023):** 896 natural-language/code pairs in Spanish, Japanese, and Russian. It establishes multilingual NL-to-code benchmark precedent, but its stated language set does not include Turkish or Azerbaijani.
+- **HumanEval-XL (Peng et al., LREC-COLING 2024):** 23 natural languages × 12 programming languages, 22,080 prompts, average 8.33 test cases. The listed Turkic-language coverage is Turkish; Azerbaijani is not listed. This is a substantial multilingual benchmark and must be included in AZ-CodeBench comparisons.
+- **EN-TR CodeBench / The Cost of Asking in Turkish (İncidelen et al., MRL 2026):** 60 Python problems, 811 unit tests, English/Turkish/Turkish-localized prompt conditions, pass@1 across five open-source code LLMs. The authors report Turkish prompt performance losses, especially on harder problems, driven mainly by runtime and logic errors. This is the closest benchmark precedent for an Azerbaijani parallel prompt-language study.
+- **Hatipoğlu (2024):** Turkish natural-language-to-Python generation thesis; adjacent model-generation prior art.
+
+Implication: AZ-CodeBench cannot claim novelty merely because it is multilingual or non-English. A defensible candidate would need Azerbaijani-specific linguistic controls, transparent task provenance, validated native-language annotations, executable semantic tests, and reproducible error analysis.
