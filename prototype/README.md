@@ -1,4 +1,4 @@
-# AZERLANG morphology/type-checking prototype (0.2)
+# AZERLANG morphology/type-checking prototype (0.3.1)
 
 This directory contains an experimental deterministic candidate analyser and
 argument-role resolver for the research proposal in
@@ -6,7 +6,7 @@ argument-role resolver for the research proposal in
 
 ## Next design stage
 
-The candidate-preserving ambiguity model and the planned 0.3 scope are documented in [MORPHOLOGICAL_AMBIGUITY.md](./MORPHOLOGICAL_AMBIGUITY.md). This is a design specification; possessive ambiguity is not implemented yet.
+The candidate-preserving ambiguity model is documented in [MORPHOLOGICAL_AMBIGUITY.md](./MORPHOLOGICAL_AMBIGUITY.md). The narrow consonant-final 2SG possessive ambiguity fixture is now implemented.
 
 ## Run
 
@@ -17,7 +17,7 @@ python -m unittest -v
 python morph_typecheck.py
 \`\`\`
 
-## Added in 0.2
+## Added in 0.3.1\n\n- Analysis candidates now carry possessive features, rule IDs, normalized surface forms, and a provisional binding identity.\n- For the registered consonant-final stem `ev`, `evin` preserves both `GEN/NONE` and `NOM/2SG` analyses.\n- The possessive rule is intentionally not applied to manually registered stem allomorphs.\n\n## Added in 0.2
 
 - NFC normalization through Python's Unicode database.
 - Provisional back/front and rounded/unrounded vowel-harmony selection.
