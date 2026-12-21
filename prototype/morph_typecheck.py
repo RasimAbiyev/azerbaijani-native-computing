@@ -80,6 +80,16 @@ POSSESSIVE_SUFFIX_PATTERNS = {
     },
 }
 
+# Case suffix templates. The feature resolver supplies V (harmonic high
+# vowel), A (harmonic low vowel), and the appropriate buffer consonants.
+CASE_SUFFIX_PATTERNS = {
+    "GEN": "{N}{V}n",
+    "ACC": "{N}{V}",
+    "DAT": "{Y}{A}",
+    "LOC": "d{A}",
+    "ABL": "d{A}n",
+}
+
 
 class ResolutionError(Exception):
     def __init__(self, code: str, message: str, details: list | None = None):
@@ -108,13 +118,16 @@ def suffixes_for_stem(stem: str) -> dict[str, str]:
     rounded = vowel in ROUNDED_BACK or vowel in ROUNDED_FRONT
     case_vowel = ("u" if back else "ü") if rounded else ("ı" if back else "i")
     dative_vowel = "a" if back else "ə"
-    buffer = normalized[-1] in BACK_VOWELS | FRONT_VOWELS
+    vowel_final = normalized[-1] in BACK_VOWELS | FRONT_VOWELS
+    features = {
+        "V": case_vowel,
+        "A": dative_vowel,
+        "N": "n" if vowel_final else "",
+        "Y": "y" if vowel_final else "",
+    }
     return {
-        "GEN": ("n" if buffer else "") + case_vowel + "n",
-        "ACC": ("n" if buffer else "") + case_vowel,
-        "DAT": ("y" if buffer else "") + dative_vowel,
-        "LOC": "d" + dative_vowel,
-        "ABL": "d" + dative_vowel + "n",
+        case: pattern.format(**features)
+        for case, pattern in CASE_SUFFIX_PATTERNS.items()
     }
 
 
