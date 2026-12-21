@@ -1,7 +1,15 @@
-# AZERLANG morphology/type-checking prototype (0.3.3)
+# AZERLANG morphology/type-checking prototype (0.3.4)
 
 This directory contains an experimental Azerbaijani morphology candidate
 analyser and semantic argument resolver. It is not a complete compiler.
+
+## Added in 0.3.4 — possessive + case composition
+
+- Adds a deliberately narrow consonant-final noun subset for 1SG `-Im` and
+  2SG `-In` possessive suffixes.
+- Preserves the possessive feature while analysing a following case suffix.
+- Regression examples include `evim`, `evimdən`, `evimə`, and `evindən`.
+- Rule IDs identify both the possessive person and the following case.
 
 ## Added in 0.3.3 — semantic resolution
 
@@ -54,8 +62,11 @@ python morph_typecheck.py
   known; this module does not implement a complete lexical scope resolver.
 - The suffix inventory and harmony rules are provisional and require
   Azerbaijani linguistic review.
-- Productive `d/t`, automatic `q/ğ` or `k/y` alternation, full possessive
-  paradigms, derivation, clitics, and syntactic disambiguation are absent.
+- Possessive composition currently covers only consonant-final stems and
+  1SG/2SG forms; vowel-final stems, 3SG/plural forms, and broader paradigms
+  remain unimplemented.
+- Productive `d/t`, automatic `q/ğ` or `k/y` alternation, derivation,
+  clitics, and syntactic disambiguation are absent.
 - The `VALUE` role and current case/possessive constraints are experimental
   semantic interfaces, not a finalized AZERLANG language specification.
 - No production-readiness or complete Azerbaijani morphology claim is made.
