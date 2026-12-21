@@ -1,7 +1,14 @@
-# AZERLANG morphology/type-checking prototype (0.3.4)
+# AZERLANG morphology/type-checking prototype (0.3.5)
 
 This directory contains an experimental Azerbaijani morphology candidate
 analyser and semantic argument resolver. It is not a complete compiler.
+
+## Added in 0.3.5 — third-person possessive composition
+
+- Adds consonant-final 3SG possessive `-I` forms.
+- Preserves the ambiguity of `evi` as ACC/NONE versus NOM/3SG.
+- Composes 3SG possessive forms with provisional dative and ablative suffixes,
+  including `evinə` and `evindən`.
 
 ## Added in 0.3.4 — possessive + case composition
 
