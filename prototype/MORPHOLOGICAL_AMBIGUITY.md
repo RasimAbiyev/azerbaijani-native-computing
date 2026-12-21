@@ -1,6 +1,6 @@
 # AZERLANG morphological ambiguity — design note (0.3 planning)
 
-Status: `evin` candidate generation (0.3.1), explicit binding identity (0.3.2), and a prototype semantic resolver with ambiguity diagnostics (0.3.3) are implemented. Full compiler integration remains planned.
+Status: `evin` candidate generation (0.3.1), explicit binding identity (0.3.2), a prototype semantic resolver with ambiguity diagnostics (0.3.3), and a narrow consonant-final 1SG/2SG possessive-plus-case subset (0.3.4) are implemented. Full compiler integration remains planned.
 
 ## 1. Problem
 
@@ -85,7 +85,30 @@ An ambiguity diagnostic should include:
 Diagnostics must not claim that the source is invalid when the only issue is
 that the current compiler cannot decide between valid analyses.
 
-## 6. Scope boundaries for 0.3
+## 6. Possessive + case composition (0.3.4)
+
+The prototype now composes a restricted set of possessive and case features
+for consonant-final stems:
+
+| Surface | Stem | Analysis |
+| --- | --- | --- |
+| `evim` | `ev` | NOM, possessive=1SG |
+| `evimdən` | `ev` | ABL, possessive=1SG |
+| `evimə` | `ev` | DAT, possessive=1SG |
+| `evindən` | `ev` | ABL, possessive=2SG |
+
+The implementation first forms the possessive stem (`evim`, `evin`) and
+then applies the existing provisional case-suffix generator to that form.
+The resulting candidate records both grammatical case and possessive person.
+Rule IDs preserve the two stages.
+
+This is deliberately not a full Azerbaijani possessive paradigm. The current
+increment is limited to consonant-final stems and 1SG/2SG possessive forms.
+Vowel-final stems, 3SG/plural possessives, and productive consonant
+assimilation remain outside scope. LOC/ABL still use the prototype's
+provisional `d` allomorph.
+
+## 7. Scope boundaries for 0.3
 
 The first implementation increment should add candidate-preserving
 possessive analysis for a deliberately small, documented subset and a
