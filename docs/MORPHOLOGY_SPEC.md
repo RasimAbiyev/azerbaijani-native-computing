@@ -109,12 +109,12 @@ Resolution may use exact declaration identity, expected type, grammatical role, 
 
 The prototype currently applies Unicode NFC normalization and case folding to identifiers. Case folding is a temporary implementation policy, not a final AZERLANG language-design decision. The language specification must later define identifier case sensitivity, Unicode equivalence, reserved words, and normalization at the lexical boundary.
 
-## 9. Explicitly unsupported or incomplete areas
+## 9. Plural composition (experimental extension)\n\nA separate surface-form composer in `prototype/plural_inflection.py` applies the sequence:\n\n`lexical stem + plural + possessive + case`.\n\nIt uses the existing `-lar/-lər` selector, then supports `NONE`, `1SG`, `2SG`, or `3SG` possessive marking, followed by `NOM`, `GEN`, `ACC`, `DAT`, `LOC`, or `ABL`. Current regression examples include `evlərimdə`, `evlərində`, `evlərinə`, `kitablarıma`, and `universitetlərimdən`. This is a generator-only extension: plural forms are not yet analysed by `analyse_identifier`, and the composer does not resolve homonymous or ambiguous surface forms. The 1PL and 2PL possessor paradigms are not implemented.\n\n## 10. Explicitly unsupported or incomplete areas
 
 The current prototype does not claim complete support for:
 
 - consonant voicing assimilation (`d/t`) and the full phonological conditioning of suffix allomorphs;
-- plural morphology and plural-possessive composition;
+- integrated analysis of plural morphology and plural-possessive forms;
 - all possessive paradigms and exceptional stems;
 - derivational morphology;
 - proper names, loanword classes, abbreviations, and orthographic exceptions;
@@ -123,7 +123,7 @@ The current prototype does not claim complete support for:
 
 Unsupported forms must not be silently treated as evidence that the language itself disallows them. They indicate limits of this prototype.
 
-## 10. Validation requirements
+## 11. Validation requirements
 
 Any extension to these rules should include:
 
@@ -134,7 +134,7 @@ Any extension to these rules should include:
 5. Stable rule IDs and deterministic diagnostics.
 6. Regression tests confirming that existing analyses remain unchanged unless the specification is intentionally revised.
 
-## 11. Next research tasks
+## 12. Next research tasks
 
 1. Assemble a cited Azerbaijani morphology reference set and a manually reviewed lexical test corpus.
 2. Verify each suffix and alternation rule against authoritative grammars and real usage.
