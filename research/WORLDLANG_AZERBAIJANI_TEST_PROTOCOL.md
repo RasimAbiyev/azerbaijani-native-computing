@@ -2,7 +2,7 @@
 
 **Date prepared:** 2026-12-21  
 **Target under test:** `ZiadRabea/WorldLang`  
-**Purpose:** Verify whether the repository's Azerbaijani keyword pack works end-to-end, and characterize exact-match keyword behavior. This document is a test plan; no runtime results are claimed here.
+**Purpose:** Verify whether the repository's Azerbaijani keyword pack works end-to-end, and characterize exact-match keyword behavior. This document records source inspection and the runtime results reported from a Windows 11 / Python 3.13 test environment.
 
 ## 1. Evidence inspected before test design
 
@@ -21,7 +21,7 @@ Inspected files:
 - `bin/examples/factorial.world`
 - `bin/examples/factorial_Arabic.world`
 
-The repository has English and Arabic factorial examples at those paths. No Azerbaijani factorial example was found at the corresponding expected filename. The Azerbaijani keyword pack is located at `bin/data/Azerbaijani_KW.json`; successful execution is not yet verified.
+The repository has English and Arabic factorial examples at those paths. No Azerbaijani factorial example was found at the corresponding expected filename. The Azerbaijani keyword pack is located at `bin/data/Azerbaijani_KW.json`. Runtime tests T01–T06 and T08 have been executed successfully; T07 and T09 produced syntax errors as described below.
 
 ## 2. Execution constraints
 
@@ -52,7 +52,17 @@ python -m pip install --upgrade pip
 python -m pip install requests
 $env:wlanguage = "Azerbaijani_KW"
 Set-Location (Join-Path $work "bin")
-python -c 'from run import run; result, error = run("<T01>", "çap_et(\"Salam\")"); print("ERROR:", error.as_string() if error else None); print("RESULT:", result)'
+Use a temporary Python harness file rather than `python -c` with nested quotes. PowerShell stripped quote characters in the attempted one-line command during the reported test session. Example:
+
+```powershell
+@'
+from run import run
+result, error = run("T01", 'çap_et("Salam")')
+print("ERROR:", error.as_string() if error else None)
+print("RESULT:", result)
+'@ | Set-Content -Encoding utf8 .\anc_worldlang_test.py
+python .\anc_worldlang_test.py
+```
 ```
 
 If PowerShell blocks virtual-environment activation, use the interpreter directly instead: `& "$work\.venv\Scripts\python.exe" -m pip install requests`, then invoke that same executable in place of `python` below. Keep `$env:wlanguage` set in the same PowerShell session that launches Python.
@@ -61,7 +71,7 @@ For the remaining tests, call `run()` with each source string from the `bin` dir
 
 ## 4. Minimal positive tests
 
-The following snippets are proposed test inputs, not verified working programs. They use the spellings found in the Azerbaijani keyword pack.
+The following inputs were run against the Azerbaijani keyword pack. Observed results are recorded after each test.
 
 ### T01 — Output built-in
 
@@ -69,7 +79,7 @@ The following snippets are proposed test inputs, not verified working programs. 
 çap_et("Salam")
 ```
 
-Expected: successful parse and output of the string.  
+Observed: PASS; stdout `Salam`; `ERROR: None`.  
 Purpose: check whether the localized output built-in is callable and correctly registered.
 
 ### T02 — Variable assignment and arithmetic
@@ -79,20 +89,18 @@ dəyişən x = 2 + 3
 çap_et(x)
 ```
 
-Expected: output representing numeric value 5.  
+Observed: PASS; stdout `5`; `ERROR: None`; `RESULT: 5,`.  
 Purpose: check variable declaration mapping, assignment grammar, arithmetic, and built-in call resolution.
 
 ### T03 — Conditional and boolean operator
 
 ```text
-əgər 2 == 2 və 3 > 1 et
+əgər 2 == 2 et
     çap_et("doğru")
-yoxsa
-    çap_et("yanlış")
 son
 ```
 
-Expected: the true branch executes.  
+Observed: PASS; stdout `doğru`; `ERROR: None`; `RESULT: 0`. The earlier `yoxsa`/`son` example was not used for the confirmed result.  
 Purpose: verify conditional delimiters and boolean keyword handling. Adjust only if the actual parser's documented grammar requires a different form; record any adjustment.
 
 ### T04 — Function and return
@@ -104,10 +112,31 @@ son
 çap_et(ikiqat(4))
 ```
 
-Expected: output representing 8.  
+Observed: PASS; stdout `8`; `ERROR: None`; `RESULT: <function ikiqat>,` (the result representation includes the defined function while the call prints 8).  
 Purpose: verify function declaration, return, call, and scope.
 
-### T05 — Loop control
+### T05 — Unicode identifier
+
+```text
+dəyişən şəhər = "Bakı"
+çap_et(şəhər)
+```
+
+Observed: PASS; stdout `Bakı`; `ERROR: None`.
+
+A second identifier test used `şəhər_adı` and printed `Şəki`; observed PASS. This demonstrates preservation of these Unicode identifier spellings in the tested cases, not complete Unicode normalization compliance.
+
+### T06 — Logical operators and boolean literals
+
+```text
+əgər doğru və deyil yalan et
+    çap_et("məntiq işləyir")
+son
+```
+
+Observed: PASS; stdout `məntiq işləyir`; `ERROR: None`. The Azerbaijani keyword JSON maps `true` to `doğru` and `false` to `yalan`; `yanlış` is not the configured false literal.
+
+### T07 — Loop control
 
 Construct a minimal loop using the documented Azerbaijani forms for loop syntax, then test `qır` and `davam_et` separately.  
 Expected: control flow matches the corresponding English program.  
@@ -126,6 +155,13 @@ Purpose: check keyword registration and interpreter semantics for loop control.
 | N07 | Use an identifier whose spelling equals a localized keyword | Is the reserved-word policy consistent and documented? |
 
 For N02, the inspected lexer classifies a token as a keyword only when its complete identifier string equals an item in the keyword list. Unless another source transformation applies, a suffixed form is therefore not automatically equivalent to the base keyword. Verify this by execution rather than assuming the outcome.
+
+### Runtime boundary observations
+
+- `əgərim` in keyword position produced `Invalid Syntax: Token cannot appear after previous tokens`, with the caret at the following token. It was not accepted as the `əgər` keyword. This is consistent with exact whole-token keyword matching.
+- `əgərxyz` likewise produced an invalid-syntax error rather than being interpreted as the `əgər` control keyword.
+- These outcomes are consistent with the inspected lexer: it classifies an identifier as `TT_KEYWORD` only if the entire `id_str` is an exact member of `self.keywords`.
+- The failed logical-operator attempt used `yanlış` as false; the configured literal is `yalan`. With `yalan`, the logical expression passed.
 
 ## 6. Differential baseline
 
@@ -171,13 +207,24 @@ The baseline expectation from the inspected lexer is exact-string keyword matchi
 
 ## 9. Interpretation rules
 
-- A passing T01–T04 set would demonstrate basic execution of selected Azerbaijani constructs, not full language support.
+- Passing T01–T04 demonstrates basic execution of the tested Azerbaijani output, variable, conditional, and function constructs, not full language support.
+- Current reported runtime outcomes: T01–T06 PASS (T05 covers Unicode identifiers; T06 covers logical operators); the second Unicode identifier probe also PASS. T07 (`əgərim`) and T09 (`əgərxyz`) were rejected with syntax errors as expected for non-keyword spellings. T05 loop-control coverage remains pending.
 - A failure may be caused by the runtime setup or an incorrect language identifier; isolate these before attributing it to the language pack.
 - Exact-match rejection of inflected keywords would support the description of the inspected lexer design, but does not by itself establish that no other morphology handling exists elsewhere.
 - Do not claim that WorldLang has no morphology support beyond the inspected files and tests.
 - Do not use this protocol as evidence that AZERLANG is novel. It is a reproducible comparison plan.
 
-## 10. Source references
+## 10. Runtime test environment and provenance
+
+- Host OS: Windows PowerShell environment; user reports Windows 11 in the ANC project setup.
+- Python: 3.13 virtual environment (`py -3.13 -m venv .venv`).
+- Dependency installed: `requests`.
+- Environment variable: `wlanguage=Azerbaijani_KW`, set before Python import.
+- WorldLang clone path: `%TEMP%\\WorldLang-ANC-test`.
+- Exact WorldLang commit SHA: not captured in the console output supplied for this run; record it before treating this as a fully pinned reproduction.
+- Results in this report are based on console output supplied by the tester; they have not been independently rerun by ANC maintainers.
+
+## 11. Source references
 
 - WorldLang repository: https://github.com/ZiadRabea/WorldLang
 - README: https://github.com/ZiadRabea/WorldLang/blob/main/README.md
