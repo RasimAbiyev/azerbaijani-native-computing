@@ -3,7 +3,8 @@ import unicodedata
 
 from morph_typecheck import (
     Binding, FunctionParameter, FunctionSignature, ResolutionError,
-    analyse_identifier, canonical_identifier, resolve_call, suffixes_for_stem,
+    analyse_identifier, canonical_identifier, filter_candidates_by_binding,
+    resolve_call, suffixes_for_stem,
 )
 
 
@@ -69,6 +70,30 @@ class MorphTypecheckTests(unittest.TestCase):
         analyses = analyse_identifier("evin", self.bindings)
         self.assertEqual({a.binding_id for a in analyses}, {"ev"})
         self.assertEqual({a.normalized_surface for a in analyses}, {"evin"})
+
+    def test_related_surface_name_keeps_distinct_binding_identities(self):
+        bindings = {
+            "ev": Binding("ev", "Mətn", binding_id="decl:ev:001"),
+            "evin": Binding("evin", "Mətn", binding_id="decl:evin:002"),
+        }
+        analyses = analyse_identifier("evin", bindings)
+        self.assertEqual(
+            {(a.binding_id, a.case, a.possessive) for a in analyses},
+            {
+                ("decl:ev:001", "GEN", "NONE"),
+                ("decl:ev:001", "NOM", "2SG"),
+                ("decl:evin:002", "NOM", "NONE"),
+            },
+        )
+        selected = filter_candidates_by_binding(analyses, "decl:evin:002")
+        self.assertEqual(
+            [(a.binding_id, a.stem, a.case, a.possessive) for a in selected],
+            [("decl:evin:002", "evin", "NOM", "NONE")],
+        )
+
+    def test_unknown_binding_id_does_not_fall_back_to_stem(self):
+        analyses = analyse_identifier("evin", self.bindings)
+        self.assertEqual(filter_candidates_by_binding(analyses, "missing:id"), [])
 
     def test_reordered_arguments_resolve(self):
         result = resolve_call(self.move, ("arxivə", "qovluqdan"), self.bindings)
