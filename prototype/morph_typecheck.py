@@ -9,6 +9,12 @@ import unicodedata
 from itertools import permutations, product
 from typing import Iterable
 
+from morph_rules import (
+    CASE_SUFFIX_PATTERNS,
+    POSSESSIVE_SUFFIX_PATTERNS,
+    STEM_ALTERNATION_RULES,
+)
+
 
 @dataclass(frozen=True)
 class Binding:
@@ -67,15 +73,6 @@ ROUNDED_BACK = frozenset("ou")
 ROUNDED_FRONT = frozenset("öü")
 
 @dataclass(frozen=True)
-class StemAlternationRule:
-    """A provisional stem-final consonant alternation before vowel suffixes."""
-    rule_id: str
-    underlying_final: str
-    surface_final: str
-    vowel_class: str
-
-
-@dataclass(frozen=True)
 class HarmonyFeatures:
     """Phonological features used to select Azerbaijani suffix allomorphs."""
     last_vowel: str
@@ -107,13 +104,6 @@ def harmony_features(stem: str) -> HarmonyFeatures:
         glide_buffer="y" if final_is_vowel else "",
     )
 
-# Provisional morphophonemic rules. These are productive candidates, not
-# universal spelling rewrites; lexical exceptions remain possible.
-STEM_ALTERNATION_RULES = (
-    StemAlternationRule("STEM_Q_TO_GH", "q", "ğ", "BACK"),
-    StemAlternationRule("STEM_K_TO_Y", "k", "y", "FRONT"),
-)
-
 
 def stem_surface_variants(
     stem: str, blocked_rule_ids: Iterable[str] = ()
@@ -135,31 +125,6 @@ def stem_surface_variants(
             )
     return tuple(dict.fromkeys(variants))
 
-
-# Declarative suffix patterns. {V} is the harmonic high vowel selected
-# from the stem; special lexical classes (for example "su") are not covered.
-POSSESSIVE_SUFFIX_PATTERNS = {
-    "CONSONANT_FINAL": {
-        "1SG": "{V}m",
-        "2SG": "{V}n",
-        "3SG": "{V}",
-    },
-    "VOWEL_FINAL": {
-        "1SG": "m",
-        "2SG": "n",
-        "3SG": "s{V}",
-    },
-}
-
-# Case suffix templates. The feature resolver supplies V (harmonic high
-# vowel), A (harmonic low vowel), and the appropriate buffer consonants.
-CASE_SUFFIX_PATTERNS = {
-    "GEN": "{N}{V}n",
-    "ACC": "{N}{V}",
-    "DAT": "{Y}{A}",
-    "LOC": "d{A}",
-    "ABL": "d{A}n",
-}
 
 
 class ResolutionError(Exception):
