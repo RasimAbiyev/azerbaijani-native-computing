@@ -205,3 +205,10 @@ Evidence level: **E2** (full conference paper inspected via ACL Anthology PDF me
 ## 13. Pilot search log
 
 The first indexed-discovery pilot and evidence register are recorded in `PILOT_SEARCH_LOG.md`. This log explicitly distinguishes web-indexed discovery from direct OpenAlex/Crossref API execution. No database-wide result counts or complete exports are claimed until those APIs are queried directly.
+
+
+## 14. Additional pilot finding: Azerbaijani foundation models
+
+The indexed pilot search located Isbarov et al. (SIGTURK 2024), *Open foundation models for Azerbaijani language*, ACL Anthology ID `2024.sigturk-1.2`, DOI `10.18653/v1/2024.sigturk-1.2`, OpenAlex ID `W4402683392`. The full paper was inspected. It reports the DOLLMA corpus (651.1 million words), aLLMA encoder models, a 64k WordPiece tokenizer, and Azerbaijani NLU benchmarks. See `AZERBAIJANI_FOUNDATION_MODEL_PRIOR_ART.md`.
+
+This finding narrows AZERLM's potential research contribution: Azerbaijani corpus/model/NLU work is already established. A code-generation contribution must be evaluated through executable tasks and compiler/test feedback rather than NLU metrics alone.
