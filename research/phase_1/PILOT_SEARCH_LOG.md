@@ -103,3 +103,14 @@ Primary record: https://aclanthology.org/2024.sigturk-1.2/ ; DOI 10.18653/v1/202
 Primary artifacts: https://zenodo.org/records/22050777 ; https://zenodo.org/records/22695092 ; https://github.com/nihatgaribli/AZ-Eval ; https://huggingface.co/datasets/nihatgaribli/az-eval ; https://github.com/turkic-nlp/turkicnlp ; https://arxiv.org/abs/2602.19174 .
 
 AZ-Eval is factual short-answer QA, not code generation. It is prior art for parallel AZ/EN evaluation, morphology-aware aliases, and script normalization. TurkicNLP is optional NLP infrastructure, not a compiler; its own roadmap reports low Azerbaijani Apertium coverage and segmentation-evaluation limitations. See `AZ_EVAL_TURKICNLP_PRIOR_ART_AUDIT.md`.
+
+
+## 9. Source-level repository audit (2026-12-21)
+
+| Repository | Evidence | Source-level result | Limitations |
+|---|---|---|---|
+| AzLang (`AzLangProgramingLanguage/AzLang`) | E2 | Current main tree inspected; Rust tokenizer/parser/AST/validator/transpiler/compiler crates; English keyword table; FASM/ELF64 target documented | Multiple `todo!()` paths and `transpile_module()` empty; no build/test execution; docs and source completeness differ |
+| Nasimi (`arazgray/nasimi`) | E2 | Current `nasimi.py`, AZJ/AZB maps, README/docs inspected; Python tokenize + regex phrase rewrite + keyword map + runpy; MIT | No independent parser/type system/runtime; regex pre-pass requires edge-case tests; no sandbox; no execution tests in this audit |
+| az-lang-nlp (`az-ai-labs/az-lang-nlp`) | E2 | Go NLP toolkit; morphology FSM/backtracking, Azerbaijani casing, transliteration, tokenizer; Apache-2.0; Go 1.25.7 | Not a compiler; partial Azerbaijani-only ComposeNFC (explicitly not full NFC); morphological ambiguity/over-stemming documented; no local tests run |
+
+Source snapshots: AzLang tree `a6fd9ae0f427de192ddaa761d4cb254c227fac39`; Nasimi tree `15a31a91e476822d77d66a11b06b1c82bff24831`; az-lang-nlp commit `9341272f87ad32763563cf1cc40bb7b7ff41e9c9`. Full analysis: `AZLANG_NASIMI_AZLANG_NLP_SOURCE_AUDIT.md`.
