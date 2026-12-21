@@ -66,6 +66,15 @@ ROUNDED_BACK = frozenset("ou")
 ROUNDED_FRONT = frozenset("öü")
 
 @dataclass(frozen=True)
+class StemAlternationRule:
+    """A provisional stem-final consonant alternation before vowel suffixes."""
+    rule_id: str
+    underlying_final: str
+    surface_final: str
+    vowel_class: str
+
+
+@dataclass(frozen=True)
 class HarmonyFeatures:
     """Phonological features used to select Azerbaijani suffix allomorphs."""
     last_vowel: str
@@ -96,6 +105,31 @@ def harmony_features(stem: str) -> HarmonyFeatures:
         nasal_buffer="n" if final_is_vowel else "",
         glide_buffer="y" if final_is_vowel else "",
     )
+
+# Provisional morphophonemic rules. These are productive candidates, not
+# universal spelling rewrites; lexical exceptions remain possible.
+STEM_ALTERNATION_RULES = (
+    StemAlternationRule("STEM_Q_TO_GH", "q", "ğ", "BACK"),
+    StemAlternationRule("STEM_K_TO_Y", "k", "y", "FRONT"),
+)
+
+
+def stem_surface_variants(stem: str) -> tuple[str, ...]:
+    """Return the canonical stem and licensed provisional alternant(s)."""
+    normalized = canonical_identifier(stem)
+    harmony = harmony_features(normalized)
+    variants = [normalized]
+    vowel_class = "BACK" if harmony.back else "FRONT"
+    for rule in STEM_ALTERNATION_RULES:
+        if (
+            rule.vowel_class == vowel_class
+            and normalized.endswith(rule.underlying_final)
+        ):
+            variants.append(
+                normalized[:-len(rule.underlying_final)] + rule.surface_final
+            )
+    return tuple(dict.fromkeys(variants))
+
 
 # Declarative suffix patterns. {V} is the harmonic high vowel selected
 # from the stem; special lexical classes (for example "su") are not covered.
@@ -170,7 +204,11 @@ def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analy
 
     for key, binding in bindings.items():
         canonical = canonical_identifier(key)
-        stems = (canonical,) + tuple(canonical_identifier(x) for x in binding.surface_stems)
+        derived_stems = stem_surface_variants(canonical)
+        explicit_stems = tuple(
+            canonical_identifier(x) for x in binding.surface_stems
+        )
+        stems = tuple(dict.fromkeys(derived_stems + explicit_stems))
         binding_id = binding.binding_id or canonical
         if normalized == canonical:
             found.append(Analysis(
