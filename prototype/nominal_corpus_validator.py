@@ -18,6 +18,7 @@ REQUIRED_FIELDS = {
     "attestation_type", "analysis_status", "notes",
 }
 FEATURE_FIELDS = {"pos", "number", "possessive", "case"}
+OPTIONAL_FIELDS = {"ambiguity_group_id"}
 ALLOWED_NUMBER = {"SG", "PL"}
 ALLOWED_POSSESSIVE = {"NONE", "1SG", "2SG", "3SG", "1PL", "2PL", "3PL", "UNCERTAIN"}
 ALLOWED_CASE = {"NOM", "GEN", "DAT", "ACC", "LOC", "ABL", "UNCERTAIN"}
@@ -60,7 +61,7 @@ def validate_records(
             continue
 
         missing = REQUIRED_FIELDS - record.keys()
-        extra = record.keys() - REQUIRED_FIELDS
+        extra = record.keys() - REQUIRED_FIELDS - OPTIONAL_FIELDS
         if missing:
             errors.append(f"{prefix}: missing fields: {', '.join(sorted(missing))}")
         if extra:
@@ -154,6 +155,52 @@ def validate_records(
         if (record.get("variety") == "Standard Azerbaijani"
                 and status == "out_of_scope_reference"):
             warnings.append(f"{prefix}: Standard Azerbaijani label conflicts with out_of_scope_reference status")
+
+    # Ambiguity groups are distinct from the legacy surface group_id.
+    # They link multiple analyses of the same attested token/context.
+    ambiguity_groups: dict[str, list[tuple[int, dict[str, Any]]]] = {}
+    for line_no, record in enumerate(records, start=1):
+        if not isinstance(record, dict):
+            continue
+        ambiguity_id = record.get("ambiguity_group_id")
+        if ambiguity_id is None:
+            continue
+        if not isinstance(ambiguity_id, str) or not ambiguity_id.strip():
+            errors.append(f"line {line_no}: ambiguity_group_id must be a non-empty string")
+            continue
+        ambiguity_groups.setdefault(ambiguity_id, []).append((line_no, record))
+
+    for ambiguity_id, members in sorted(ambiguity_groups.items()):
+        if len(members) < 2:
+            errors.append(
+                f"ambiguity group {ambiguity_id!r}: must contain at least two analyses"
+            )
+            continue
+        identity_fields = ("surface", "lemma", "variety", "register",
+                           "source_id", "source_locator", "attestation_type")
+        for field in identity_fields:
+            values = {member.get(field) for _, member in members}
+            if len(values) != 1:
+                errors.append(
+                    f"ambiguity group {ambiguity_id!r}: members disagree on {field}"
+                )
+        signatures = set()
+        for _, member in members:
+            features = member.get("features")
+            if isinstance(features, dict):
+                signatures.add(tuple(features.get(key) for key in
+                                      ("pos", "number", "possessive", "case")))
+        if len(signatures) != len(members):
+            errors.append(
+                f"ambiguity group {ambiguity_id!r}: duplicate or invalid feature analyses"
+            )
+        if any(member.get("attestation_type") in
+               {"derived_example", "constructed", "elicited", "unknown"}
+               for _, member in members):
+            warnings.append(
+                f"ambiguity group {ambiguity_id!r}: contains non-source-attested or elicited material; "
+                "exclude from attestation-based gold evaluation"
+            )
 
     duplicate_group_ids = sorted(group_id for group_id, count in group_members.items() if count > 1)
     return {
