@@ -14,11 +14,12 @@ The analyser is candidate-generating: it may return multiple analyses for one su
 
 A nominal analysis is represented conceptually as:
 
-`Analysis = (surface, lexical_stem, case, possessive, rule_id, binding_id)`
+`Analysis = (surface, lexical_stem, number, case, possessive, rule_id, binding_id)`
 
 - **surface:** observed source spelling.
 - **lexical_stem:** canonical declared identifier.
 - **matched_stem:** stem shape matched by the rule; may be an alternant.
+- **number:** `SG` or `PL`; currently `SG` is the default and plural analyses are experimental.
 - **case:** grammatical case.
 - **possessive:** possessive person/number feature, or `NONE`.
 - **rule_id:** stable identifier of the analysis rule.
@@ -109,12 +110,31 @@ Resolution may use exact declaration identity, expected type, grammatical role, 
 
 The prototype currently applies Unicode NFC normalization and case folding to identifiers. Case folding is a temporary implementation policy, not a final AZERLANG language-design decision. The language specification must later define identifier case sensitivity, Unicode equivalence, reserved words, and normalization at the lexical boundary.
 
-## 9. Plural composition (experimental extension)\n\nA separate surface-form composer in `prototype/plural_inflection.py` applies the sequence:\n\n`lexical stem + plural + possessive + case`.\n\nIt uses the existing `-lar/-lər` selector, then supports `NONE`, `1SG`, `2SG`, or `3SG` possessive marking, followed by `NOM`, `GEN`, `ACC`, `DAT`, `LOC`, or `ABL`. Current regression examples include `evlərimdə`, `evlərində`, `evlərinə`, `kitablarıma`, and `universitetlərimdən`. This is a generator-only extension: plural forms are not yet analysed by `analyse_identifier`, and the composer does not resolve homonymous or ambiguous surface forms. The 1PL and 2PL possessor paradigms are not implemented.\n\n## 10. Explicitly unsupported or incomplete areas
+## 9. Plural analysis and composition (experimental extension)
+
+The prototype now has both a plural surface-form composer in `prototype/plural_inflection.py` and a plural candidate-analysis path in `analyse_identifier`.
+
+The current suffix order is:
+
+`lexical stem + plural (-lar/-lər) + possessive + case`.
+
+The analyser records plural number explicitly as `number="PL"`; existing singular analyses retain `number="SG"`. The plural analyser currently covers unpossessed forms and `1SG`, `2SG`, and `3SG` possessive marking, followed by the implemented nominal cases.
+
+Homonymy is intentionally retained. For example:
+
+- `evlərində`: plural LOC with 2SG possessive or plural LOC with 3SG possessive.
+- `evlərinə`: plural DAT with 2SG possessive or plural DAT with 3SG possessive.
+- `evləri`: plural ACC without possessive or plural NOM with 3SG possessive.
+- `evlərin`: plural GEN without possessive or plural NOM with 2SG possessive.
+
+These are candidate analyses under the prototype's current rules, not claims that every contextual reading is equally likely. The generator and analyser share only the currently implemented suffix assumptions; neither constitutes a complete Azerbaijani inflection engine. The 1PL and 2PL possessor paradigms remain unsupported.
+
+## 10. Explicitly unsupported or incomplete areas
 
 The current prototype does not claim complete support for:
 
 - consonant voicing assimilation (`d/t`) and the full phonological conditioning of suffix allomorphs;
-- integrated analysis of plural morphology and plural-possessive forms;
+- complete plural morphology and plural-possessive coverage (the current analyser is experimental and limited);
 - all possessive paradigms and exceptional stems;
 - derivational morphology;
 - proper names, loanword classes, abbreviations, and orthographic exceptions;
