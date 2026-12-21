@@ -165,7 +165,7 @@ class MorphTypecheckTests(unittest.TestCase):
     def test_type_mismatch_rejected(self):
         with self.assertRaises(ResolutionError) as ctx:
             resolve_call(self.move, ("saydan", "arxivə"), self.bindings)
-        self.assertEqual(ctx.exception.code, "NO_VALID_ASSIGNMENT")
+        self.assertEqual(ctx.exception.code, "AZMORPH_TYPE_MISMATCH")
 
     def test_arity_mismatch(self):
         with self.assertRaises(ResolutionError) as ctx:
