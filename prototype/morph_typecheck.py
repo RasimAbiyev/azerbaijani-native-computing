@@ -166,10 +166,14 @@ def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analy
 
                     case_suffixes = suffixes_for_stem(possessed_stem)
                     if person == "3SG":
-                        # 3SG possessive stems take buffer n before dative:
-                        # ev-i-nə. This is distinct from ordinary vowel-final
-                        # dative buffer y, and may be homonymous with 2SG.
+                        # 3SG possessive stems take buffer n before case
+                        # suffixes: ev-i-nə, ev-i-n-də, ev-i-n-dən.
+                        # This is distinct from ordinary vowel-final buffers.
+                        case_suffixes["GEN"] = "n" + case_suffixes["GEN"]
+                        case_suffixes["ACC"] = "n" + case_suffixes["ACC"]
                         case_suffixes["DAT"] = "n" + ("a" if back else "ə")
+                        case_suffixes["LOC"] = "n" + case_suffixes["LOC"]
+                        case_suffixes["ABL"] = "n" + case_suffixes["ABL"]
                     for case, case_suffix in case_suffixes.items():
                         if normalized == possessed_stem + case_suffix:
                             candidate = Analysis(
