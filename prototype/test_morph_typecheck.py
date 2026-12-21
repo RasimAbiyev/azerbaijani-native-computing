@@ -39,9 +39,15 @@ class MorphTypecheckTests(unittest.TestCase):
         a = analyse_identifier("anaya", self.bindings)
         self.assertEqual([(x.stem, x.case) for x in a], [("ana", "DAT")])
 
-    def test_vowel_final_buffer_n_accusative(self):
-        a = analyse_identifier("ananı", self.bindings)
-        self.assertEqual([(x.stem, x.case) for x in a], [("ana", "ACC")])
+    def test_vowel_final_buffer_n_accusative_preserves_possessive_ambiguity(self):
+        analyses = analyse_identifier("ananı", self.bindings)
+        self.assertEqual(
+            {(a.stem, a.case, a.possessive) for a in analyses},
+            {
+                ("ana", "ACC", "NONE"),
+                ("ana", "ACC", "2SG"),
+            },
+        )
 
     def test_vowel_final_possessive_nominative_paradigm(self):
         expected = {
