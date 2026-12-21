@@ -104,6 +104,20 @@ class MorphTypecheckTests(unittest.TestCase):
             },
         )
 
+    def test_third_person_possessive_genitive_composition(self):
+        analyses = analyse_identifier("evinin", self.bindings)
+        self.assertEqual(
+            {(a.case, a.possessive) for a in analyses},
+            {("GEN", "2SG"), ("GEN", "3SG")},
+        )
+
+    def test_third_person_possessive_accusative_composition(self):
+        analyses = analyse_identifier("evini", self.bindings)
+        self.assertEqual(
+            {(a.case, a.possessive) for a in analyses},
+            {("ACC", "2SG"), ("ACC", "3SG")},
+        )
+
     def test_third_person_possessive_dative_composition(self):
         analyses = analyse_identifier("evinə", self.bindings)
         self.assertEqual(
