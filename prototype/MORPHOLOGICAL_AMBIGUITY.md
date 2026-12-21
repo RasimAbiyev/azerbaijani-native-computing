@@ -1,6 +1,6 @@
 # AZERLANG morphological ambiguity — design note (0.3 planning)
 
-Status: `evin` candidate generation (0.3.1), explicit binding identity (0.3.2), a prototype semantic resolver with ambiguity diagnostics (0.3.3), and a narrow consonant-final 1SG/2SG possessive-plus-case subset (0.3.4) are implemented. Full compiler integration remains planned.
+Status: `evin` candidate generation (0.3.1), explicit binding identity (0.3.2), a prototype semantic resolver with ambiguity diagnostics (0.3.3), a narrow consonant-final 1SG/2SG possessive-plus-case subset (0.3.4), and a consonant-final 3SG subset (0.3.5) are implemented. Full compiler integration remains planned.
 
 ## 1. Problem
 
@@ -103,10 +103,29 @@ The resulting candidate records both grammatical case and possessive person.
 Rule IDs preserve the two stages.
 
 This is deliberately not a full Azerbaijani possessive paradigm. The current
-increment is limited to consonant-final stems and 1SG/2SG possessive forms.
-Vowel-final stems, 3SG/plural possessives, and productive consonant
+increment is limited to consonant-final stems and 1SG/2SG/3SG possessive forms.
+Vowel-final stems, plural possessives, and productive consonant
 assimilation remain outside scope. LOC/ABL still use the prototype's
 provisional `d` allomorph.
+
+## 7. Third-person possessive composition (0.3.5)
+
+For consonant-final stems, the prototype adds a narrow 3SG possessive suffix
+with vowel harmony. The surface `evi` is intentionally ambiguous:
+
+| Surface | Stem | Analysis |
+| --- | --- | --- |
+| `evi` | `ev` | ACC, possessive=NONE |
+| `evi` | `ev` | NOM, possessive=3SG |
+| `evinə` | `ev` | DAT, possessive=3SG |
+| `evindən` | `ev` | ABL, possessive=3SG |
+
+The two readings of `evi` must remain separate candidates. Semantic
+constraints may later select one; candidate order must not.
+
+This increment does not add vowel-final stems, plural possessives, or the
+complete 3SG case paradigm. The underlying case suffix generator remains
+provisional.
 
 ## 7. Scope boundaries for 0.3
 
