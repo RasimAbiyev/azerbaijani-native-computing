@@ -201,3 +201,38 @@ For future records, retain the current `features.possessive` as the possessor ag
 - `possessive_exponent`: the actual exponent sequence (e.g. `-ı`, `-ları`, `-ımız`).
 
 This prevents the ambiguity in third-person forms from being hidden inside a single label. Existing records should be migrated only after a reviewed mapping, not by blind string replacement.
+
+
+## 14. Plural + possessive + case: attested order and ambiguity
+
+The accessible teaching grammar *Teach Yourself Azeri* explicitly states the order `plural → possessive → case` and gives the following combinations:
+- `kitab-lar-ınız-da` — in your (plural/formal) books;
+- `uşaq-lar-ım-a` — to my children;
+- `məktub-lar-ın-ı` — your letters (definite direct object);
+- `universitet-lər-imiz-dən` — from our universities.
+
+The same passage states that third-person possessors take a linking `-n-` before case suffixes, including consonant-initial case suffixes. This needs careful implementation: the linker is conditioned by third-person possessive morphology, not simply by whether the following case suffix begins with a vowel.
+
+A second reference, *Elementary Azerbaijani* (Öztopçu), gives `küçələrindən` and explicitly notes the `n` buffer after possessive suffixes. These sources support the ordering principle, but the corpus must retain each source's orthography and analysis separately.
+
+### 14.1 Corpus examples added as candidates
+
+The new candidate records are:
+- `evlərimizdə`: `ev + -lər + -imiz + -də`;
+- `kitablarımızın`: `kitab + -lar + -ımız + -ın`;
+- `kitablarınızda`: `kitab + -lar + -ınız + -da`;
+- `uşaqlarıma`: `uşaq + -lar + -ım + -a`;
+- `universitetlərimizdən`: `universitet + -lər + -imiz + -dən`.
+
+These are source-backed candidates, not yet gold items. Review stem allomorphy and spelling carefully (especially `uşaq` → `uşaqlar`), and do not infer that every plural/possessive/case combination is productive solely from these examples.
+
+### 14.2 Third-person possessive: two distinct analyses
+
+Do not label every `-ları/-ləri` sequence as a single third-person-plural possessive exponent without context. The sources distinguish:
+- singular possessed item with plural possessor: `onların evi`;
+- plural possessed item with plural possessor: `onların evləri`;
+- plural possessed item with singular possessor: `onun evləri`.
+
+Consequently, a bare surface form such as `evləri` may be ambiguous. The corpus must represent possessor number and possessed-noun number separately, and preserve multiple analyses where context does not disambiguate.
+
+For this reason, `features.number` remains the number of the possessed noun, while `features.possessive` should be treated as a compact possessor-agreement label only where the analysis is clear. The extended fields `possessed_number`, `possessor_number`, and `possessive_exponent` are recommended for the next schema version.
