@@ -236,3 +236,21 @@ Do not label every `-ları/-ləri` sequence as a single third-person-plural poss
 Consequently, a bare surface form such as `evləri` may be ambiguous. The corpus must represent possessor number and possessed-noun number separately, and preserve multiple analyses where context does not disambiguate.
 
 For this reason, `features.number` remains the number of the possessed noun, while `features.possessive` should be treated as a compact possessor-agreement label only where the analysis is clear. The extended fields `possessed_number`, `possessor_number`, and `possessive_exponent` are recommended for the next schema version.
+
+
+## 15. Code-to-grammar gap review (2026-12-21)
+
+A read-only review of `prototype/morph_typecheck.py` against the possessive/case paradigms above identifies the following implementation gaps. No grammar rule should be changed until each gap has a source-backed regression test.
+
+1. **Plural possessed nouns with 1PL/2PL possessors:** `_plural_analysis_candidates` currently generates only `1SG`, `2SG`, and `3SG` possessive candidates. It cannot currently analyse forms such as `evlərimizdə` or `kitablarınızda`, although the documented suffix sequence is plural + possessive + case.
+2. **3PL possessor representation:** the current scalar `possessive` field cannot distinguish possessor number from possessed-noun number. The grammar sources explicitly distinguish `onların evi` (singular possessed noun) from `onların evləri` (plural possessed noun); the latter uses the plural possessed form. Do not map every `-ları/-ləri` string to one unambiguous `3PL` value.
+3. **Third-person linker scope:** current code inserts linker `n` before DAT/LOC/ABL in the 3SG possessive branch. This matches the cited examples `evinə`, `evində`, `evindən`. GEN/ACC require their own boundary analysis and must not be handled by a broad rule that blindly inserts `n`.
+4. **Plural possessive case tests:** existing tests cover `evlərimdə`, `evlərində`, and `evlərinə`, but these do not establish complete 1PL/2PL support. Add explicit expected tests for `evlərimizdə`, `kitablarımızın`, `kitablarınızda`, and `universitetlərimizdən` only after source/segmentation review.
+5. **Schema migration:** keep `number` as the number of the possessed noun. Add explicit `possessor_number` and `possessed_number` only in a versioned schema change; preserve backward compatibility for current `Analysis` and `MorphFeatures` consumers until migration tests exist.
+
+Source comparison:
+- Öztopçu, *Elementary Azerbaijani*, Unit 3, possessive suffixes section, explicitly contrasts `onların evi` and `onların evləri`, states that case endings follow possessive suffixes, and identifies `n` as the buffer consonant in examples such as `küçələrindən`.
+- Peace Corps/Azerbaijan, *A Brief Introduction to the Azerbaijani Language*, p. 9, gives `onların bacısı` and contrasts singular/plural possessed forms `kitabı/kitabları`, `dəftəri/dəftərləri`, `yazısı/yazıları`.
+- Campbell and King, *Compendium of the World's Languages*, 3rd ed., p. 154, summarizes possessive endings and plural marking.
+  
+**Decision:** do not extend the runtime model in this commit. First create a versioned feature-schema proposal and source-derived tests; then implement 1PL/2PL and 3PL analyses in isolated steps.
