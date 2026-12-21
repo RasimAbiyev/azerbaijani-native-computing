@@ -208,7 +208,7 @@ The baseline expectation from the inspected lexer is exact-string keyword matchi
 ## 9. Interpretation rules
 
 - Passing T01–T04 demonstrates basic execution of the tested Azerbaijani output, variable, conditional, and function constructs, not full language support.
-- Current reported runtime outcomes: T01–T06 PASS (T05 covers Unicode identifiers; T06 covers logical operators); the second Unicode identifier probe also PASS. T07 (`əgərim`) and T09 (`əgərxyz`) were rejected with syntax errors as expected for non-keyword spellings. T10 and T11 basic `dən` loops PASS. T12 (`qır`) and T13 (`davam_et`) also PASS for the tested forms; the loop's upper bound is exclusive in these examples. T14 (NFC identifier) and T15 (NFD identifier) each PASS when used consistently. T16 (uppercase `ƏGƏR`) was rejected. T17 cross-form lookup (NFC declaration, NFD reference) failed with `Runtime Error: 'şəhər' is not defined`. T18 (NFD declaration, NFC reference) is inconclusive: it printed `Bakı`, matching the earlier T17 test's variable value rather than the newly assigned `Şəki`, suggesting state leakage between sequential `run()` calls. T19 lowercase `əgər` passed. Repeat T18 in a fresh Python process before drawing a conclusion about the reverse direction.
+- Current reported runtime outcomes: T01–T06 PASS (T05 covers Unicode identifiers; T06 covers logical operators); the second Unicode identifier probe also PASS. T07 (`əgərim`) and T09 (`əgərxyz`) were rejected with syntax errors as expected for non-keyword spellings. T10 and T11 basic `dən` loops PASS. T12 (`qır`) and T13 (`davam_et`) also PASS for the tested forms; the loop's upper bound is exclusive in these examples. T14 (NFC identifier) and T15 (NFD identifier) each PASS when used consistently. T16 (uppercase `ƏGƏR`) was rejected. T17 cross-form lookup (NFC declaration, NFD reference) failed with `Runtime Error: 'şəhər' is not defined`. T18 initially appeared inconclusive in a shared process because it printed a stale value; the isolated rerun then failed with `Runtime Error: 'şəhər' is not defined`. Thus both cross-form directions fail in separate tests. T19 lowercase `əgər` passed.
 - A failure may be caused by the runtime setup or an incorrect language identifier; isolate these before attributing it to the language pack.
 - Exact-match rejection of inflected keywords would support the description of the inspected lexer design, but does not by itself establish that no other morphology handling exists elsewhere.
 - Do not claim that WorldLang has no morphology support beyond the inspected files and tests.
@@ -305,7 +305,7 @@ Observed: FAIL as a cross-form lookup; runtime error `'şəhər' is not defined
 
 The program declared the NFD spelling with value `Şəki`, then referenced the NFC spelling.
 
-Observed in the supplied sequential harness: stdout was `Bakı`, with `ERROR: None` and `RESULT: Şəki,`. This conflicts with the expected value and matches the value assigned to the NFC spelling in the preceding T17 test. Because multiple `run()` calls were executed in one Python process, interpreter state may have persisted between tests. Treat T18 as **inconclusive**, not as evidence that NFD-to-NFC lookup succeeds. Repeat it in a fresh Python process.
+Observed in the supplied sequential harness: stdout was `Bakı`, with `ERROR: None` and `RESULT: Şəki,`. This conflicts with the expected value and matches the value assigned to the NFC spelling in the preceding T17 test. Because multiple `run()` calls were executed in one Python process, interpreter state may have persisted between tests. The isolated rerun of T18 failed with `Runtime Error: 'şəhər' is not defined`, confirming that NFD declaration does not make the NFC spelling resolvable.
 
 ### T19 — Lowercase keyword control
 
@@ -314,6 +314,14 @@ Input used lowercase `əgər`.
 Observed: PASS; stdout `lowercase-ok`; `ERROR: None`; `RESULT: 0`.
 
 Interpretation: T16 and T19 together support case-sensitive recognition for the tested keyword spelling.
+
+### T18 — Isolated NFD declaration, NFC reference
+
+The test was rerun in its own Python process to remove possible interpreter state leakage.
+
+Observed: FAIL; runtime error `'şəhər' is not defined` when the NFC spelling was referenced after declaring the NFD spelling. This confirms that the two code-point sequences are not treated as equivalent identifiers in the tested case.
+
+Together, T17 and isolated T18 show that WorldLang accepts each spelling independently but does not equate the NFC and NFD forms during identifier lookup. The evidence supports literal/code-point-sensitive identifier matching for these cases; it does not establish the behavior of every Unicode sequence.
 
 ## 11. Source references
 
