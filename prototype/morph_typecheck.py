@@ -63,6 +63,14 @@ class FunctionSignature:
 
 
 @dataclass(frozen=True)
+class MorphFeatures:
+    """Structured nominal morphology attached to an analysis candidate."""
+    number: str = "SG"
+    case: str = "NOM"
+    possessive: str = "NONE"
+
+
+@dataclass(frozen=True)
 class Analysis:
     surface: str
     stem: str
@@ -74,6 +82,15 @@ class Analysis:
     normalized_surface: str = ""
     binding_id: str = ""
     number: str = "SG"
+
+    @property
+    def features(self) -> MorphFeatures:
+        """Expose morphology as one immutable feature bundle."""
+        return MorphFeatures(
+            number=self.number,
+            case=self.case,
+            possessive=self.possessive,
+        )
 
 
 CASE_TO_ROLE = {
