@@ -322,3 +322,107 @@ A possible distinction for AZERLANG would need to be demonstrated through concre
 
 This review is limited to publicly accessible product and documentation pages as inspected on 2026-12-21. No source-code-level conclusion is made.
 
+## Follow-up Prior-Art Review — WorldLang (Azerbaijani Language Pack)
+**Research date:** 2026-12-21
+
+### Project and scope
+
+Repository: https://github.com/ZiadRabea/WorldLang
+
+WorldLang describes itself as a Python tree-walking interpreter with multilingual keyword packs. Its README lists 31 supported languages, including Azerbaijani, and describes a shared Lexer → Parser → AST → Runtime pipeline. The repository contains `data/Azerbaijani_KW.json`, which was inspected directly.
+
+### Azerbaijani keyword pack
+
+The inspected JSON file maps shared interpreter concepts to Azerbaijani strings. Examples include:
+
+| Interpreter concept | WorldLang keyword |
+|---|---|
+| variable declaration | `dəyişən` |
+| and / or / not | `və` / `və_ya` / `deyil` |
+| if / else | `əgər` / `yoxsa` |
+| function | `funksiya` |
+| return | `qaytar` |
+| print | `çap_et` |
+| break / continue | `qır` / `davam_et` |
+| integer / float | `tam` / `nöqtəli` |
+
+The pack also localizes several built-in function names. This is concrete evidence that Azerbaijani is represented by a data-driven keyword mapping, not merely mentioned in the README.
+
+### Source-code architecture inspected
+
+The following repository files were inspected:
+
+- `data/Azerbaijani_KW.json`
+- `bin/KWLoader.py`
+- `bin/Lexer.py`
+- `bin/Parser.py`
+- `bin/Tokens.py`
+- `bin/setlang.py`
+- `bin/Translator.py`
+
+The inspected implementation supports these conclusions:
+
+1. `KWLoader.py` loads a language-specific JSON dictionary and builds the keyword list from its values.
+2. `Lexer.py` obtains the selected language pack, tokenizes source text, and classifies an identifier as a keyword when its complete string exactly matches an entry in the selected keyword list.
+3. `Parser.py` receives the same language dictionary and compares keyword tokens against dictionary values. Its grammar productions and AST node classes are shared; the parser does not show a separate Azerbaijani grammar.
+4. `Tokens.py` defines generic token categories such as identifier, keyword, integer, string, operators, and newline.
+5. `Translator.py` reverses the source keyword dictionary and maps recognized keyword tokens to target-language equivalents. Its identifier handling also attempts to translate identifiers when they resolve to known built-in names followed by a call parenthesis.
+6. `setlang.py` selects a language through the `wlanguage` environment variable.
+
+The source therefore supports a characterization of WorldLang as a shared interpreter grammar with language-specific lexical keyword dictionaries and token-based translation. This is a useful multilingual architecture, but it is not evidence of morphology-aware Azerbaijani parsing.
+
+### What the inspected implementation does not establish
+
+No inspected file demonstrated:
+
+- Azerbaijani inflectional morphology or suffix segmentation;
+- vowel harmony or morphophonological alternation rules;
+- case, possession, person, or number features in the parser;
+- productive parsing of multiple inflected forms for one grammatical function;
+- Azerbaijani-specific syntactic productions;
+- a formal Azerbaijani grammar or morphology-aware AST;
+- a dedicated Azerbaijani compiler or type system.
+
+The lexer accepts non-delimiter characters as part of identifiers and uses exact keyword-string matching. Thus, a suffixed form of a keyword would not automatically be recognized as that keyword unless that exact form were separately listed in the keyword table. This observation follows from the inspected lexer logic; it is not a claim that every possible Azerbaijani program fails.
+
+The repository README documents Arabic and English factorial examples. An Azerbaijani factorial example at the previously checked path `bin/examples/factorial_Azerbaijani.world` was not found, so no executable Azerbaijani example was validated in this review. The existence of the Azerbaijani keyword pack is verified; complete language-pack execution coverage remains unverified.
+
+### Relevance to ANC / AZERLANG
+
+WorldLang is direct prior art for multilingual programming through localized keywords, shared token types, a common parser, and cross-language token translation. ANC must not claim novelty for the general idea of supporting Azerbaijani keywords in a programming interpreter.
+
+A potentially meaningful AZERLANG distinction would need to be implemented and evaluated rather than asserted. Candidate differentiators include:
+
+- a formally specified Azerbaijani grammar rather than only keyword substitution;
+- morphology-aware lexical and syntactic analysis;
+- explicit representation of suffixes, allomorphy, case, possession, agreement, and ambiguity where relevant;
+- stable compiler semantics and source-aware diagnostics;
+- tests measuring accepted/rejected inflected forms and ambiguity handling;
+- a reproducible comparison against keyword-mapping baselines.
+
+These are proposed research directions, not yet demonstrated novel contributions. A native-speaker linguistic review of the WorldLang Azerbaijani vocabulary is also needed before making detailed claims about translation quality.
+
+### Provisional evidence assessment
+
+| Dimension | Finding | Confidence |
+|---|---|---|
+| Azerbaijani keyword pack exists | JSON file inspected | High |
+| Shared multilingual keyword loader | Source inspected | High |
+| Exact-match keyword classification | Lexer source inspected | High |
+| Shared parser and AST node model | Parser source inspected | High |
+| Cross-language keyword translation | Translator source inspected | High |
+| Morphology-aware Azerbaijani parsing | No evidence in inspected files | Medium |
+| Azerbaijani-specific grammar | No evidence in inspected parser | Medium |
+| End-to-end Azerbaijani example execution | Not validated | Unknown |
+
+### Sources
+
+- Repository: https://github.com/ZiadRabea/WorldLang
+- Azerbaijani keyword pack: https://github.com/ZiadRabea/WorldLang/blob/main/data/Azerbaijani_KW.json
+- Keyword loader: https://github.com/ZiadRabea/WorldLang/blob/main/bin/KWLoader.py
+- Lexer: https://github.com/ZiadRabea/WorldLang/blob/main/bin/Lexer.py
+- Parser: https://github.com/ZiadRabea/WorldLang/blob/main/bin/Parser.py
+- Translator: https://github.com/ZiadRabea/WorldLang/blob/main/bin/Translator.py
+- WorldLang README and architecture description: https://github.com/ZiadRabea/WorldLang
+
+This is a source-level review of selected files on 2026-12-21, not a full audit or independent runtime test.
