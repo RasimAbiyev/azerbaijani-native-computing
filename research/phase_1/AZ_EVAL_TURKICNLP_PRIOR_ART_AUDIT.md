@@ -19,7 +19,7 @@ The public artifacts expose at least two version states:
 | Zenodo record 22695092 | v2.0.1, 1,006 items | 10.5281/zenodo.22695076 (concept DOI should be checked on record) | Zenodo metadata and description |
 | AMD Developer Community announcement (2026-12-08) | 1,006 items | 10.5281/zenodo.22695092 | Author announcement, not the canonical dataset record |
 
-**Important version-control issue:** the 356-item GitHub README/Hugging Face snapshot and the 1,006-item Zenodo v2.0.1 deposit are not the same dataset version. The 2026-12-08 announcement links DOI 10.5281/zenodo.22695092, while the Zenodo record currently surfaced for the 1,006-item v2.0.1 release is record 22695092 and reports 1,006 items. Before using or citing exact sample sizes, resolve the canonical v2.0.1 DOI and retrieve the release archive/manifest. Do not describe the GitHub main README as if it already documents all 1,006 items.
+**Important version-control issue:** the 356-item GitHub README/Hugging Face snapshot and the 1,006-item Zenodo v2.0.1 deposit are not the same dataset version. The 2026-12-08 announcement links DOI 10.5281/zenodo.22695092; the Zenodo record surfaced for the 1,006-item v2.0.1 release is record 22695092 and reports 1,006 items. Treat the announcement's DOI as a provisional link until the record's DOI metadata is checked. Before using or citing exact sample sizes, resolve the canonical v2.0.1 DOI and retrieve the release archive/manifest. Do not describe the GitHub main README as if it already documents all 1,006 items.
 
 ### 1.2 v0.1.0 design (356 items)
 
