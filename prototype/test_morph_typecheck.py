@@ -43,6 +43,62 @@ class MorphTypecheckTests(unittest.TestCase):
         a = analyse_identifier("ananı", self.bindings)
         self.assertEqual([(x.stem, x.case) for x in a], [("ana", "ACC")])
 
+    def test_vowel_final_possessive_nominative_paradigm(self):
+        expected = {
+            "anam": ("1SG", "POSS_1SG_VOWEL_FINAL"),
+            "anan": ("2SG", "POSS_2SG_VOWEL_FINAL"),
+            "anası": ("3SG", "POSS_3SG_VOWEL_FINAL"),
+        }
+        for surface, (person, rule_id) in expected.items():
+            with self.subTest(surface=surface):
+                analyses = analyse_identifier(surface, self.bindings)
+                self.assertIn(
+                    ("NOM", person, rule_id),
+                    {(a.case, a.possessive, a.rule_id) for a in analyses},
+                )
+
+    def test_vowel_final_first_and_second_person_possessive_cases(self):
+        expected = {
+            "amamın": None,
+        }
+        # 1SG and 2SG possessive suffixes attach directly to ana;
+        # their resulting consonant-final stems take ordinary case suffixes.
+        cases = {
+            "anamın": ("GEN", "1SG"),
+            "anamı": ("ACC", "1SG"),
+            "anama": ("DAT", "1SG"),
+            "anamda": ("LOC", "1SG"),
+            "anamdan": ("ABL", "1SG"),
+            "ananın": ("GEN", "2SG"),
+            "ananı": ("ACC", "2SG"),
+            "anana": ("DAT", "2SG"),
+            "ananda": ("LOC", "2SG"),
+            "anandan": ("ABL", "2SG"),
+        }
+        for surface, expected_analysis in cases.items():
+            with self.subTest(surface=surface):
+                analyses = analyse_identifier(surface, self.bindings)
+                self.assertIn(
+                    expected_analysis,
+                    {(a.case, a.possessive) for a in analyses},
+                )
+
+    def test_vowel_final_third_person_possessive_cases(self):
+        cases = {
+            "anasının": ("GEN", "3SG"),
+            "anasını": ("ACC", "3SG"),
+            "anasına": ("DAT", "3SG"),
+            "anasında": ("LOC", "3SG"),
+            "anasından": ("ABL", "3SG"),
+        }
+        for surface, expected_analysis in cases.items():
+            with self.subTest(surface=surface):
+                analyses = analyse_identifier(surface, self.bindings)
+                self.assertIn(
+                    expected_analysis,
+                    {(a.case, a.possessive) for a in analyses},
+                )
+
     def test_rounded_back_harmony(self):
         self.assertEqual(suffixes_for_stem("qovluq")["GEN"], "un")
         self.assertEqual(suffixes_for_stem("qovluq")["ACC"], "u")
