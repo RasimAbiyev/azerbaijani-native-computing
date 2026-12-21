@@ -597,13 +597,16 @@ class MorphTypecheckTests(unittest.TestCase):
             FunctionParameter("value", "Mətn", "VALUE", number="DUAL")
 
     def test_ambiguity_diagnostic_includes_number(self):
-        bindings = {"ev": Binding("ev", "Mətn")}
+        bindings = {
+            "ev": Binding("ev", "Mətn"),
+            "evin": Binding("evin", "Mətn"),
+        }
         signature = FunctionSignature(
             "goster",
             (FunctionParameter("value", "Mətn", "VALUE"),),
         )
         with self.assertRaises(ResolutionError) as ctx:
-            resolve_call(signature, ("evi",), bindings)
+            resolve_call(signature, ("evin",), bindings)
         self.assertEqual(ctx.exception.code, "AZMORPH_AMBIGUOUS")
         reported = {
             item["number"]
