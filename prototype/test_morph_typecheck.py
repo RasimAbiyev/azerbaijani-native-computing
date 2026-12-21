@@ -58,9 +58,6 @@ class MorphTypecheckTests(unittest.TestCase):
                 )
 
     def test_vowel_final_first_and_second_person_possessive_cases(self):
-        expected = {
-            "amamın": None,
-        }
         # 1SG and 2SG possessive suffixes attach directly to ana;
         # their resulting consonant-final stems take ordinary case suffixes.
         cases = {
