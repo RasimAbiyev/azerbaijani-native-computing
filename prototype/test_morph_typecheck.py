@@ -504,5 +504,54 @@ class MorphTypecheckTests(unittest.TestCase):
         self.assertEqual(analyse_identifier("QOVLUQDAN", self.bindings)[0].stem, "qovluq")
 
 
+    def test_plural_nominative_analysis_has_plural_number(self):
+        analyses = analyse_identifier("evlər", self.bindings)
+        self.assertIn(
+            ("ev", "NOM", "NONE", "PL"),
+            {(a.stem, a.case, a.possessive, a.number) for a in analyses},
+        )
+
+    def test_plural_case_analysis(self):
+        analyses = analyse_identifier("evlərdə", self.bindings)
+        self.assertIn(
+            ("ev", "LOC", "NONE", "PL"),
+            {(a.stem, a.case, a.possessive, a.number) for a in analyses},
+        )
+
+    def test_plural_first_person_possessive_case(self):
+        analyses = analyse_identifier("evlərimdə", self.bindings)
+        self.assertIn(
+            ("LOC", "1SG", "PL"),
+            {(a.case, a.possessive, a.number) for a in analyses},
+        )
+
+    def test_plural_second_and_third_person_locative_ambiguity(self):
+        analyses = analyse_identifier("evlərində", self.bindings)
+        self.assertEqual(
+            {(a.case, a.possessive, a.number) for a in analyses},
+            {("LOC", "2SG", "PL"), ("LOC", "3SG", "PL")},
+        )
+
+    def test_plural_second_and_third_person_dative_ambiguity(self):
+        analyses = analyse_identifier("evlərinə", self.bindings)
+        self.assertEqual(
+            {(a.case, a.possessive, a.number) for a in analyses},
+            {("DAT", "2SG", "PL"), ("DAT", "3SG", "PL")},
+        )
+
+    def test_plural_accusative_and_third_person_nominative_ambiguity(self):
+        analyses = analyse_identifier("evləri", self.bindings)
+        self.assertEqual(
+            {(a.case, a.possessive, a.number) for a in analyses},
+            {("ACC", "NONE", "PL"), ("NOM", "3SG", "PL")},
+        )
+
+    def test_singular_analysis_retains_singular_number(self):
+        analyses = analyse_identifier("evim", self.bindings)
+        self.assertTrue(analyses)
+        self.assertEqual({a.number for a in analyses}, {"SG"})
+
+
+
 if __name__ == "__main__":
     unittest.main()
