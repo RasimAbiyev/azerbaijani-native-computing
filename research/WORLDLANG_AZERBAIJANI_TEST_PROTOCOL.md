@@ -17,17 +17,17 @@ Inspected files:
 - `bin/KWLoader.py`
 - `bin/setlang.py`
 - `bin/Tokens.py`
-- `data/Azerbaijani_KW.json`
+- `bin/data/Azerbaijani_KW.json`
 - `bin/examples/factorial.world`
 - `bin/examples/factorial_Arabic.world`
 
-The repository has English and Arabic factorial examples at those paths. No Azerbaijani factorial example was found at the corresponding expected filename. The existence of the Azerbaijani keyword JSON is verified; successful execution is not.
+The repository has English and Arabic factorial examples at those paths. No Azerbaijani factorial example was found at the corresponding expected filename. The Azerbaijani keyword pack is located at `bin/data/Azerbaijani_KW.json`; successful execution is not yet verified.
 
 ## 2. Execution constraints
 
 Run tests in a disposable clone and isolated Python environment. Do not install optional AI, speech, hardware, or generative-AI dependencies for the basic interpreter test. The README states that `requests` is sufficient for the basic interpreter, while automatic language detection requires additional dependencies.
 
-For deterministic Azerbaijani tests, explicitly select the language pack using the project's documented language-selection mechanism rather than relying on automatic language detection. The inspected `setlang.py` reads `wlanguage` from the process environment. Confirm the exact expected language identifier from the repository's language-selection code before running; the JSON filename is `Azerbaijani_KW.json`, but the runtime's identifier convention must be verified.
+For deterministic Azerbaijani tests, set the environment variable **before starting Python**: `wlanguage=Azerbaijani_KW`. This exact identifier is confirmed by `KWLoader.py`, which opens `bin/data/{language}.json`. The lexer captures `get_lang()` into a module-level `language` variable when `Lexer.py` is imported. Therefore, changing the environment later through the REPL's `setlang` command may not update the already-imported lexer language value in that process. Start a fresh Python process after setting the environment variable.
 
 Do not modify the upstream project during testing. Record:
 - commit SHA tested;
@@ -36,7 +36,30 @@ Do not modify the upstream project during testing. Record:
 - stdout, stderr, exit status;
 - whether the failure is lexical, syntactic, runtime, or dependency-related.
 
-## 3. Minimal positive tests
+## 3. Reproducible Windows PowerShell setup
+
+Run this in a separate temporary directory; do not clone WorldLang inside the ANC repository:
+
+```powershell
+$work = Join-Path $env:TEMP "WorldLang-ANC-test"
+if (Test-Path $work) { Remove-Item $work -Recurse -Force }
+git clone https://github.com/ZiadRabea/WorldLang.git $work
+Set-Location $work
+$worldlangCommit = git rev-parse HEAD
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install requests
+$env:wlanguage = "Azerbaijani_KW"
+Set-Location (Join-Path $work "bin")
+python -c 'from run import run; result, error = run("<T01>", "çap_et(\"Salam\")"); print("ERROR:", error.as_string() if error else None); print("RESULT:", result)'
+```
+
+If PowerShell blocks virtual-environment activation, use the interpreter directly instead: `& "$work\.venv\Scripts\python.exe" -m pip install requests`, then invoke that same executable in place of `python` below. Keep `$env:wlanguage` set in the same PowerShell session that launches Python.
+
+For the remaining tests, call `run()` with each source string from the `bin` directory. Run each test in a fresh interpreter process if you need isolation, or create a small test harness that invokes `run()` repeatedly after the initial import. Save `$worldlangCommit`, Python version (`python --version`), and all output with the report.
+
+## 4. Minimal positive tests
 
 The following snippets are proposed test inputs, not verified working programs. They use the spellings found in the Azerbaijani keyword pack.
 
@@ -90,7 +113,7 @@ Construct a minimal loop using the documented Azerbaijani forms for loop syntax,
 Expected: control flow matches the corresponding English program.  
 Purpose: check keyword registration and interpreter semantics for loop control.
 
-## 4. Negative and boundary tests
+## 5. Negative and boundary tests
 
 | ID | Input condition | Question |
 |---|---|---|
@@ -104,7 +127,7 @@ Purpose: check keyword registration and interpreter semantics for loop control.
 
 For N02, the inspected lexer classifies a token as a keyword only when its complete identifier string equals an item in the keyword list. Unless another source transformation applies, a suffixed form is therefore not automatically equivalent to the base keyword. Verify this by execution rather than assuming the outcome.
 
-## 5. Differential baseline
+## 6. Differential baseline
 
 For every positive test, create semantically equivalent English and Azerbaijani programs. Where supported, also include Arabic as an existing non-English comparison. Compare:
 - parse success/failure;
@@ -116,7 +139,7 @@ For every positive test, create semantically equivalent English and Azerbaijani 
 
 A passing syntax test alone does not establish morphology-aware parsing. The test must distinguish exact keyword substitution from productive morphological analysis.
 
-## 6. Morphology-specific probes
+## 7. Morphology-specific probes
 
 The initial probes should be deliberately narrow and reviewed by an Azerbaijani linguist. Do not invent inflected forms and treat them as valid language syntax without agreement on the intended grammar.
 
@@ -130,7 +153,7 @@ For each selected keyword, define:
 
 The baseline expectation from the inspected lexer is exact-string keyword matching. A morphology-aware AZERLANG prototype should be compared against that baseline using a gold set with expert-reviewed labels.
 
-## 7. Reporting template
+## 8. Reporting template
 
 | Field | Value |
 |---|---|
@@ -146,7 +169,7 @@ The baseline expectation from the inspected lexer is exact-string keyword matchi
 | Failure layer | lexical / parser / runtime / dependency / none |
 | Notes | |
 
-## 8. Interpretation rules
+## 9. Interpretation rules
 
 - A passing T01–T04 set would demonstrate basic execution of selected Azerbaijani constructs, not full language support.
 - A failure may be caused by the runtime setup or an incorrect language identifier; isolate these before attributing it to the language pack.
@@ -154,11 +177,11 @@ The baseline expectation from the inspected lexer is exact-string keyword matchi
 - Do not claim that WorldLang has no morphology support beyond the inspected files and tests.
 - Do not use this protocol as evidence that AZERLANG is novel. It is a reproducible comparison plan.
 
-## 9. Source references
+## 10. Source references
 
 - WorldLang repository: https://github.com/ZiadRabea/WorldLang
 - README: https://github.com/ZiadRabea/WorldLang/blob/main/README.md
 - Runtime entry point: https://github.com/ZiadRabea/WorldLang/blob/main/bin/run.py
 - Lexer: https://github.com/ZiadRabea/WorldLang/blob/main/bin/Lexer.py
 - Parser: https://github.com/ZiadRabea/WorldLang/blob/main/bin/Parser.py
-- Azerbaijani keyword pack: https://github.com/ZiadRabea/WorldLang/blob/main/data/Azerbaijani_KW.json
+- Azerbaijani keyword pack: https://github.com/ZiadRabea/WorldLang/blob/main/bin/data/Azerbaijani_KW.json
