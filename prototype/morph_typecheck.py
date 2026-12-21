@@ -164,7 +164,13 @@ def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analy
                         if candidate not in found:
                             found.append(candidate)
 
-                    for case, case_suffix in suffixes_for_stem(possessed_stem).items():
+                    case_suffixes = suffixes_for_stem(possessed_stem)
+                    if person == "3SG":
+                        # 3SG possessive stems take buffer n before dative:
+                        # ev-i-nə. This is distinct from ordinary vowel-final
+                        # dative buffer y, and may be homonymous with 2SG.
+                        case_suffixes["DAT"] = "n" + ("a" if back else "ə")
+                    for case, case_suffix in case_suffixes.items():
                         if normalized == possessed_stem + case_suffix:
                             candidate = Analysis(
                                 surface, canonical, case, binding, matched_stem,
