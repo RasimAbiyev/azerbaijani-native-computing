@@ -189,6 +189,34 @@ class MorphTypecheckTests(unittest.TestCase):
             ("a", True, False, True, "ı", "a", "n", "y"),
         )
 
+    def test_harmony_features_covers_all_eight_vowels(self):
+        expected = {
+            "a": (True, False, "ı", "a"),
+            "ı": (True, False, "ı", "a"),
+            "o": (True, True, "u", "a"),
+            "u": (True, True, "u", "a"),
+            "e": (False, False, "i", "ə"),
+            "ə": (False, False, "i", "ə"),
+            "i": (False, False, "i", "ə"),
+            "ö": (False, True, "ü", "ə"),
+            "ü": (False, True, "ü", "ə"),
+        }
+        stems = {
+            "a": "at", "ı": "qır", "o": "ot", "u": "qum",
+            "e": "bel", "ə": "sət", "i": "it", "ö": "göl",
+            "ü": "gül",
+        }
+        for vowel, stem in stems.items():
+            with self.subTest(vowel=vowel):
+                features = harmony_features(stem)
+                self.assertEqual(
+                    (
+                        features.back, features.rounded,
+                        features.high_vowel, features.low_vowel,
+                    ),
+                    expected[vowel],
+                )
+
     def test_harmony_features_rejects_stem_without_vowel(self):
         with self.assertRaises(ValueError):
             harmony_features("str")
