@@ -71,6 +71,25 @@ class FeatureSchemaTests(unittest.TestCase):
             validate_analysis_group([record(
                 analysis_status="AMBIGUOUS", analysis_group_id="g1")])
 
+    def test_rejects_duplicate_analyses_in_group(self):
+        a = record(analysis_status="AMBIGUOUS", analysis_group_id="dup-01")
+        b = record(analysis_status="AMBIGUOUS", analysis_group_id="dup-01")
+        with self.assertRaises(FeatureValidationError):
+            validate_analysis_group([a, b])
+
+    def test_accepts_distinct_case_and_possessive_analyses(self):
+        possessive = record(
+            possessed_number="PL", possessive_person="3",
+            possessor_number="SG", possessive_exponent="-ı",
+            construction_type="POSSESSIVE", analysis_status="AMBIGUOUS",
+            analysis_group_id="kitablari-01")
+        accusative = record(
+            possessed_number="PL", possessive_person="NONE",
+            possessor_number="UNKNOWN", possessive_exponent=None,
+            case="ACC", construction_type="BARE",
+            analysis_status="AMBIGUOUS", analysis_group_id="kitablari-01")
+        validate_analysis_group([possessive, accusative])
+
     def test_legacy_migration_is_conservative(self):
         result = migrate_legacy_features(number="PL", case="LOC", possessive="1SG")
         self.assertEqual(result["possessed_number"], "PL")
