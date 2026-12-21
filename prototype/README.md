@@ -1,39 +1,42 @@
-# AZERLANG morphology/type-checking prototype (0.3.2)
+# AZERLANG morphology/type-checking prototype (0.3.3)
 
-This directory contains an experimental candidate analyser and argument-role
-resolver for the research proposal in
-`research/phase_2/AZERLANG_MORPHOLOGY_TYPE_SYSTEM_DESIGN.md`.
+This directory contains an experimental Azerbaijani morphology candidate
+analyser and semantic argument resolver. It is not a complete compiler.
 
-## Current increment
+## Added in 0.3.3 — semantic resolution
 
-The candidate-preserving ambiguity model is documented in
-[MORPHOLOGICAL_AMBIGUITY.md](./MORPHOLOGICAL_AMBIGUITY.md).
+- `ArgumentReference` can carry the exact `binding_id` resolved by a
+  preceding lexical name-resolution stage.
+- `resolve_call()` filters candidates by that identity before applying
+  parameter constraints.
+- `FunctionParameter` supports optional exact `case` and `possessive`
+  constraints in addition to role and static type.
+- The special `VALUE` role accepts nominative candidates, allowing a
+  possessive reading such as `evin` (NOM/2SG) to be checked explicitly.
+- Multiple surviving complete analyses raise `AZMORPH_AMBIGUOUS`.
+- No compatible analysis raises `AZMORPH_TYPE_MISMATCH`.
+- Diagnostic details include the surviving candidate/assignment features.
 
-### Added in 0.3.2
+## Previous increments
 
-- `Binding` supports an explicit stable `binding_id`.
-- If no ID is supplied, the canonical registry key is used as a provisional
-  identity for backward compatibility.
-- `filter_candidates_by_binding()` restricts analyses to one exact
-  declaration identity. It does not fall back to a similar stem.
-- Regression tests cover separate `ev` and `evin` declarations and preserve
-  all three analyses of the shared surface form `evin`.
+### 0.3.2
 
-### Added in 0.3.1
+- `Binding` supports explicit stable `binding_id` values.
+- `filter_candidates_by_binding()` selects candidates by exact identity.
+- Tests cover distinct `ev` and `evin` declarations.
 
-- Analysis candidates carry possessive features, rule IDs, normalized surface
-  forms, and a binding identity.
-- For the registered consonant-final stem `ev`, `evin` preserves both
-  `GEN/NONE` and `NOM/2SG` analyses.
+### 0.3.1
 
-### Added in 0.2
+- Analysis candidates carry possessive features, rule IDs, and normalized
+  surface forms.
+- For consonant-final `ev`, `evin` preserves `GEN/NONE` and `NOM/2SG`.
 
-- NFC normalization through Python's Unicode database.
-- Provisional back/front and rounded/unrounded vowel-harmony selection.
-- Buffer `y` for dative forms after vowel-final stems.
-- Buffer `n` for genitive/accusative forms after vowel-final stems.
-- Explicit lexical stem variants for selected alternations, such as canonical
-  `qovluq` with an explicitly registered `qovluğ` stem variant.
+### 0.2
+
+- NFC normalization and provisional vowel harmony.
+- Buffer `y` for dative and `n` for genitive/accusative after vowel-final
+  stems.
+- Explicitly registered stem variants, such as `qovluq` / `qovluğ`.
 
 ## Run
 
@@ -46,20 +49,13 @@ python morph_typecheck.py
 
 ## Scope and limitations
 
-- The lexicon is an explicit registry of canonical identifiers.
-- Harmony rules are a small provisional subset, not a complete grammar.
-- LOC/ABL currently use the provisional `d` allomorph; productive d/t
-  alternation is not implemented.
-- Stem alternations are accepted only when explicitly registered.
-- Possessive morphology is limited to one consonant-final 2SG ambiguity rule;
-  it is not a complete possessive paradigm.
-- Derivation, apostrophe rules, clitics, proper-name orthography, and full
-  morphological disambiguation remain unimplemented.
-- The resolver is an experiment, not a complete compiler name-resolution or
-  overload-resolution implementation.
-- The prototype does not parse AZERLANG source code.
-- `casefold()` is a temporary matching policy, not an adopted language rule.
-- The suffix inventory and morphophonological rules require Azerbaijani
-  linguistic review before they can be treated as authoritative.
-- It is not suitable for production or claims of complete Azerbaijani
-  morphology coverage.
+- This is a prototype and does not parse AZERLANG source code.
+- The caller must supply a binding ID when exact lexical identity is already
+  known; this module does not implement a complete lexical scope resolver.
+- The suffix inventory and harmony rules are provisional and require
+  Azerbaijani linguistic review.
+- Productive `d/t`, automatic `q/ğ` or `k/y` alternation, full possessive
+  paradigms, derivation, clitics, and syntactic disambiguation are absent.
+- The `VALUE` role and current case/possessive constraints are experimental
+  semantic interfaces, not a finalized AZERLANG language specification.
+- No production-readiness or complete Azerbaijani morphology claim is made.
