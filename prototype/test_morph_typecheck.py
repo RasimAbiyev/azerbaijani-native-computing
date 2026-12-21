@@ -2,7 +2,7 @@ import unittest
 import unicodedata
 
 from morph_typecheck import (
-    Binding, FunctionParameter, FunctionSignature, ResolutionError,
+    ArgumentReference, Binding, FunctionParameter, FunctionSignature, ResolutionError,
     analyse_identifier, canonical_identifier, filter_candidates_by_binding,
     resolve_call, suffixes_for_stem,
 )
@@ -95,6 +95,56 @@ class MorphTypecheckTests(unittest.TestCase):
         analyses = analyse_identifier("evin", self.bindings)
         self.assertEqual(filter_candidates_by_binding(analyses, "missing:id"), [])
 
+    def test_argument_reference_restricts_exact_binding_before_typecheck(self):
+        bindings = {
+            "ev": Binding("ev", "Mətn", binding_id="decl:ev:001"),
+            "evin": Binding("evin", "Mətn", binding_id="decl:evin:002"),
+        }
+        signature = FunctionSignature(
+            "goster",
+            (FunctionParameter("value", "Mətn", "VALUE"),),
+        )
+        result = resolve_call(
+            signature,
+            (ArgumentReference("evin", binding_id="decl:evin:002"),),
+            bindings,
+        )
+        self.assertEqual(
+            [(name, analysis.binding_id, analysis.case, analysis.possessive)
+             for name, analysis in result],
+            [("value", "decl:evin:002", "NOM", "NONE")],
+        )
+
+    def test_semantic_constraints_select_genitive_candidate(self):
+        signature = FunctionSignature(
+            "sahibini_tap",
+            (FunctionParameter("owner", "Mətn", "GENITIVE",
+                               case="GEN", possessive="NONE"),),
+        )
+        result = resolve_call(
+            signature,
+            (ArgumentReference("evin", binding_id="ev"),),
+            self.bindings,
+        )
+        self.assertEqual(
+            [(name, analysis.case, analysis.possessive) for name, analysis in result],
+            [("owner", "GEN", "NONE")],
+        )
+
+    def test_unresolved_nominal_ambiguity_emits_stable_diagnostic(self):
+        bindings = {
+            "ev": Binding("ev", "Mətn", binding_id="decl:ev:001"),
+            "evin": Binding("evin", "Mətn", binding_id="decl:evin:002"),
+        }
+        signature = FunctionSignature(
+            "goster",
+            (FunctionParameter("value", "Mətn", "VALUE"),),
+        )
+        with self.assertRaises(ResolutionError) as ctx:
+            resolve_call(signature, ("evin",), bindings)
+        self.assertEqual(ctx.exception.code, "AZMORPH_AMBIGUOUS")
+        self.assertEqual(len(ctx.exception.details), 2)
+
     def test_reordered_arguments_resolve(self):
         result = resolve_call(self.move, ("arxivə", "qovluqdan"), self.bindings)
         self.assertEqual(
@@ -105,7 +155,7 @@ class MorphTypecheckTests(unittest.TestCase):
     def test_wrong_role_rejected(self):
         with self.assertRaises(ResolutionError) as ctx:
             resolve_call(self.move, ("qovluqda", "arxivdən"), self.bindings)
-        self.assertEqual(ctx.exception.code, "NO_VALID_ASSIGNMENT")
+        self.assertEqual(ctx.exception.code, "AZMORPH_TYPE_MISMATCH")
 
     def test_unbound_identifier_rejected(self):
         with self.assertRaises(ResolutionError) as ctx:
