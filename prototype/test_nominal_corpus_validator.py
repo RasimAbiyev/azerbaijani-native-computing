@@ -62,6 +62,34 @@ class NominalCorpusValidatorTests(unittest.TestCase):
         self.assertTrue(any("excluded from Standard Azerbaijani evaluation" in item
                             for item in report["warnings"]))
 
+    def test_derived_example_cannot_be_accepted(self):
+        record = valid_record()
+        record["attestation_type"] = "derived_example"
+        record["analysis_status"] = "accepted"
+        report = validate_records([record])
+        self.assertTrue(any("cannot be marked 'accepted'" in item for item in report["errors"]))
+
+    def test_constructed_example_cannot_be_reviewed(self):
+        record = valid_record()
+        record["attestation_type"] = "constructed"
+        record["analysis_status"] = "reviewed"
+        report = validate_records([record])
+        self.assertTrue(any("cannot be marked 'reviewed'" in item for item in report["errors"]))
+
+    def test_derived_example_provisional_status_warns(self):
+        record = valid_record()
+        record["attestation_type"] = "derived_example"
+        record["analysis_status"] = "provisional_reviewed"
+        report = validate_records([record])
+        self.assertTrue(any("not a source-attested token" in item for item in report["warnings"]))
+
+    def test_source_attestation_accepted_requires_review_evidence_warning(self):
+        record = valid_record()
+        record["attestation_type"] = "explicit_example"
+        record["analysis_status"] = "accepted"
+        report = validate_records([record])
+        self.assertTrue(any("independent review decision" in item for item in report["warnings"]))
+
     def test_jsonl_loader_reports_malformed_line(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "sample.jsonl"
