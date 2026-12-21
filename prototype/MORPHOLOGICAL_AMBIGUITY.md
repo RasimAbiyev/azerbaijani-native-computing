@@ -1,6 +1,6 @@
 # AZERLANG morphological ambiguity — design note (0.3 planning)
 
-Status: design contract with the narrow `evin` 0.3.1 fixture implemented; broader paradigms remain planned.
+Status: `evin` candidate generation (0.3.1), explicit binding identity (0.3.2), and a prototype semantic resolver with ambiguity diagnostics (0.3.3) are implemented. Full compiler integration remains planned.
 
 ## 1. Problem
 
@@ -48,7 +48,7 @@ Do not deduplicate candidates solely by surface spelling or stem string.
 Deduplicate only identical feature structures for the same binding and rule
 provenance policy.
 
-The helper `filter_candidates_by_binding()` now selects candidates by exact ID. It deliberately returns an empty list for an unknown ID and never falls back to a similar stem. The call resolver has not yet been wired to source-level declaration references; full compiler name resolution remains future work.\n\n## 4. Resolution contract
+The helper `filter_candidates_by_binding()` selects candidates by exact ID. `ArgumentReference` now carries an optional resolved `binding_id`, and `resolve_call()` filters by it before semantic checks. The caller must provide that ID when lexical identity is already known; a full source-level scope resolver is not implemented.\n\n## 4. Resolution contract
 
 Resolution is a separate phase from analysis:
 
@@ -74,7 +74,7 @@ specification.
 
 An ambiguity diagnostic should include:
 
-- stable diagnostic code (planned: `AZMORPH_AMBIGUOUS`);
+- stable diagnostic codes: `AZMORPH_AMBIGUOUS` and `AZMORPH_TYPE_MISMATCH`;
 - original surface form and normalized form;
 - source span when the lexer/parser provides one;
 - each surviving candidate's binding, case, possessive features, and rule;
