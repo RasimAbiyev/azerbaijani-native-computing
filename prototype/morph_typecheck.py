@@ -95,6 +95,15 @@ class Analysis:
     binding_id: str = ""
     number: str = "SG"
 
+    def __post_init__(self) -> None:
+        # Keep the legacy scalar fields, but validate them through the
+        # canonical feature value object at construction time.
+        MorphFeatures(
+            number=self.number,
+            case=self.case,
+            possessive=self.possessive,
+        )
+
     @property
     def features(self) -> MorphFeatures:
         """Expose morphology as one immutable feature bundle."""
