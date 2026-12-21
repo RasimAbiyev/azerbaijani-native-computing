@@ -189,7 +189,7 @@ class MorphTypecheckTests(unittest.TestCase):
             ("a", True, False, True, "ı", "a", "n", "y"),
         )
 
-    def test_harmony_features_covers_all_eight_vowels(self):
+    def test_harmony_features_covers_all_nine_vowels(self):
         expected = {
             "a": (True, False, "ı", "a"),
             "ı": (True, False, "ı", "a"),
@@ -242,6 +242,12 @@ class MorphTypecheckTests(unittest.TestCase):
             [(a.stem, a.case, a.matched_stem, a.rule_id) for a in analyses],
             [("ürək", "GEN", "ürəy", "CASE_GEN")],
         )
+
+    def test_derived_alternants_do_not_accept_consonant_initial_suffixes(self):
+        qovluq = {"qovluq": Binding("qovluq", "Mətn")}
+        urek = {"ürək": Binding("ürək", "Mətn")}
+        self.assertEqual(analyse_identifier("qovluğda", qovluq), [])
+        self.assertEqual(analyse_identifier("ürəy də".replace(" ", ""), urek), [])
 
     def test_explicit_q_to_gh_stem_variant(self):
         a = analyse_identifier("qovluğun", self.bindings)
