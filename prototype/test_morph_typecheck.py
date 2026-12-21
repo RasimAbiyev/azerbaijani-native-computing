@@ -596,6 +596,26 @@ class MorphTypecheckTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             FunctionParameter("value", "Mətn", "VALUE", number="DUAL")
 
+    def test_parameter_case_must_be_supported_value(self):
+        with self.assertRaises(ValueError):
+            FunctionParameter("value", "Mətn", "VALUE", case="INS")
+
+    def test_parameter_possessive_must_be_supported_value(self):
+        with self.assertRaises(ValueError):
+            FunctionParameter("value", "Mətn", "VALUE", possessive="1PL")
+
+    def test_parameter_accepts_supported_case_and_possessive_values(self):
+        parameter = FunctionParameter(
+            "owner", "Mətn", "GENITIVE", case="GEN", possessive="NONE"
+        )
+        self.assertEqual(parameter.case, "GEN")
+        self.assertEqual(parameter.possessive, "NONE")
+
+    def test_parameter_none_case_and_possessive_remain_unconstrained(self):
+        parameter = FunctionParameter("value", "Mətn", "VALUE")
+        self.assertIsNone(parameter.case)
+        self.assertIsNone(parameter.possessive)
+
     def test_ambiguity_diagnostic_includes_number(self):
         bindings = {
             "ev": Binding("ev", "Mətn"),
