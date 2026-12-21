@@ -131,7 +131,7 @@ This increment does not add vowel-final stems, plural possessives, or the
 complete 3SG case paradigm. The underlying case suffix generator remains
 provisional.
 
-## 7. Scope boundaries for 0.3
+## 8. Scope boundaries for 0.3
 
 The first implementation increment should add candidate-preserving
 possessive analysis for a deliberately small, documented subset and a
