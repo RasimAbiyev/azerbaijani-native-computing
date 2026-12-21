@@ -254,3 +254,8 @@ Source comparison:
 - Campbell and King, *Compendium of the World's Languages*, 3rd ed., p. 154, summarizes possessive endings and plural marking.
   
 **Decision:** do not extend the runtime model in this commit. First create a versioned feature-schema proposal and source-derived tests; then implement 1PL/2PL and 3PL analyses in isolated steps.
+
+
+## 16. Versioned feature-schema proposal
+
+A separate draft has been added at `research/NOMINAL_MORPH_FEATURE_SCHEMA_V2.md`. It separates possessed-noun number from possessor number and possessive person, defines ambiguity representation, and proposes backward-compatible migration. The schema is not adopted by runtime code. Adoption requires verified corpus evidence, ambiguity groups, migration tests, and a full test run.
