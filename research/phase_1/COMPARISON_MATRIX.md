@@ -63,7 +63,11 @@ The AzLang website describes Azerbaijani-native syntax and type safety, while th
 
 Search results also identified FEYZ, Sigun, and Kavun as Turkish-keyword or Turkish-like syntax projects. They are discovery leads only; no source audit has yet been completed. They should be screened before Phase 1 is closed.
 
-### 3.8 Earlier Turkish-syntax projects remain relevant
+### 3.8 Academic evidence update: TPD and Chameleon
+
+TPD (Sercan Tutar, METU M.S. thesis, 2004) is confirmed as an academic Turkish-syntax language with procedural and functional paradigms, built-in lists, compiler diagnostics, Java target code, and a GUI/editor. Full thesis text has not yet been inspected. Chameleon (Bingöl et al., 2018) is confirmed by its full article as a Turkish-syntax compiler/interpreter pipeline: lexical analysis, syntactic analysis, intermediate-code generation, and platform-specific interpreters. It reports a three-week educational study with 22 + 34 high-school students and questionnaire-based self-reports; this is not causal evidence of learning gains. Hatipoğlu (2024) adds Turkish conversational natural-language-to-Python code generation using a Transformer, based on thesis abstract evidence. See `ACADEMIC_PRIOR_ART_TPD_CHAMELEON_TURKISH_CODEGEN.md`.
+
+### 3.9 Earlier Turkish-syntax projects remain relevant
 
 TPD and Chameleon establish that Turkish-language programming syntax predates Kip. Their precise technical capabilities and source availability should be further verified before fine-grained comparison.
 
@@ -87,6 +91,7 @@ Any claim of contribution must be tied to an experiment, formal result, dataset,
 - `KIP_SOURCE_CODE_AUDIT.md` — paper and current repository audit of Kip.
 - `NASIMI_SOURCE_CODE_AUDIT.md` — source-level audit of Nasimi.
 - `TURKISH_LANGUAGE_PROJECTS_SCREENING.md` — source/documentation screening of Sigun and Kavun, plus preliminary FEYZ and AzLang discrepancy notes.
+- `ACADEMIC_PRIOR_ART_TPD_CHAMELEON_TURKISH_CODEGEN.md` — primary-source review of TPD, Chameleon, Turkish natural-language-to-code thesis, and localization framework.
 - `MORPHOLOGY_INTEGRATION.md` — architecture note on optional morphology integration.
 - `NOVELTY_RESEARCH.md` — broad ANC prior-art investigation.
 
