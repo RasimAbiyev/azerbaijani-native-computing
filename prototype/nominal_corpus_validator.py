@@ -39,7 +39,7 @@ def _source_ids_from_protocol(protocol_path: Path) -> set[str]:
     if not protocol_path.exists():
         return set()
     text = protocol_path.read_text(encoding="utf-8")
-    return set(re.findall(r"`(SRC-\\d{3})`\\s*:", text))
+    return set(re.findall(r"`(SRC-\d{3})`\s*:", text))
 
 
 def validate_records(
