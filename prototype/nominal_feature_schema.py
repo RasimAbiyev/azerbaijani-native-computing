@@ -51,8 +51,11 @@ def validate_feature_record(record: dict[str, Any]) -> None:
             raise FeatureValidationError("non-possessive record must be BARE")
     else:
         if exponent is None:
-            raise FeatureValidationError("possessive record requires exponent")
-        if record["construction_type"] not in {"POSSESSIVE", "POSSESSIVE_CASE"}:
+            if not (record["analysis_status"] == "UNDERDETERMINED"
+                    and record["construction_type"] == "UNRESOLVED"):
+                raise FeatureValidationError(
+                    "missing exponent is allowed only for underdetermined unresolved records")
+        elif record["construction_type"] not in {"POSSESSIVE", "POSSESSIVE_CASE"}:
             raise FeatureValidationError("possessive record requires possessive construction")
     if record["analysis_status"] == "AMBIGUOUS" and group_id is None:
         raise FeatureValidationError("ambiguous record requires analysis_group_id")
@@ -86,7 +89,6 @@ def migrate_legacy_features(*, number: str, case: str, possessive: str) -> dict[
         "possessor_number": "UNKNOWN",
         "possessive_exponent": None,
         "case": case,
-        "construction_type": "BARE" if person == "NONE" else (
-            "POSSESSIVE" if case == "NOM" else "POSSESSIVE_CASE"),
+        "construction_type": "BARE" if person == "NONE" else "UNRESOLVED",
         "analysis_status": "UNDERDETERMINED",
     }
