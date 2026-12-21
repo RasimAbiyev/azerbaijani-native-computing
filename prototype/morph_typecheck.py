@@ -65,6 +65,21 @@ FRONT_VOWELS = frozenset("əeiöü")
 ROUNDED_BACK = frozenset("ou")
 ROUNDED_FRONT = frozenset("öü")
 
+# Declarative suffix patterns. {V} is the harmonic high vowel selected
+# from the stem; special lexical classes (for example "su") are not covered.
+POSSESSIVE_SUFFIX_PATTERNS = {
+    "CONSONANT_FINAL": {
+        "1SG": "{V}m",
+        "2SG": "{V}n",
+        "3SG": "{V}",
+    },
+    "VOWEL_FINAL": {
+        "1SG": "m",
+        "2SG": "n",
+        "3SG": "s{V}",
+    },
+}
+
 
 class ResolutionError(Exception):
     def __init__(self, code: str, message: str, details: list | None = None):
@@ -149,22 +164,13 @@ def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analy
                     "u" if back else "ü"
                 ) if rounded else ("ı" if back else "i")
 
-                if not final_is_vowel:
-                    possessive_suffixes = {
-                        "1SG": possessive_vowel + "m",
-                        "2SG": possessive_vowel + "n",
-                        "3SG": possessive_vowel,
-                    }
-                    paradigm = "CONSONANT_FINAL"
-                else:
-                    # Initial vowel-final paradigm: ana -> anam, anan, anası.
-                    # This does not yet cover special stems such as "su".
-                    possessive_suffixes = {
-                        "1SG": "m",
-                        "2SG": "n",
-                        "3SG": "s" + possessive_vowel,
-                    }
-                    paradigm = "VOWEL_FINAL"
+                paradigm = (
+                    "VOWEL_FINAL" if final_is_vowel else "CONSONANT_FINAL"
+                )
+                possessive_suffixes = {
+                    person: pattern.replace("{V}", possessive_vowel)
+                    for person, pattern in POSSESSIVE_SUFFIX_PATTERNS[paradigm].items()
+                }
 
                 for person, possessive_suffix in possessive_suffixes.items():
                     possessed_stem = matched_stem + possessive_suffix
