@@ -15,6 +15,8 @@ class Binding:
     name: str
     value_type: str
     surface_stems: tuple[str, ...] = ()
+    # Stable declaration identity; defaults to the canonical registry key.
+    binding_id: str | None = None
 
 
 @dataclass(frozen=True)
@@ -93,6 +95,13 @@ def suffixes_for_stem(stem: str) -> dict[str, str]:
     }
 
 
+def filter_candidates_by_binding(
+    analyses: Iterable[Analysis], binding_id: str
+) -> list[Analysis]:
+    """Keep analyses belonging to one exact declared binding identity."""
+    return [analysis for analysis in analyses if analysis.binding_id == binding_id]
+
+
 def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analysis]:
     normalized = canonical_identifier(surface)
     found: list[Analysis] = []
@@ -100,7 +109,7 @@ def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analy
     for key, binding in bindings.items():
         canonical = canonical_identifier(key)
         stems = (canonical,) + tuple(canonical_identifier(x) for x in binding.surface_stems)
-        binding_id = canonical
+        binding_id = binding.binding_id or canonical
         if normalized == canonical:
             found.append(Analysis(
                 surface, canonical, "NOM", binding, canonical,
