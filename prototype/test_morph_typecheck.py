@@ -546,6 +546,13 @@ class MorphTypecheckTests(unittest.TestCase):
             {("ACC", "NONE", "PL"), ("NOM", "3SG", "PL")},
         )
 
+    def test_plural_genitive_and_second_person_nominative_ambiguity(self):
+        analyses = analyse_identifier("evlərin", self.bindings)
+        self.assertEqual(
+            {(a.case, a.possessive, a.number) for a in analyses},
+            {("GEN", "NONE", "PL"), ("NOM", "2SG", "PL")},
+        )
+
     def test_parameter_number_constraint_selects_singular(self):
         signature = FunctionSignature(
             "qebul_et",
