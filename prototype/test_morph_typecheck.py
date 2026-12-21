@@ -243,6 +243,35 @@ class MorphTypecheckTests(unittest.TestCase):
             [("ürək", "GEN", "ürəy", "CASE_GEN")],
         )
 
+    def test_lexical_binding_can_block_derived_stem_alternation(self):
+        bindings = {
+            "qovluq": Binding(
+                "qovluq", "Mətn",
+                blocked_alternation_rules=("STEM_Q_TO_GH",),
+            )
+        }
+        self.assertEqual(
+            analyse_identifier("qovluğun", bindings),
+            [],
+        )
+        self.assertEqual(
+            [(a.stem, a.case) for a in analyse_identifier("qovluqdan", bindings)],
+            [("qovluq", "ABL")],
+        )
+
+    def test_blocking_one_alternation_does_not_disable_other_rules(self):
+        bindings = {
+            "ürək": Binding(
+                "ürək", "Mətn",
+                blocked_alternation_rules=("STEM_Q_TO_GH",),
+            )
+        }
+        self.assertEqual(
+            [(a.stem, a.case, a.matched_stem)
+             for a in analyse_identifier("ürəyin", bindings)],
+            [("ürək", "GEN", "ürəy")],
+        )
+
     def test_derived_alternants_do_not_accept_consonant_initial_suffixes(self):
         qovluq = {"qovluq": Binding("qovluq", "Mətn")}
         urek = {"ürək": Binding("ürək", "Mətn")}
