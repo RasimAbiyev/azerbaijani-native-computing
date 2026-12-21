@@ -62,27 +62,33 @@ def validate_rule_tables() -> None:
                 f"Invalid vowel_class for {rule.rule_id}: {rule.vowel_class!r}"
             )
 
-    for table_name, table in (
-        ("CASE_SUFFIX_PATTERNS", CASE_SUFFIX_PATTERNS),
-        ("POSSESSIVE_SUFFIX_PATTERNS", POSSESSIVE_SUFFIX_PATTERNS),
-    ):
-        for paradigm, patterns in table.items():
-            for label, pattern in patterns.items():
-                if not isinstance(pattern, str) or not pattern:
-                    raise ValueError(
-                        f"{table_name}[{paradigm!r}][{label!r}] must be non-empty text."
-                    )
-                import string
-                fields = {
-                    field for _, field, _, _ in string.Formatter().parse(pattern)
-                    if field is not None
-                }
-                unknown = fields - _ALLOWED_TEMPLATE_FIELDS
-                if unknown:
-                    raise ValueError(
-                        f"Unknown template fields in {table_name}"
-                        f"[{paradigm!r}][{label!r}]: {sorted(unknown)}"
-                    )
+    import string
+
+    # Case patterns are flat; possessive patterns are grouped by stem class.
+    pattern_entries = [
+        ("CASE_SUFFIX_PATTERNS", case, template)
+        for case, template in CASE_SUFFIX_PATTERNS.items()
+    ]
+    pattern_entries.extend(
+        ("POSSESSIVE_SUFFIX_PATTERNS", f"{paradigm}.{person}", template)
+        for paradigm, patterns in POSSESSIVE_SUFFIX_PATTERNS.items()
+        for person, template in patterns.items()
+    )
+
+    for table_name, label, pattern in pattern_entries:
+        if not isinstance(pattern, str) or not pattern:
+            raise ValueError(
+                f"{table_name}[{label!r}] must be non-empty text."
+            )
+        fields = {
+            field for _, field, _, _ in string.Formatter().parse(pattern)
+            if field is not None
+        }
+        unknown = fields - _ALLOWED_TEMPLATE_FIELDS
+        if unknown:
+            raise ValueError(
+                f"Unknown template fields in {table_name}[{label!r}]: {sorted(unknown)}"
+            )
 
 
 validate_rule_tables()
