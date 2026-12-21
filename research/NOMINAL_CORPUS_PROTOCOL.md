@@ -125,10 +125,33 @@ The current prototype's supported possessive inventory is limited to `NONE`, `1S
 - `SRC-004`: Universal Dependencies, Azerbaijani language documentation and Azerbaijani-TueCL treebank. Useful for corpus/annotation conventions and a seven-case inventory that includes COM/INS; this differs from the six-case inventory used by the current prototype and requires investigation rather than silent normalization.
 - `SRC-005`: George L. Campbell and Gareth King, *Compendium of the World's Languages*, 3rd ed. (Routledge, 2013), Azerbaijani entry, for the current documented plural baseline. This duplicates SRC-001's bibliographic work and should be consolidated after source verification.
 
+## 11. Case inventory decision: keep the prototype's six-case core for now
+
+The initial comparison does **not** justify adding COM/INS as a seventh productive nominal case in the current Standard Azerbaijani core.
+
+Evidence is mixed because sources describe different things:
+
+- *A Grammar of Contemporary Azerbaijani* (Garibova and Aliyeva) explicitly describes six grammatical cases: nominative, genitive, dative, accusative, locative, and ablative.
+- A 2023 dissertation abstract hosted by the Azerbaijan Supreme Attestation Commission also states that modern Azerbaijani generally has a six-case system and describes instrumental-comitative traces in adverbs such as *yazın*, *yayın*, and *güzün*.
+- A 2025 article on the historical instrumental case describes it as archaic in literary Azerbaijani and retained in stabilized lexical forms.
+- Universal Dependencies lists COM among its seven case values and its Azerbaijani-TueCL treebank contains forms such as *qardaşıynan* and *yoldaşıynan*. This is an annotation inventory for a corpus whose examples include colloquial/non-standard spellings; it is not, by itself, proof that Standard Azerbaijani has a seventh productive inflectional case.
+- A recent linguistic description treats Standard Azerbaijani comitative expressions such as *mənimlə* as postpositional/clitic constructions, which is another reason not to conflate every “with” expression with a productive noun case.
+
+**Provisional engineering decision:** retain the six-case inventory in `MorphFeatures` and `FunctionParameter`. Do not add `COM` or `INS` to the core case enum yet. Represent comitative meaning separately in a future adposition/clitic layer, unless a reviewed Standard Azerbaijani grammar establishes a productive inflectional paradigm that warrants a different analysis.
+
+**Important qualification:** this is a scoped implementation decision, not a claim that comitative/instrumental meanings or historical markers do not exist in Azerbaijani. Historical, lexicalized, dialectal, colloquial, postpositional, and corpus-annotation evidence must be preserved as separate phenomena.
+
+### Follow-up evidence required
+
+1. Inspect the full Garibova and Aliyeva grammar and record the exact edition, publication details, and page range for the six-case statement and paradigms.
+2. Inspect the full 2025 historical instrumental article and verify its exact examples and conclusions.
+3. Inspect the UD Azerbaijani-TueCL metadata and individual sentence contexts before deciding whether each COM-tagged form is dialectal, colloquial, cliticized, or standard.
+4. Add a separate annotation field such as `construction_type` (e.g. `INFLECTIONAL_CASE`, `POSTPOSITION`, `CLITIC`, `LEXICALIZED`, `DIALECTAL`) before importing comitative examples into the corpus.
+
 ## 10. Immediate next actions
 
 1. Verify full bibliographic metadata and page locators for SRC-001 through SRC-004.
-2. Resolve the six-versus-seven case inventory discrepancy, especially the status and treatment of comitative/instrumental.
+2. Keep the six-case core provisionally; investigate comitative/instrumental as a separate construction layer and record the evidence listed in Section 11.
 3. Obtain a legally usable source of attested Azerbaijani noun forms.
 4. Add only source-located items to a versioned JSONL corpus.
 5. Generate implementation tests from the reviewed corpus without treating generated tests as independent linguistic evidence.
