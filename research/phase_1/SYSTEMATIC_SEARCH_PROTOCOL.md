@@ -200,3 +200,8 @@ Evidence level: **E2** (full conference paper inspected via ACL Anthology PDF me
 
 ### Additional reference
 9. Ehsani, R., Özenç, B., & Solak, E. (2017). A FST Description of Noun and Verb Morphology of Azarbaijani Turkish. In *Proceedings of FSMNLP 2017*, 62–68. https://doi.org/10.18653/v1/W17-4008
+
+
+## 13. Pilot search log
+
+The first indexed-discovery pilot and evidence register are recorded in `PILOT_SEARCH_LOG.md`. This log explicitly distinguishes web-indexed discovery from direct OpenAlex/Crossref API execution. No database-wide result counts or complete exports are claimed until those APIs are queried directly.
