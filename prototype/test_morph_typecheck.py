@@ -109,7 +109,7 @@ class MorphTypecheckTests(unittest.TestCase):
             "gəmim": ("NOM", "1SG"),
             "gəmin": ("NOM", "2SG"),
             "gəmisi": ("NOM", "3SG"),
-            "gəminimin": ("GEN", "1SG"),
+            "gəmimin": ("GEN", "1SG"),
             "gəminin": ("GEN", "2SG"),
             "gəmisinin": ("GEN", "3SG"),
             "gəmisinə": ("DAT", "3SG"),
