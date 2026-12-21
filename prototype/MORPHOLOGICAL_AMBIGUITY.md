@@ -33,10 +33,9 @@ genitive reading or the possessive reading.
 
 ## 3. Candidate representation
 
-The next implementation should represent each analysis as immutable,
-structured data with at least:
+Implemented in 0.3.1–0.3.2: each analysis is immutable structured data with:
 
-- `binding_id`: stable identity of the declared variable/binding;
+- `binding_id`: explicit stable identity when supplied on `Binding`; otherwise the canonical registry key is used as a backward-compatible provisional identity;
 - `canonical_stem`: registered lexical stem;
 - `matched_stem`: stem/allomorph matched in the surface form;
 - `case`: grammatical case, including NOM;
@@ -49,7 +48,7 @@ Do not deduplicate candidates solely by surface spelling or stem string.
 Deduplicate only identical feature structures for the same binding and rule
 provenance policy.
 
-## 4. Resolution contract
+The helper `filter_candidates_by_binding()` now selects candidates by exact ID. It deliberately returns an empty list for an unknown ID and never falls back to a similar stem. The call resolver has not yet been wired to source-level declaration references; full compiler name resolution remains future work.\n\n## 4. Resolution contract
 
 Resolution is a separate phase from analysis:
 
