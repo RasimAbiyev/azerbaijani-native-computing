@@ -123,3 +123,8 @@ Phase 1 remains **in progress**. The evidence already establishes several import
 - **Hatipoğlu (2024):** Turkish natural-language-to-Python generation thesis; adjacent model-generation prior art.
 
 Implication: AZ-CodeBench cannot claim novelty merely because it is multilingual or non-English. A defensible candidate would need Azerbaijani-specific linguistic controls, transparent task provenance, validated native-language annotations, executable semantic tests, and reproducible error analysis.
+
+
+### 3.11 Azerbaijani morphology foundation: Ehsani et al. (2017)
+
+Ehsani, Özenç, and Solak (FSMNLP 2017) published an FST description of Azerbaijani Turkish nominal and finite-verb morphology. The paper uses slot-based nominal paradigms and FST paths for major verb inflection, and explicitly discusses Azerbaijani-specific morphotactic/phonological differences from Turkish. This predates MorAz (2018) and should be treated as foundational Azerbaijani computational-morphology prior art. It is not itself a programming language or compiler. The authors' “first FST implementation” statement is scoped to their knowledge and to noun/finite-verb inflection, not to every form of Azerbaijani NLP resource. DOI: 10.18653/v1/W17-4008. See SYSTEMATIC_SEARCH_PROTOCOL.md, section 12.
