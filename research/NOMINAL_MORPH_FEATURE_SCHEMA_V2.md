@@ -140,3 +140,7 @@ Legacy labels do not reliably encode the possessor's syntactic number in every c
 ## 11. Open design issue
 
 The possessive exponent is currently one string. A later version may need an array of morpheme segments or a structured exponent object to represent allomorphy, linker consonants, and the boundary between possessive suffix and case suffix without losing original segmentation.
+
+## 12. Ambiguity reference
+
+Context-free candidate analyses for kitabları, dəftərləri, and evləri are documented in `research/NOMINAL_AMBIGUITY_REFERENCE.md`. These are analytical hypotheses, not new attestations or gold labels. The reference separates plural-head + 3SG possessive, plural-head + accusative, and 3PL possessive readings where supported. Verify each candidate against source paradigms and sentence context before corpus promotion.
