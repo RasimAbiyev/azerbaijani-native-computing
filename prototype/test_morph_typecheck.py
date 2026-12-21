@@ -4,7 +4,7 @@ import unicodedata
 from morph_rules import validate_rule_tables
 
 from morph_typecheck import (
-    ArgumentReference, Binding, FunctionParameter, FunctionSignature, HarmonyFeatures, MorphFeatures, ResolutionError,
+    Analysis, ArgumentReference, Binding, FunctionParameter, FunctionSignature, HarmonyFeatures, MorphFeatures, ResolutionError,
     analyse_identifier, canonical_identifier, filter_candidates_by_binding,
     harmony_features, resolve_call, stem_surface_variants, suffixes_for_stem,
 )
