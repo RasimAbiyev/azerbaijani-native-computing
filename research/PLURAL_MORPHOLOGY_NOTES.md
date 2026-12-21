@@ -15,13 +15,13 @@ Illustrative forms include `bazarlar`, `kitablar`, `evlər`, and `gözlər`. The
 
 `prototype/plural_rules.py` implements only the written suffix selector. It does not yet:
 - parse plural-marked identifiers into lexical bindings;
-- compose plural marking with possessive and case suffixes;
+- parse plural-marked identifiers into lexical bindings;
 - model dialectal or colloquial consonant assimilation;
 - encode lexical exceptions or proper-name orthography.
 
-The selector returns a suffix string, not a complete inflected word. It rejects stems without a recognized Azerbaijani vowel.
+The selector returns a suffix string, not a complete inflected word. It rejects stems without a recognized Azerbaijani vowel. A separate experimental composer, `prototype/plural_inflection.py`, now combines the plural marker with the currently supported 1SG/2SG/3SG possessive suffixes and nominal case suffixes.
 
-## Consonant assimilation: deliberately deferred
+## Suffix order and limited composition\n\nThe working order used by the prototype is:\n\n`lexical stem + plural + possessive + case`.\n\nThe composer currently supports `NONE`, `1SG`, `2SG`, and `3SG` possessive values, followed by `NOM`, `GEN`, `ACC`, `DAT`, `LOC`, or `ABL`. Regression fixtures include `evlərimdə`, `evlərində`, `evlərinə`, `kitablarıma`, and `universitetlərimdən`. These are generator tests only: the plural composer is not yet integrated into `analyse_identifier`, and surface-form ambiguity is not resolved by generation. The 1PL/2PL possessor paradigms remain unsupported.\n\n## Consonant assimilation: deliberately deferred
 
 A 2023 study of Northern Azeri (Shaki dialect) documents dialectal alternation of the plural suffix onset between `l-`, `d-`, and `n-` in specific phonological environments. These are dialect observations and must not be generalized into standard written AZERLANG morphology without separate evidence. The current implementation therefore keeps the written `-lar/-lər` baseline separate from dialectal phonetic processes.
 
