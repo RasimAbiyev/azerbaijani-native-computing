@@ -124,6 +124,9 @@ The current prototype's supported possessive inventory is limited to `NONE`, `1S
 - `SRC-003`: Jala Garibova and Sabina Aliyeva, *A Grammar of Contemporary Azerbaijani*. Search results expose discussion of noun number and six cases, but the full edition and exact page references must be checked before corpus annotation.
 - `SRC-004`: Universal Dependencies, Azerbaijani language documentation and Azerbaijani-TueCL treebank. Useful for corpus/annotation conventions and a seven-case inventory that includes COM/INS; this differs from the six-case inventory used by the current prototype and requires investigation rather than silent normalization.
 - `SRC-005`: George L. Campbell and Gareth King, *Compendium of the World's Languages*, 3rd ed. (Routledge, 2013), Azerbaijani entry, for the current documented plural baseline. This duplicates SRC-001's bibliographic work and should be consolidated after source verification.
+- `SRC-006`: Öztopçu, *Elementary Azerbaijani*, Unit 7, p. 79 (PDF pagination), plus the possessive-suffix section cited in seed record AZNOM-0027. Teaching grammar; retain as candidate evidence until edition metadata and the exact page for the possessive example are checked. The AZNOM-0027 form is an analogical derivative, not a directly attested surface example.
+- `SRC-007`: *Teach Yourself Azeri*, suffix-order section. Teaching material cited for plural + possessive + case combinations. Full author, edition, publisher, year, and page locator remain unverified; use only as provisional candidate evidence until bibliographic verification.
+
 
 ## 11. Case inventory decision: keep the prototype's six-case core for now
 
@@ -259,3 +262,12 @@ Source comparison:
 ## 16. Versioned feature-schema proposal
 
 A separate draft has been added at `research/NOMINAL_MORPH_FEATURE_SCHEMA_V2.md`. It separates possessed-noun number from possessor number and possessive person, defines ambiguity representation, and proposes backward-compatible migration. The schema is not adopted by runtime code. Adoption requires verified corpus evidence, ambiguity groups, migration tests, and a full test run.
+
+
+## 17. Source-register reconciliation after validator run (2026-12-21)
+
+The first validator run parsed all 30 seed records without structural errors. It reported 10 undeclared-source warnings for records AZNOM-0021 through AZNOM-0030: the corpus used SRC-006, SRC-007, and SRC-008 while the source register stopped at SRC-005.
+
+The register now declares SRC-006 and SRC-007 as provisional teaching-material references, with incomplete bibliographic metadata explicitly visible. Record AZNOM-0027 was reassigned from the undeclared SRC-008 to SRC-006 because its locator names *Elementary Azerbaijani*. It remains a `derived_example`, not an explicit attestation: `kitablarımızın` is an analogical target form derived from the source phrase `paltar-lar-ımız-ın rəng-lər-i`. It must not be counted as a directly attested token or accepted gold item without independent confirmation.
+
+The seven Iranian Azerbaijani records remain correctly marked `out_of_scope_reference`; their warnings are expected and are not validator failures. The remaining seed records are candidates, not gold data. A structurally clean report does not certify linguistic correctness or source-page verification.
