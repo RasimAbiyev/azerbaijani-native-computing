@@ -39,7 +39,7 @@ class MorphTypecheckTests(unittest.TestCase):
 
     def test_wrong_role_rejected(self):
         with self.assertRaises(ResolutionError) as ctx:
-            resolve_call(self.move, ("qovluqa", "arxivdən"), self.bindings)
+            resolve_call(self.move, ("qovluqda", "arxivdən"), self.bindings)
         self.assertEqual(ctx.exception.code, "NO_VALID_ASSIGNMENT")
 
     def test_unbound_identifier_rejected(self):
