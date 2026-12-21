@@ -9,6 +9,8 @@ import unicodedata
 from itertools import permutations, product
 from typing import Iterable
 
+from plural_rules import plural_suffix_for_stem
+
 from morph_rules import (
     CASE_SUFFIX_PATTERNS,
     POSSESSIVE_SUFFIX_PATTERNS,
@@ -58,6 +60,7 @@ class Analysis:
     rule_id: str = "LEX_NOM"
     normalized_surface: str = ""
     binding_id: str = ""
+    number: str = "SG"
 
 
 CASE_TO_ROLE = {
@@ -168,6 +171,68 @@ def filter_candidates_by_binding(
     return [analysis for analysis in analyses if analysis.binding_id == binding_id]
 
 
+def _plural_analysis_candidates(
+    surface: str, normalized: str, binding: Binding, canonical: str,
+    binding_id: str,
+) -> list[Analysis]:
+    """Generate plural analyses while preserving case/possessive homonymy."""
+    plural_base = canonical + plural_suffix_for_stem(canonical).lstrip("-")
+    results: list[Analysis] = []
+
+    if normalized == plural_base:
+        results.append(Analysis(
+            surface, canonical, "NOM", binding, canonical,
+            possessive="NONE", rule_id="PLURAL_NOM",
+            normalized_surface=normalized, binding_id=binding_id,
+            number="PL",
+        ))
+
+    for case, suffix in suffixes_for_stem(plural_base).items():
+        if normalized == plural_base + suffix:
+            results.append(Analysis(
+                surface, canonical, case, binding, canonical,
+                possessive="NONE", rule_id=f"PLURAL_CASE_{case}",
+                normalized_surface=normalized, binding_id=binding_id,
+                number="PL",
+            ))
+
+    features = harmony_features(plural_base)
+    possessive_suffixes = {
+        "1SG": features.high_vowel + "m",
+        "2SG": features.high_vowel + "n",
+        "3SG": features.high_vowel,
+    }
+    for person, possessive_suffix in possessive_suffixes.items():
+        possessed = plural_base + possessive_suffix
+        possessive_rule = f"PLURAL_POSS_{person}"
+
+        if normalized == possessed:
+            results.append(Analysis(
+                surface, canonical, "NOM", binding, canonical,
+                possessive=person, rule_id=possessive_rule,
+                normalized_surface=normalized, binding_id=binding_id,
+                number="PL",
+            ))
+
+        case_suffixes = suffixes_for_stem(possessed)
+        if person == "3SG":
+            case_features = harmony_features(possessed)
+            case_suffixes["DAT"] = "n" + case_features.low_vowel
+            case_suffixes["LOC"] = "n" + case_suffixes["LOC"]
+            case_suffixes["ABL"] = "n" + case_suffixes["ABL"]
+
+        for case, suffix in case_suffixes.items():
+            if normalized == possessed + suffix:
+                results.append(Analysis(
+                    surface, canonical, case, binding, canonical,
+                    possessive=person,
+                    rule_id=f"{possessive_rule}_CASE_{case}",
+                    normalized_surface=normalized, binding_id=binding_id,
+                    number="PL",
+                ))
+    return results
+
+
 def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analysis]:
     normalized = canonical_identifier(surface)
     found: list[Analysis] = []
@@ -257,6 +322,11 @@ def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analy
                             )
                             if candidate not in found:
                                 found.append(candidate)
+        for plural_candidate in _plural_analysis_candidates(
+            surface, normalized, binding, canonical, binding_id
+        ):
+            if plural_candidate not in found:
+                found.append(plural_candidate)
     return found
 
 
