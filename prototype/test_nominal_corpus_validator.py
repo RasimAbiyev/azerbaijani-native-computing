@@ -90,6 +90,53 @@ class NominalCorpusValidatorTests(unittest.TestCase):
         report = validate_records([record])
         self.assertTrue(any("independent review decision" in item for item in report["warnings"]))
 
+    def test_valid_ambiguity_group_requires_same_token_context(self):
+        first = valid_record("AZNOM-AMB-0001")
+        second = valid_record("AZNOM-AMB-0002")
+        first["ambiguity_group_id"] = "kitablari-context-01"
+        second["ambiguity_group_id"] = "kitablari-context-01"
+        first["surface"] = second["surface"] = "kitabları"
+        first["lemma"] = second["lemma"] = "kitab"
+        first["features"] = {
+            "pos": "NOUN", "number": "PL", "possessive": "3SG", "case": "NOM"
+        }
+        second["features"] = {
+            "pos": "NOUN", "number": "PL", "possessive": "NONE", "case": "ACC"
+        }
+        report = validate_records([first, second], {"SRC-001"})
+        self.assertEqual(report["error_count"], 0, report["errors"])
+
+    def test_ambiguity_group_rejects_surface_mismatch(self):
+        first = valid_record("AZNOM-AMB-0001")
+        second = valid_record("AZNOM-AMB-0002")
+        first["ambiguity_group_id"] = second["ambiguity_group_id"] = "g-surface"
+        second["surface"] = "dəftərləri"
+        report = validate_records([first, second], {"SRC-001"})
+        self.assertTrue(any("disagree on surface" in item for item in report["errors"]))
+
+    def test_ambiguity_group_rejects_source_context_mismatch(self):
+        first = valid_record("AZNOM-AMB-0001")
+        second = valid_record("AZNOM-AMB-0002")
+        first["ambiguity_group_id"] = second["ambiguity_group_id"] = "g-source"
+        second["source_locator"] = "Different sentence, p. 2"
+        report = validate_records([first, second], {"SRC-001"})
+        self.assertTrue(any("disagree on source_locator" in item for item in report["errors"]))
+
+    def test_ambiguity_group_rejects_duplicate_feature_analysis(self):
+        first = valid_record("AZNOM-AMB-0001")
+        second = valid_record("AZNOM-AMB-0002")
+        first["ambiguity_group_id"] = second["ambiguity_group_id"] = "g-duplicate"
+        report = validate_records([first, second], {"SRC-001"})
+        self.assertTrue(any("duplicate or invalid feature analyses" in item
+                            for item in report["errors"]))
+
+    def test_ambiguity_group_requires_multiple_members(self):
+        record = valid_record()
+        record["ambiguity_group_id"] = "single-member"
+        report = validate_records([record], {"SRC-001"})
+        self.assertTrue(any("must contain at least two analyses" in item
+                            for item in report["errors"]))
+
     def test_jsonl_loader_reports_malformed_line(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "sample.jsonl"
