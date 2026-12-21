@@ -1,0 +1,105 @@
+# AZERLANG morphological ambiguity — design note (0.3 planning)
+
+Status: design contract; not an implementation claim.
+
+## 1. Problem
+
+A surface identifier must not be forced into one morphological reading merely
+because the analyser finds a familiar suffix. The analyser returns a set of
+candidate analyses. A later semantic/type-checking stage may eliminate
+candidates, but it must not invent a reading that the morphology did not
+produce.
+
+A candidate is associated with a lexical binding identity, canonical stem,
+matched surface stem, grammatical case, possessive features, and the rule
+which produced it. Candidate identity must retain the binding identity:
+two variables with similar stems are not interchangeable.
+
+## 2. Minimal ambiguity fixture
+
+For a lexically registered noun stem `ev`, the surface form `evin` has at
+least these two relevant readings:
+
+| Surface | Stem | Reading | Features |
+| --- | --- | --- | --- |
+| `evin` | `ev` | genitive | case=GEN, possessive=NONE |
+| `evin` | `ev` | second-person singular possessive | case=NOM, possessive=2SG |
+
+This fixture is intentionally narrow. It does not claim to enumerate every
+possible lexical, syntactic, or dialectal reading of the string.
+
+The prototype must preserve both candidates. It must not silently choose the
+genitive reading or the possessive reading.
+
+## 3. Candidate representation
+
+The next implementation should represent each analysis as immutable,
+structured data with at least:
+
+- `binding_id`: stable identity of the declared variable/binding;
+- `canonical_stem`: registered lexical stem;
+- `matched_stem`: stem/allomorph matched in the surface form;
+- `case`: grammatical case, including NOM;
+- `possessive`: person/number feature, including NONE;
+- `surface`: original source spelling;
+- `normalized_surface`: NFC-normalized matching form;
+- `rule_id`: stable identifier for the applied morphology rule.
+
+Do not deduplicate candidates solely by surface spelling or stem string.
+Deduplicate only identical feature structures for the same binding and rule
+provenance policy.
+
+## 4. Resolution contract
+
+Resolution is a separate phase from analysis:
+
+1. The morphology layer returns all candidates supported by the lexicon and
+   enabled rules.
+2. Name resolution restricts candidates to the exact declared binding
+   identity. It must not bind an argument to another variable because the
+   stems happen to look alike.
+3. A function parameter's semantic role and static type filter candidates.
+   Morphological features such as case and possessive person/number may also
+   be constrained by the parameter contract.
+4. Exactly one compatible candidate permits resolution.
+5. Zero compatible candidates produce a type/role mismatch diagnostic.
+6. More than one compatible candidate produces an ambiguity diagnostic.
+   The compiler must not use declaration order or candidate-generation order
+   as a tie-breaker.
+
+The current prototype's positional permutation resolver is only a small
+experiment. It is not yet a complete call-binding or overload-resolution
+specification.
+
+## 5. Diagnostic requirements
+
+An ambiguity diagnostic should include:
+
+- stable diagnostic code (planned: `AZMORPH_AMBIGUOUS`);
+- original surface form and normalized form;
+- source span when the lexer/parser provides one;
+- each surviving candidate's binding, case, possessive features, and rule;
+- the constraints that were applied and why they did not select one reading;
+- a concise remediation hint, such as adding an explicit annotation or
+  rewriting the expression to make the intended role explicit.
+
+Diagnostics must not claim that the source is invalid when the only issue is
+that the current compiler cannot decide between valid analyses.
+
+## 6. Scope boundaries for 0.3
+
+The first implementation increment should add candidate-preserving
+possessive analysis for a deliberately small, documented subset and a
+regression fixture for `evin`. It should not attempt to implement the full
+possessive-plus-case paradigm in one step.
+
+Keep these limitations explicit:
+
+- no productive `d/t` assimilation yet;
+- no automatic `q/ğ` or `k/y` stem alternation;
+- no full noun paradigm or dialect coverage;
+- no syntactic disambiguation;
+- no claim of complete Azerbaijani morphological coverage.
+
+Every newly enabled suffix rule requires positive and negative tests and
+linguistic review. The existing 0.2 tests must remain unchanged in meaning.
