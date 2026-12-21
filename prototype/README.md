@@ -4,6 +4,10 @@ This directory contains an experimental deterministic candidate analyser and
 argument-role resolver for the research proposal in
 \`research/phase_2/AZERLANG_MORPHOLOGY_TYPE_SYSTEM_DESIGN.md\`.
 
+## Next design stage
+
+The candidate-preserving ambiguity model and the planned 0.3 scope are documented in [MORPHOLOGICAL_AMBIGUITY.md](./MORPHOLOGICAL_AMBIGUITY.md). This is a design specification; possessive ambiguity is not implemented yet.
+
 ## Run
 
 Requires Python 3.10+ and only the standard library:
