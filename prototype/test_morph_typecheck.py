@@ -635,6 +635,19 @@ class MorphTypecheckTests(unittest.TestCase):
         }
         self.assertEqual(reported, {"SG"})
 
+    def test_analysis_rejects_unsupported_number_at_construction(self):
+        with self.assertRaises(ValueError):
+            Analysis("ev", "ev", "NOM", self.bindings["ev"], "ev", number="DUAL")
+
+    def test_analysis_rejects_unsupported_case_at_construction(self):
+        with self.assertRaises(ValueError):
+            Analysis("ev", "ev", "INS", self.bindings["ev"], "ev")
+
+    def test_analysis_rejects_unsupported_possessive_at_construction(self):
+        with self.assertRaises(ValueError):
+            Analysis("ev", "ev", "NOM", self.bindings["ev"], "ev",
+                     possessive="1PL")
+
     def test_analysis_exposes_structured_morph_features(self):
         analyses = analyse_identifier("evlərimdə", self.bindings)
         selected = next(
