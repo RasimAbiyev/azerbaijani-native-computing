@@ -183,3 +183,20 @@ Next:
 4. Run backward/forward citation chasing for Kip, Chameleon, TPD, HumanEval-XL, EN-TR CodeBench, and the localization framework.
 5. Search patents separately.
 6. Update the research-gap report only after screening and deduplication.
+
+
+## 12. Additional Azerbaijani morphology prior art discovered in pilot search
+
+**Ehsani, Razieh; Özenç, Berke; Solak, Ercan (2017).** *A FST Description of Noun and Verb Morphology of Azarbaijani Turkish*. Proceedings of the 13th International Conference on Finite State Methods and Natural Language Processing (FSMNLP 2017), pp. 62–68. DOI: 10.18653/v1/W17-4008.  
+Primary source: https://aclanthology.org/W17-4008/
+
+The paper describes a finite-state transducer (FST) for nominal and finite-verb morphology of Azerbaijani Turkish. It uses a hybrid design: slot-based paradigms for nominal inflection and optional FST paths for major parts of verb inflection. The authors describe Azerbaijani Turkish as agglutinative, with vowel harmony and consonant alternations at morpheme boundaries, and note that differences in morphotactics and phonology prevent directly reusing Turkish analyzers without adaptation.
+
+The paper states that, to the authors' knowledge, it was the first FST implementation of Azerbaijani Turkish noun and finite-verb inflections. Treat this as the authors' scoped historical claim, not as a claim that no Azerbaijani morphology resources existed in any form.
+
+**ANC implication:** MorAz (2018) must be read in continuity with this 2017 FST work, not treated as the starting point of Azerbaijani computational morphology. For AZERLANG, the existence of Azerbaijani FST morphology is established prior art. A proposed morphology subsystem should therefore specify what it adds beyond an analyzer: e.g. grammar-aware parse constraints, code-oriented morphological disambiguation, typed elaboration, or a verified interface between morphology and compiler semantics. The 2017 paper is linguistic-resource prior art, not a programming-language compiler.
+
+Evidence level: **E2** (full conference paper inspected via ACL Anthology PDF metadata/text). Independent reproduction of the FST was not performed.
+
+### Additional reference
+9. Ehsani, R., Özenç, B., & Solak, E. (2017). A FST Description of Noun and Verb Morphology of Azarbaijani Turkish. In *Proceedings of FSMNLP 2017*, 62–68. https://doi.org/10.18653/v1/W17-4008
