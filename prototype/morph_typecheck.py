@@ -169,8 +169,9 @@ def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analy
                         # 3SG possessive stems take buffer n before case
                         # suffixes: ev-i-nə, ev-i-n-də, ev-i-n-dən.
                         # This is distinct from ordinary vowel-final buffers.
-                        case_suffixes["GEN"] = "n" + case_suffixes["GEN"]
-                        case_suffixes["ACC"] = "n" + case_suffixes["ACC"]
+                        # GEN/ACC already receive the regular buffer n
+                        # from suffixes_for_stem("evi"): -nin / -ni.
+                        # DAT/LOC/ABL need the possessive-case linker n.
                         case_suffixes["DAT"] = "n" + ("a" if back else "ə")
                         case_suffixes["LOC"] = "n" + case_suffixes["LOC"]
                         case_suffixes["ABL"] = "n" + case_suffixes["ABL"]
