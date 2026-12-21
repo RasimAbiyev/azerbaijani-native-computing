@@ -652,6 +652,23 @@ class MorphTypecheckTests(unittest.TestCase):
             MorphFeatures(number="SG", case="NOM", possessive="NONE"),
         )
 
+    def test_morph_features_accept_supported_values(self):
+        features = MorphFeatures(number="PL", case="ABL", possessive="3SG")
+        self.assertEqual((features.number, features.case, features.possessive),
+                         ("PL", "ABL", "3SG"))
+
+    def test_morph_features_reject_unsupported_number(self):
+        with self.assertRaises(ValueError):
+            MorphFeatures(number="DUAL")
+
+    def test_morph_features_reject_unsupported_case(self):
+        with self.assertRaises(ValueError):
+            MorphFeatures(case="INS")
+
+    def test_morph_features_reject_unsupported_possessive(self):
+        with self.assertRaises(ValueError):
+            MorphFeatures(possessive="1PL")
+
     def test_singular_analysis_retains_singular_number(self):
         analyses = analyse_identifier("evim", self.bindings)
         self.assertTrue(analyses)
