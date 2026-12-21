@@ -16,6 +16,7 @@ class Binding:
     value_type: str
     surface_stems: tuple[str, ...] = ()
     binding_id: str | None = None
+    blocked_alternation_rules: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -114,15 +115,19 @@ STEM_ALTERNATION_RULES = (
 )
 
 
-def stem_surface_variants(stem: str) -> tuple[str, ...]:
-    """Return the canonical stem and licensed provisional alternant(s)."""
+def stem_surface_variants(
+    stem: str, blocked_rule_ids: Iterable[str] = ()
+) -> tuple[str, ...]:
+    """Return the canonical stem and provisional alternants, minus lexical blocks."""
     normalized = canonical_identifier(stem)
+    blocked = set(blocked_rule_ids)
     harmony = harmony_features(normalized)
     variants = [normalized]
     vowel_class = "BACK" if harmony.back else "FRONT"
     for rule in STEM_ALTERNATION_RULES:
         if (
-            rule.vowel_class == vowel_class
+            rule.rule_id not in blocked
+            and rule.vowel_class == vowel_class
             and normalized.endswith(rule.underlying_final)
         ):
             variants.append(
@@ -204,7 +209,9 @@ def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analy
 
     for key, binding in bindings.items():
         canonical = canonical_identifier(key)
-        derived_stems = stem_surface_variants(canonical)
+        derived_stems = stem_surface_variants(
+            canonical, binding.blocked_alternation_rules
+        )
         explicit_stems = tuple(
             canonical_identifier(x) for x in binding.surface_stems
         )
