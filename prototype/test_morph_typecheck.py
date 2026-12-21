@@ -111,6 +111,13 @@ class MorphTypecheckTests(unittest.TestCase):
             },
         )
 
+    def test_third_person_possessive_locative_composition(self):
+        analyses = analyse_identifier("evində", self.bindings)
+        self.assertEqual(
+            {(a.case, a.possessive) for a in analyses},
+            {("LOC", "2SG"), ("LOC", "3SG")},
+        )
+
     def test_third_person_possessive_ablative_composition(self):
         analyses = analyse_identifier("evindən", self.bindings)
         self.assertEqual(
