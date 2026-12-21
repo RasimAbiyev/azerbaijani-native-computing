@@ -546,6 +546,72 @@ class MorphTypecheckTests(unittest.TestCase):
             {("ACC", "NONE", "PL"), ("NOM", "3SG", "PL")},
         )
 
+    def test_parameter_number_constraint_selects_singular(self):
+        signature = FunctionSignature(
+            "qebul_et",
+            (FunctionParameter("value", "Mətn", "VALUE", number="SG"),),
+        )
+        result = resolve_call(signature, ("ev",), self.bindings)
+        self.assertEqual([(name, analysis.number) for name, analysis in result],
+                         [("value", "SG")])
+
+    def test_parameter_number_constraint_selects_plural(self):
+        signature = FunctionSignature(
+            "qebul_et",
+            (FunctionParameter("value", "Mətn", "VALUE", number="PL"),),
+        )
+        result = resolve_call(signature, ("evlər",), self.bindings)
+        self.assertEqual([(name, analysis.number) for name, analysis in result],
+                         [("value", "PL")])
+
+    def test_singular_parameter_rejects_plural_argument(self):
+        signature = FunctionSignature(
+            "yalniz_tek",
+            (FunctionParameter("value", "Mətn", "VALUE", number="SG"),),
+        )
+        with self.assertRaises(ResolutionError) as ctx:
+            resolve_call(signature, ("evlər",), self.bindings)
+        self.assertEqual(ctx.exception.code, "AZMORPH_TYPE_MISMATCH")
+
+    def test_plural_parameter_rejects_singular_argument(self):
+        signature = FunctionSignature(
+            "yalniz_cem",
+            (FunctionParameter("value", "Mətn", "VALUE", number="PL"),),
+        )
+        with self.assertRaises(ResolutionError) as ctx:
+            resolve_call(signature, ("ev",), self.bindings)
+        self.assertEqual(ctx.exception.code, "AZMORPH_TYPE_MISMATCH")
+
+    def test_unconstrained_number_accepts_singular_and_plural(self):
+        signature = FunctionSignature(
+            "qebul_et",
+            (FunctionParameter("value", "Mətn", "VALUE"),),
+        )
+        for surface, expected in (("ev", "SG"), ("evlər", "PL")):
+            with self.subTest(surface=surface):
+                result = resolve_call(signature, (surface,), self.bindings)
+                self.assertEqual(result[0][1].number, expected)
+
+    def test_parameter_number_must_be_supported_value(self):
+        with self.assertRaises(ValueError):
+            FunctionParameter("value", "Mətn", "VALUE", number="DUAL")
+
+    def test_ambiguity_diagnostic_includes_number(self):
+        bindings = {"ev": Binding("ev", "Mətn")}
+        signature = FunctionSignature(
+            "goster",
+            (FunctionParameter("value", "Mətn", "VALUE"),),
+        )
+        with self.assertRaises(ResolutionError) as ctx:
+            resolve_call(signature, ("evi",), bindings)
+        self.assertEqual(ctx.exception.code, "AZMORPH_AMBIGUOUS")
+        reported = {
+            item["number"]
+            for detail in ctx.exception.details
+            for item in detail["parameter_assignment"]
+        }
+        self.assertEqual(reported, {"SG"})
+
     def test_singular_analysis_retains_singular_number(self):
         analyses = analyse_identifier("evim", self.bindings)
         self.assertTrue(analyses)
