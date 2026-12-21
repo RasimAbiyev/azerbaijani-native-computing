@@ -89,6 +89,32 @@ class MorphTypecheckTests(unittest.TestCase):
               "POSS_2SG_CONSONANT_FINAL_CASE_ABL")],
         )
 
+    def test_third_person_possessive_nominative_preserves_accusative_ambiguity(self):
+        analyses = analyse_identifier("evi", self.bindings)
+        self.assertEqual(
+            {(a.case, a.possessive, a.rule_id) for a in analyses},
+            {
+                ("ACC", "NONE", "CASE_ACC"),
+                ("NOM", "3SG", "POSS_3SG_CONSONANT_FINAL"),
+            },
+        )
+
+    def test_third_person_possessive_dative_composition(self):
+        analyses = analyse_identifier("evinə", self.bindings)
+        self.assertEqual(
+            [(a.stem, a.case, a.possessive, a.rule_id) for a in analyses],
+            [("ev", "DAT", "3SG",
+              "POSS_3SG_CONSONANT_FINAL_CASE_DAT")],
+        )
+
+    def test_third_person_possessive_ablative_composition(self):
+        analyses = analyse_identifier("evindən", self.bindings)
+        self.assertEqual(
+            [(a.stem, a.case, a.possessive, a.rule_id) for a in analyses],
+            [("ev", "ABL", "3SG",
+              "POSS_3SG_CONSONANT_FINAL_CASE_ABL")],
+        )
+
     def test_possessive_case_composition_keeps_case_and_person_separate(self):
         analyses = analyse_identifier("evimə", self.bindings)
         self.assertEqual(
