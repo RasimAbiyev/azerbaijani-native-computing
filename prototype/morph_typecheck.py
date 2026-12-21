@@ -1,11 +1,11 @@
-"""Deterministic morphology/type-checking research prototype.
+"""Experimental Azerbaijani suffix candidate analyser and call resolver.
 
-This is a deliberately small candidate analyser, not a complete Azerbaijani
-morphological analyser. Suffix inventory and lexical bindings are explicit.
+Not a complete Azerbaijani morphological analyser or AZERLANG compiler.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
+import unicodedata
 from itertools import permutations
 from typing import Iterable
 
@@ -14,6 +14,8 @@ from typing import Iterable
 class Binding:
     name: str
     value_type: str
+    # Explicitly curated stem allomorphs; no productive consonant alternation.
+    surface_stems: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -35,17 +37,9 @@ class Analysis:
     stem: str
     case: str
     binding: Binding
+    matched_stem: str
 
 
-# Prototype allomorph inventory only. It is not a complete morphophonological
-# implementation; no automatic harmony or consonant alternation is inferred.
-SUFFIXES: dict[str, tuple[str, ...]] = {
-    "GEN": ("nın", "nin", "nun", "nün", "ın", "in", "un", "ün"),
-    "ACC": ("nı", "ni", "nu", "nü", "ı", "i", "u", "ü"),
-    "DAT": ("ya", "yə", "a", "ə"),
-    "LOC": ("da", "də", "ta", "tə"),
-    "ABL": ("dan", "dən", "tan", "tən"),
-}
 CASE_TO_ROLE = {
     "GEN": "GENITIVE",
     "ACC": "ACCUSATIVE",
@@ -53,6 +47,10 @@ CASE_TO_ROLE = {
     "LOC": "LOCATION",
     "ABL": "SOURCE",
 }
+BACK_VOWELS = frozenset("aıou")
+FRONT_VOWELS = frozenset("əeiöü")
+ROUNDED_BACK = frozenset("ou")
+ROUNDED_FRONT = frozenset("öü")
 
 
 class ResolutionError(Exception):
@@ -62,25 +60,57 @@ class ResolutionError(Exception):
         self.details = details or []
 
 
+def canonical_identifier(value: str) -> str:
+    """Normalize to NFC and apply prototype case-insensitive matching."""
+    return unicodedata.normalize("NFC", value).casefold()
+
+
+def _last_vowel(stem: str) -> str:
+    for char in reversed(stem):
+        if char in BACK_VOWELS or char in FRONT_VOWELS:
+            return char
+    raise ValueError(f"No Azerbaijani vowel found in stem: {stem!r}")
+
+
+def suffixes_for_stem(stem: str) -> dict[str, str]:
+    """Return one provisional suffix per case based on vowel harmony.
+
+    Deliberately excludes d/t assimilation and productive stem alternations.
+    Those must be modelled explicitly after linguistic validation.
+    """
+    vowel = _last_vowel(canonical_identifier(stem))
+    back = vowel in BACK_VOWELS
+    rounded = vowel in ROUNDED_BACK or vowel in ROUNDED_FRONT
+    case_vowel = ("u" if back else "ü") if rounded else ("ı" if back else "i")
+    dative_vowel = "a" if back else "ə"
+
+    buffer = stem[-1].casefold() in BACK_VOWELS | FRONT_VOWELS
+    return {
+        "GEN": ("n" if buffer else "") + case_vowel + "n",
+        "ACC": ("n" if buffer else "") + case_vowel,
+        "DAT": ("y" if buffer else "") + dative_vowel,
+        "LOC": "d" + dative_vowel,
+        "ABL": "d" + dative_vowel + "n",
+    }
+
+
 def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analysis]:
-    """Return all exact lexical/case candidates; never guess between them."""
-    s = surface.casefold()
+    normalized = canonical_identifier(surface)
     found: list[Analysis] = []
 
-    # Bare identifiers are nominative arguments. They have no case role.
-    if s in bindings:
-        found.append(Analysis(surface, s, "NOM", bindings[s]))
+    for key, binding in bindings.items():
+        canonical = canonical_identifier(key)
+        stems = (canonical,) + tuple(canonical_identifier(x) for x in binding.surface_stems)
+        if normalized == canonical:
+            found.append(Analysis(surface, canonical, "NOM", binding, canonical))
 
-    for case, forms in SUFFIXES.items():
-        for suffix in sorted(forms, key=len, reverse=True):
-            if not s.endswith(suffix) or len(s) <= len(suffix):
-                continue
-            stem = s[:-len(suffix)]
-            binding = bindings.get(stem)
-            if binding is not None:
-                candidate = Analysis(surface, stem, case, binding)
-                if candidate not in found:
-                    found.append(candidate)
+        for matched_stem in stems:
+            suffixes = suffixes_for_stem(canonical)
+            for case, suffix in suffixes.items():
+                if normalized == matched_stem + suffix:
+                    candidate = Analysis(surface, canonical, case, binding, matched_stem)
+                    if candidate not in found:
+                        found.append(candidate)
     return found
 
 
@@ -89,7 +119,6 @@ def resolve_call(
     arguments: Iterable[str],
     bindings: dict[str, Binding],
 ) -> tuple[tuple[str, Analysis], ...]:
-    """Find exactly one global assignment of arguments to parameters."""
     args = tuple(arguments)
     params = signature.parameters
     if len(args) != len(params):
@@ -106,35 +135,32 @@ def resolve_call(
                 f"No registered binding/case analysis for argument: {arg}",
             )
 
-    solutions: list[tuple[tuple[str, Analysis], ...]] = []
+    solutions = []
     for param_order in permutations(range(len(params))):
-        assignment: list[tuple[str, Analysis]] = []
-        used_params: set[int] = set()
+        assignment = []
         valid = True
-        for arg, analyses, param_index in zip(args, candidates, param_order):
-            p = params[param_index]
+        for analyses, param_index in zip(candidates, param_order):
+            parameter = params[param_index]
             matches = [
                 a for a in analyses
                 if a.case != "NOM"
-                and CASE_TO_ROLE[a.case] == p.role
-                and a.binding.value_type == p.value_type
+                and CASE_TO_ROLE[a.case] == parameter.role
+                and a.binding.value_type == parameter.value_type
             ]
             if len(matches) != 1:
                 valid = False
                 break
-            assignment.append((p.name, matches[0]))
-            used_params.add(param_index)
-        if valid and len(used_params) == len(params):
+            assignment.append((parameter.name, matches[0]))
+        if valid:
             solutions.append(tuple(assignment))
 
-    # Deduplicate identical semantic assignments.
     unique = list(dict.fromkeys(solutions))
     if not unique:
         raise ResolutionError(
             "NO_VALID_ASSIGNMENT",
             "Arguments do not satisfy the function's role and type signature.",
-            [{"argument": a, "analyses": [x.__dict__ for x in c]}
-             for a, c in zip(args, candidates)],
+            [{"argument": arg, "analyses": [a.__dict__ for a in found]}
+             for arg, found in zip(args, candidates)],
         )
     if len(unique) > 1:
         raise ResolutionError(
@@ -146,18 +172,17 @@ def resolve_call(
 
 def demo() -> None:
     bindings = {
-        "qovluq": Binding("qovluq", "Mətn"),
+        "qovluq": Binding("qovluq", "Mətn", surface_stems=("qovluğ",)),
         "arxiv": Binding("arxiv", "Mətn"),
-        "məkan": Binding("məkan", "Mətn"),
     }
-    move = FunctionSignature(
+    signature = FunctionSignature(
         "köçür",
         (
             FunctionParameter("source", "Mətn", "SOURCE"),
             FunctionParameter("destination", "Mətn", "GOAL"),
         ),
     )
-    print(resolve_call(move, ("arxivə", "qovluqdan"), bindings))
+    print(resolve_call(signature, ("arxivə", "qovluqdan"), bindings))
 
 
 if __name__ == "__main__":
