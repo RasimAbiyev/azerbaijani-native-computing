@@ -128,3 +128,8 @@ Implication: AZ-CodeBench cannot claim novelty merely because it is multilingual
 ### 3.11 Azerbaijani morphology foundation: Ehsani et al. (2017)
 
 Ehsani, Özenç, and Solak (FSMNLP 2017) published an FST description of Azerbaijani Turkish nominal and finite-verb morphology. The paper uses slot-based nominal paradigms and FST paths for major verb inflection, and explicitly discusses Azerbaijani-specific morphotactic/phonological differences from Turkish. This predates MorAz (2018) and should be treated as foundational Azerbaijani computational-morphology prior art. It is not itself a programming language or compiler. The authors' “first FST implementation” statement is scoped to their knowledge and to noun/finite-verb inflection, not to every form of Azerbaijani NLP resource. DOI: 10.18653/v1/W17-4008. See SYSTEMATIC_SEARCH_PROTOCOL.md, section 12.
+
+
+### 3.12 Azerbaijani foundation models and NLU benchmarks: Isbarov et al. (2024)
+
+The SIGTURK 2024 paper *Open foundation models for Azerbaijani language* introduces DOLLMA (651.1 million words), aLLMA small/base/large encoder models, a 64k WordPiece tokenizer, and Azerbaijani NLU datasets/benchmarks including AZE-SCI and AZE-NSP. This is direct prior art for Azerbaijani corpus construction, training Azerbaijani-only encoder models, tokenization, and NLU evaluation. The inspected paper describes NLU tasks, not an executable code-generation benchmark. AZERLM therefore cannot claim novelty merely for an Azerbaijani corpus, tokenizer, model trained from scratch, or NLU benchmark. See AZERBAIJANI_FOUNDATION_MODEL_PRIOR_ART.md. DOI: 10.18653/v1/2024.sigturk-1.2.
