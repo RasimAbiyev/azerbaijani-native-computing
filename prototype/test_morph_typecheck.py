@@ -16,6 +16,8 @@ class MorphTypecheckTests(unittest.TestCase):
             "məkan": Binding("məkan", "Mətn"),
             "say": Binding("say", "Tam"),
             "ana": Binding("ana", "Mətn"),
+            "gəmi": Binding("gəmi", "Mətn"),
+            "ordu": Binding("ordu", "Mətn"),
             "gül": Binding("gül", "Mətn"),
             "ev": Binding("ev", "Mətn"),
         }
@@ -100,6 +102,40 @@ class MorphTypecheckTests(unittest.TestCase):
                 self.assertIn(
                     expected_analysis,
                     {(a.case, a.possessive) for a in analyses},
+                )
+
+    def test_vowel_final_front_unrounded_possessive_harmony(self):
+        cases = {
+            "gəmim": ("NOM", "1SG"),
+            "gəmin": ("NOM", "2SG"),
+            "gəmisi": ("NOM", "3SG"),
+            "gəminimin": ("GEN", "1SG"),
+            "gəminin": ("GEN", "2SG"),
+            "gəmisinin": ("GEN", "3SG"),
+            "gəmisinə": ("DAT", "3SG"),
+        }
+        for surface, expected in cases.items():
+            with self.subTest(surface=surface):
+                analyses = analyse_identifier(surface, self.bindings)
+                self.assertIn(
+                    expected, {(a.case, a.possessive) for a in analyses}
+                )
+
+    def test_vowel_final_back_rounded_possessive_harmony(self):
+        cases = {
+            "ordum": ("NOM", "1SG"),
+            "ordun": ("NOM", "2SG"),
+            "ordusu": ("NOM", "3SG"),
+            "ordumun": ("GEN", "1SG"),
+            "ordunun": ("GEN", "2SG"),
+            "ordusunun": ("GEN", "3SG"),
+            "ordusuna": ("DAT", "3SG"),
+        }
+        for surface, expected in cases.items():
+            with self.subTest(surface=surface):
+                analyses = analyse_identifier(surface, self.bindings)
+                self.assertIn(
+                    expected, {(a.case, a.possessive) for a in analyses}
                 )
 
     def test_rounded_back_harmony(self):
