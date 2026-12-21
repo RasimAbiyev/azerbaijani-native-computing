@@ -104,7 +104,7 @@ The analyser preserves all analyses licensed by its current rules. Examples incl
 - `evi`: accusative, or nominative with third-person possessive.
 - `evinin`: genitive with second-person or third-person possessive.
 
-Resolution may use exact declaration identity, expected type, grammatical role, number (SG/PL), case, and possessive constraints. A function parameter may declare number="SG" or number="PL"; leaving it as None imposes no number restriction. Unsupported number values are rejected when the parameter is constructed. If more than one solution remains, the resolver emits an ambiguity diagnostic that reports the selected number feature. It must not use candidate order as a hidden preference.
+Resolution may use exact declaration identity, expected type, grammatical role, number, case, and possessive constraints. A function parameter may declare number="SG" or number="PL", case="NOM"/"GEN"/"ACC"/"DAT"/"LOC"/"ABL", and possessive="NONE"/"1SG"/"2SG"/"3SG". Leaving a feature as None imposes no restriction for that feature. Unsupported values are rejected when the parameter is constructed. The supported possessive values reflect the current prototype coverage, not the full Azerbaijani possessive paradigm. If more than one solution remains, the resolver emits an ambiguity diagnostic that reports the selected number, case, and possessive features. It must not use candidate order as a hidden preference.
 
 ## 8. Normalization policy
 
