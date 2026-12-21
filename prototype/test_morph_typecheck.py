@@ -83,10 +83,15 @@ class MorphTypecheckTests(unittest.TestCase):
 
     def test_second_person_possessive_ablative_composition(self):
         analyses = analyse_identifier("evindən", self.bindings)
-        self.assertEqual(
-            [(a.stem, a.case, a.possessive, a.rule_id) for a in analyses],
-            [("ev", "ABL", "2SG",
-              "POSS_2SG_CONSONANT_FINAL_CASE_ABL")],
+        candidates = {
+            (a.stem, a.case, a.possessive, a.rule_id) for a in analyses
+        }
+        # "evindən" is homonymous: 2SG possessed stem "evin" + "dən"
+        # and 3SG possessed stem "evi" + "ndən".
+        self.assertIn(
+            ("ev", "ABL", "2SG",
+             "POSS_2SG_CONSONANT_FINAL_CASE_ABL"),
+            candidates,
         )
 
     def test_third_person_possessive_nominative_preserves_accusative_ambiguity(self):
