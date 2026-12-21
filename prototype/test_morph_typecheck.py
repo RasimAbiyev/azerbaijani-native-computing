@@ -4,7 +4,7 @@ import unicodedata
 from morph_rules import validate_rule_tables
 
 from morph_typecheck import (
-    ArgumentReference, Binding, FunctionParameter, FunctionSignature, HarmonyFeatures, ResolutionError,
+    ArgumentReference, Binding, FunctionParameter, FunctionSignature, HarmonyFeatures, MorphFeatures, ResolutionError,
     analyse_identifier, canonical_identifier, filter_candidates_by_binding,
     harmony_features, resolve_call, stem_surface_variants, suffixes_for_stem,
 )
@@ -634,6 +634,23 @@ class MorphTypecheckTests(unittest.TestCase):
             for item in detail["parameter_assignment"]
         }
         self.assertEqual(reported, {"SG"})
+
+    def test_analysis_exposes_structured_morph_features(self):
+        analyses = analyse_identifier("evlərimdə", self.bindings)
+        selected = next(
+            analysis for analysis in analyses
+            if analysis.case == "LOC" and analysis.possessive == "1SG"
+        )
+        self.assertEqual(
+            selected.features,
+            MorphFeatures(number="PL", case="LOC", possessive="1SG"),
+        )
+
+    def test_morph_features_default_to_unmarked_singular(self):
+        self.assertEqual(
+            MorphFeatures(),
+            MorphFeatures(number="SG", case="NOM", possessive="NONE"),
+        )
 
     def test_singular_analysis_retains_singular_number(self):
         analyses = analyse_identifier("evim", self.bindings)
