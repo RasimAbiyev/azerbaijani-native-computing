@@ -81,3 +81,12 @@ ACL Anthology confirms the 60-problem / 811-unit-test benchmark and the English,
 4. Search ACM, IEEE, Google Scholar, theses repositories, and patent databases.
 5. Export and deduplicate records by DOI, then normalized title/author/year.
 6. Update the evidence register and research-gap hypotheses only after screening.
+
+
+## 7. Additional Azerbaijani foundation-model record
+
+| Record | Year | Work type | Evidence level | Core relevance |
+|---|---:|---|---|---|
+| Isbarov et al. — Open foundation models for Azerbaijani language | 2024 | SIGTURK conference paper | E2 | DOLLMA corpus (651.1M words), aLLMA encoder models, Azerbaijani NLU datasets and benchmark |
+
+Primary record: https://aclanthology.org/2024.sigturk-1.2/ ; DOI 10.18653/v1/2024.sigturk-1.2 ; OpenAlex ID W4402683392. The paper and associated dataset cards were inspected. This is prior art for Azerbaijani corpus/model/NLU benchmark development, not evidence of code-generation capability.
