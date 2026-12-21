@@ -133,3 +133,12 @@ Ehsani, Özenç, and Solak (FSMNLP 2017) published an FST description of Azerbai
 ### 3.12 Azerbaijani foundation models and NLU benchmarks: Isbarov et al. (2024)
 
 The SIGTURK 2024 paper *Open foundation models for Azerbaijani language* introduces DOLLMA (651.1 million words), aLLMA small/base/large encoder models, a 64k WordPiece tokenizer, and Azerbaijani NLU datasets/benchmarks including AZE-SCI and AZE-NSP. This is direct prior art for Azerbaijani corpus construction, training Azerbaijani-only encoder models, tokenization, and NLU evaluation. The inspected paper describes NLU tasks, not an executable code-generation benchmark. AZERLM therefore cannot claim novelty merely for an Azerbaijani corpus, tokenizer, model trained from scratch, or NLU benchmark. See AZERBAIJANI_FOUNDATION_MODEL_PRIOR_ART.md. DOI: 10.18653/v1/2024.sigturk-1.2.
+
+
+### 3.13 AZ-Eval (2026) — Azerbaijani-English LLM evaluation prior art
+
+Nihat Garibli's AZ-Eval provides parallel Azerbaijani-English factual short-answer QA with human verification, Azerbaijani inflection aliases, nested scoring normalizations, and paired statistical comparisons. The v0.1.0 Zenodo release and current GitHub/HF artifacts describe 356 items. A later Zenodo v2.0.1 record (record 22695092) reports 1,006 items and a 708-item control stratum; the release DOI/manifest still needs reconciliation because the public GitHub README/HF snapshot remains at 356. AZ-Eval is not a code-generation or executable-program benchmark. It is prior art for morphology-aware and script-aware Azerbaijani LLM evaluation. ANC must distinguish AZ-CodeBench by compiler execution, semantic tests, and code-specific error analysis. See `AZ_EVAL_TURKICNLP_PRIOR_ART_AUDIT.md`.
+
+### 3.14 TurkicNLP (2026) — Azerbaijani NLP infrastructure
+
+The open-source TurkicNLP toolkit documents Azerbaijani Latin/Cyrillic support, FST and neural morphology, POS/lemma/dependency processing, transliteration, and a multi-backend pipeline. Its own roadmap identifies low Azerbaijani Apertium coverage (including missing common verbs), disambiguation issues, and limitations in morpheme-segmentation evaluation. It is an optional linguistic resource, not an independent programming-language compiler. Its documented Python/platform constraints also make it unsuitable as an assumed mandatory dependency for ANC's Windows/Python 3.13 environment. See `AZ_EVAL_TURKICNLP_PRIOR_ART_AUDIT.md`.
