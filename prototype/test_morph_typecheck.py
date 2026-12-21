@@ -16,6 +16,7 @@ class MorphTypecheckTests(unittest.TestCase):
             "say": Binding("say", "Tam"),
             "ana": Binding("ana", "Mətn"),
             "gül": Binding("gül", "Mətn"),
+            "ev": Binding("ev", "Mətn"),
         }
         self.move = FunctionSignature(
             "köçür",
@@ -53,6 +54,21 @@ class MorphTypecheckTests(unittest.TestCase):
         a = analyse_identifier("qovluğun", self.bindings)
         self.assertEqual([(x.stem, x.case, x.matched_stem) for x in a],
                          [("qovluq", "GEN", "qovluğ")])
+
+    def test_evin_preserves_genitive_and_possessive_candidates(self):
+        analyses = analyse_identifier("evin", self.bindings)
+        self.assertEqual(
+            {(a.case, a.possessive, a.rule_id) for a in analyses},
+            {
+                ("GEN", "NONE", "CASE_GEN"),
+                ("NOM", "2SG", "POSS_2SG_CONSONANT_FINAL"),
+            },
+        )
+
+    def test_evin_candidates_share_binding_identity(self):
+        analyses = analyse_identifier("evin", self.bindings)
+        self.assertEqual({a.binding_id for a in analyses}, {"ev"})
+        self.assertEqual({a.normalized_surface for a in analyses}, {"evin"})
 
     def test_reordered_arguments_resolve(self):
         result = resolve_call(self.move, ("arxivə", "qovluqdan"), self.bindings)
