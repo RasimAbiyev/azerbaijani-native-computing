@@ -46,6 +46,14 @@ class FunctionParameter:
     def __post_init__(self) -> None:
         if self.number not in (None, "SG", "PL"):
             raise ValueError("number must be None, 'SG', or 'PL'")
+        if self.case not in (None, "NOM", "GEN", "ACC", "DAT", "LOC", "ABL"):
+            raise ValueError(
+                "case must be None, 'NOM', 'GEN', 'ACC', 'DAT', 'LOC', or 'ABL'"
+            )
+        if self.possessive not in (None, "NONE", "1SG", "2SG", "3SG"):
+            raise ValueError(
+                "possessive must be None, 'NONE', '1SG', '2SG', or '3SG'"
+            )
 
 
 @dataclass(frozen=True)
