@@ -4,7 +4,7 @@ import unicodedata
 from morph_typecheck import (
     ArgumentReference, Binding, FunctionParameter, FunctionSignature, HarmonyFeatures, ResolutionError,
     analyse_identifier, canonical_identifier, filter_candidates_by_binding,
-    harmony_features, resolve_call, suffixes_for_stem,
+    harmony_features, resolve_call, stem_surface_variants, suffixes_for_stem,
 )
 
 
@@ -228,6 +228,20 @@ class MorphTypecheckTests(unittest.TestCase):
     def test_rounded_front_harmony(self):
         self.assertEqual(suffixes_for_stem("gül")["GEN"], "ün")
         self.assertEqual(suffixes_for_stem("gül")["ACC"], "ü")
+
+    def test_q_to_gh_stem_variant_is_derived(self):
+        self.assertEqual(stem_surface_variants("qovluq"), ("qovluq", "qovluğ"))
+
+    def test_k_to_y_stem_variant_is_derived(self):
+        self.assertEqual(stem_surface_variants("ürək"), ("ürək", "ürəy"))
+
+    def test_k_to_y_variant_supports_genitive_analysis(self):
+        bindings = {"ürək": Binding("ürək", "Mətn")}
+        analyses = analyse_identifier("ürəyin", bindings)
+        self.assertEqual(
+            [(a.stem, a.case, a.matched_stem, a.rule_id) for a in analyses],
+            [("ürək", "GEN", "ürəy", "CASE_GEN")],
+        )
 
     def test_explicit_q_to_gh_stem_variant(self):
         a = analyse_identifier("qovluğun", self.bindings)
