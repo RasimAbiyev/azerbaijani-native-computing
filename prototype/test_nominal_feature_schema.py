@@ -1,8 +1,14 @@
 import unittest
-from nominal_feature_schema import (
-    FeatureValidationError, migrate_legacy_features,
-    validate_analysis_group, validate_feature_record,
-)
+try:  # Support both package-style invocation and unittest discovery in prototype/.
+    from .nominal_feature_schema import (
+        FeatureValidationError, migrate_legacy_features,
+        validate_analysis_group, validate_feature_record,
+    )
+except ImportError:
+    from nominal_feature_schema import (
+        FeatureValidationError, migrate_legacy_features,
+        validate_analysis_group, validate_feature_record,
+    )
 
 
 def record(**changes):
@@ -71,6 +77,8 @@ class FeatureSchemaTests(unittest.TestCase):
         self.assertEqual(result["possessive_person"], "1")
         self.assertEqual(result["possessor_number"], "UNKNOWN")
         self.assertIsNone(result["possessive_exponent"])
+        self.assertEqual(result["construction_type"], "UNRESOLVED")
+        self.assertEqual(result["analysis_status"], "UNDERDETERMINED")
         validate_feature_record(result)
 
     def test_legacy_unknown_label_fails_closed(self):
