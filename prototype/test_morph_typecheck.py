@@ -66,6 +66,36 @@ class MorphTypecheckTests(unittest.TestCase):
             },
         )
 
+    def test_first_person_possessive_nominative(self):
+        analyses = analyse_identifier("evim", self.bindings)
+        self.assertEqual(
+            [(a.case, a.possessive, a.rule_id) for a in analyses],
+            [("NOM", "1SG", "POSS_1SG_CONSONANT_FINAL")],
+        )
+
+    def test_first_person_possessive_ablative_composition(self):
+        analyses = analyse_identifier("evimdən", self.bindings)
+        self.assertEqual(
+            [(a.stem, a.case, a.possessive, a.rule_id) for a in analyses],
+            [("ev", "ABL", "1SG",
+              "POSS_1SG_CONSONANT_FINAL_CASE_ABL")],
+        )
+
+    def test_second_person_possessive_ablative_composition(self):
+        analyses = analyse_identifier("evindən", self.bindings)
+        self.assertEqual(
+            [(a.stem, a.case, a.possessive, a.rule_id) for a in analyses],
+            [("ev", "ABL", "2SG",
+              "POSS_2SG_CONSONANT_FINAL_CASE_ABL")],
+        )
+
+    def test_possessive_case_composition_keeps_case_and_person_separate(self):
+        analyses = analyse_identifier("evimə", self.bindings)
+        self.assertEqual(
+            {(a.case, a.possessive) for a in analyses},
+            {("DAT", "1SG")},
+        )
+
     def test_evin_candidates_share_binding_identity(self):
         analyses = analyse_identifier("evin", self.bindings)
         self.assertEqual({a.binding_id for a in analyses}, {"ev"})
