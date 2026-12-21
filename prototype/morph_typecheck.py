@@ -137,24 +137,38 @@ def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analy
                     if candidate not in found:
                         found.append(candidate)
 
-            # 0.3.4: deliberately narrow possessive composition for
-            # consonant-final stems (1SG -Im, 2SG -In) plus case suffixes.
-            if (matched_stem == canonical and matched_stem
-                    and matched_stem[-1] not in BACK_VOWELS | FRONT_VOWELS):
+            # Possessive composition is currently limited to canonical
+            # stems. Consonant-final and vowel-final paradigms are kept
+            # separate because their possessive allomorphs differ.
+            if matched_stem == canonical and matched_stem:
+                final_is_vowel = matched_stem[-1] in BACK_VOWELS | FRONT_VOWELS
                 vowel = _last_vowel(matched_stem)
                 back = vowel in BACK_VOWELS
                 rounded = vowel in ROUNDED_BACK or vowel in ROUNDED_FRONT
                 possessive_vowel = (
                     "u" if back else "ü"
                 ) if rounded else ("ı" if back else "i")
-                possessive_suffixes = {
-                    "1SG": possessive_vowel + "m",
-                    "2SG": possessive_vowel + "n",
-                    "3SG": possessive_vowel,
-                }
+
+                if not final_is_vowel:
+                    possessive_suffixes = {
+                        "1SG": possessive_vowel + "m",
+                        "2SG": possessive_vowel + "n",
+                        "3SG": possessive_vowel,
+                    }
+                    paradigm = "CONSONANT_FINAL"
+                else:
+                    # Initial vowel-final paradigm: ana -> anam, anan, anası.
+                    # This does not yet cover special stems such as "su".
+                    possessive_suffixes = {
+                        "1SG": "m",
+                        "2SG": "n",
+                        "3SG": "s" + possessive_vowel,
+                    }
+                    paradigm = "VOWEL_FINAL"
+
                 for person, possessive_suffix in possessive_suffixes.items():
                     possessed_stem = matched_stem + possessive_suffix
-                    possessive_rule = f"POSS_{person}_CONSONANT_FINAL"
+                    possessive_rule = f"POSS_{person}_{paradigm}"
                     if normalized == possessed_stem:
                         candidate = Analysis(
                             surface, canonical, "NOM", binding, matched_stem,
@@ -166,12 +180,11 @@ def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analy
 
                     case_suffixes = suffixes_for_stem(possessed_stem)
                     if person == "3SG":
-                        # 3SG possessive stems take buffer n before case
-                        # suffixes: ev-i-nə, ev-i-n-də, ev-i-n-dən.
-                        # This is distinct from ordinary vowel-final buffers.
-                        # GEN/ACC already receive the regular buffer n
-                        # from suffixes_for_stem("evi"): -nin / -ni.
-                        # DAT/LOC/ABL need the possessive-case linker n.
+                        # The 3SG possessed stem takes linker n before
+                        # DAT/LOC/ABL: evi-nə, evi-ndə, evi-ndən;
+                        # anası-na, anası-nda, anası-ndan.
+                        # GEN/ACC already receive the regular vowel-final
+                        # buffer n from suffixes_for_stem.
                         case_suffixes["DAT"] = "n" + ("a" if back else "ə")
                         case_suffixes["LOC"] = "n" + case_suffixes["LOC"]
                         case_suffixes["ABL"] = "n" + case_suffixes["ABL"]
