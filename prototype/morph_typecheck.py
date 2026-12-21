@@ -123,7 +123,8 @@ def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analy
             # 0.3.1: narrow consonant-final 2SG possessive rule.
             # Its surface suffix is identical to GEN in forms such as ev-in.
             # Keep both analyses instead of preferring one.
-            if matched_stem and matched_stem[-1] not in BACK_VOWELS | FRONT_VOWELS:
+            if (matched_stem == canonical and matched_stem
+                    and matched_stem[-1] not in BACK_VOWELS | FRONT_VOWELS):
                 gen_suffix = suffixes["GEN"]
                 if normalized == matched_stem + gen_suffix:
                     candidate = Analysis(
