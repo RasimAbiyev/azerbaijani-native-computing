@@ -41,6 +41,11 @@ class FunctionParameter:
     role: str
     case: str | None = None
     possessive: str | None = None
+    number: str | None = None
+
+    def __post_init__(self) -> None:
+        if self.number not in (None, "SG", "PL"):
+            raise ValueError("number must be None, 'SG', or 'PL'")
 
 
 @dataclass(frozen=True)
@@ -333,6 +338,8 @@ def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analy
 def _matches_parameter(analysis: Analysis, parameter: FunctionParameter) -> bool:
     if analysis.binding.value_type != parameter.value_type:
         return False
+    if parameter.number is not None and analysis.number != parameter.number:
+        return False
     if parameter.case is not None and analysis.case != parameter.case:
         return False
     if parameter.possessive is not None and analysis.possessive != parameter.possessive:
@@ -407,8 +414,8 @@ def resolve_call(
             "More than one morphological/parameter assignment remains valid.",
             [{"parameter_assignment": [
                 {"parameter": name, "binding_id": analysis.binding_id,
-                 "case": analysis.case, "possessive": analysis.possessive,
-                 "rule_id": analysis.rule_id}
+                 "number": analysis.number, "case": analysis.case,
+                 "possessive": analysis.possessive, "rule_id": analysis.rule_id}
                 for name, analysis in solution
             ]} for solution in unique],
         )
