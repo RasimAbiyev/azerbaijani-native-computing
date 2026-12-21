@@ -1,6 +1,6 @@
-"""Experimental Azerbaijani suffix candidate analyser and call resolver.
+"""Experimental Azerbaijani morphology candidate analyser and call resolver.
 
-Not a complete Azerbaijani morphological analyser or AZERLANG compiler.
+This is a deliberately limited prototype, not a complete analyser/compiler.
 """
 from __future__ import annotations
 
@@ -14,7 +14,6 @@ from typing import Iterable
 class Binding:
     name: str
     value_type: str
-    # Explicitly curated stem allomorphs; no productive consonant alternation.
     surface_stems: tuple[str, ...] = ()
 
 
@@ -38,6 +37,10 @@ class Analysis:
     case: str
     binding: Binding
     matched_stem: str
+    possessive: str = "NONE"
+    rule_id: str = "LEX_NOM"
+    normalized_surface: str = ""
+    binding_id: str = ""
 
 
 CASE_TO_ROLE = {
@@ -61,7 +64,7 @@ class ResolutionError(Exception):
 
 
 def canonical_identifier(value: str) -> str:
-    """Normalize to NFC and apply prototype case-insensitive matching."""
+    """NFC-normalize and apply the prototype's temporary casefold policy."""
     return unicodedata.normalize("NFC", value).casefold()
 
 
@@ -73,18 +76,14 @@ def _last_vowel(stem: str) -> str:
 
 
 def suffixes_for_stem(stem: str) -> dict[str, str]:
-    """Return one provisional suffix per case based on vowel harmony.
-
-    Deliberately excludes d/t assimilation and productive stem alternations.
-    Those must be modelled explicitly after linguistic validation.
-    """
-    vowel = _last_vowel(canonical_identifier(stem))
+    """Return provisional case suffixes; d/t assimilation is not implemented."""
+    normalized = canonical_identifier(stem)
+    vowel = _last_vowel(normalized)
     back = vowel in BACK_VOWELS
     rounded = vowel in ROUNDED_BACK or vowel in ROUNDED_FRONT
     case_vowel = ("u" if back else "ü") if rounded else ("ı" if back else "i")
     dative_vowel = "a" if back else "ə"
-
-    buffer = stem[-1].casefold() in BACK_VOWELS | FRONT_VOWELS
+    buffer = normalized[-1] in BACK_VOWELS | FRONT_VOWELS
     return {
         "GEN": ("n" if buffer else "") + case_vowel + "n",
         "ACC": ("n" if buffer else "") + case_vowel,
@@ -101,14 +100,37 @@ def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analy
     for key, binding in bindings.items():
         canonical = canonical_identifier(key)
         stems = (canonical,) + tuple(canonical_identifier(x) for x in binding.surface_stems)
+        binding_id = canonical
         if normalized == canonical:
-            found.append(Analysis(surface, canonical, "NOM", binding, canonical))
+            found.append(Analysis(
+                surface, canonical, "NOM", binding, canonical,
+                possessive="NONE", rule_id="LEX_NOM",
+                normalized_surface=normalized, binding_id=binding_id,
+            ))
 
         for matched_stem in stems:
             suffixes = suffixes_for_stem(canonical)
             for case, suffix in suffixes.items():
                 if normalized == matched_stem + suffix:
-                    candidate = Analysis(surface, canonical, case, binding, matched_stem)
+                    candidate = Analysis(
+                        surface, canonical, case, binding, matched_stem,
+                        possessive="NONE", rule_id=f"CASE_{case}",
+                        normalized_surface=normalized, binding_id=binding_id,
+                    )
+                    if candidate not in found:
+                        found.append(candidate)
+
+            # 0.3.1: narrow consonant-final 2SG possessive rule.
+            # Its surface suffix is identical to GEN in forms such as ev-in.
+            # Keep both analyses instead of preferring one.
+            if matched_stem and matched_stem[-1] not in BACK_VOWELS | FRONT_VOWELS:
+                gen_suffix = suffixes["GEN"]
+                if normalized == matched_stem + gen_suffix:
+                    candidate = Analysis(
+                        surface, canonical, "NOM", binding, matched_stem,
+                        possessive="2SG", rule_id="POSS_2SG_CONSONANT_FINAL",
+                        normalized_surface=normalized, binding_id=binding_id,
+                    )
                     if candidate not in found:
                         found.append(candidate)
     return found
@@ -144,6 +166,7 @@ def resolve_call(
             matches = [
                 a for a in analyses
                 if a.case != "NOM"
+                and a.possessive == "NONE"
                 and CASE_TO_ROLE[a.case] == parameter.role
                 and a.binding.value_type == parameter.value_type
             ]
@@ -174,6 +197,7 @@ def demo() -> None:
     bindings = {
         "qovluq": Binding("qovluq", "Mətn", surface_stems=("qovluğ",)),
         "arxiv": Binding("arxiv", "Mətn"),
+        "ev": Binding("ev", "Mətn"),
     }
     signature = FunctionSignature(
         "köçür",
@@ -183,6 +207,8 @@ def demo() -> None:
         ),
     )
     print(resolve_call(signature, ("arxivə", "qovluqdan"), bindings))
+    print("evin:", [(a.case, a.possessive, a.rule_id)
+                    for a in analyse_identifier("evin", bindings)])
 
 
 if __name__ == "__main__":
