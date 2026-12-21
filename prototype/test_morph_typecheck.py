@@ -1,18 +1,21 @@
 import unittest
+import unicodedata
 
 from morph_typecheck import (
     Binding, FunctionParameter, FunctionSignature, ResolutionError,
-    analyse_identifier, resolve_call,
+    analyse_identifier, canonical_identifier, resolve_call, suffixes_for_stem,
 )
 
 
 class MorphTypecheckTests(unittest.TestCase):
     def setUp(self):
         self.bindings = {
-            "qovluq": Binding("qovluq", "Mətn"),
+            "qovluq": Binding("qovluq", "Mətn", surface_stems=("qovluğ",)),
             "arxiv": Binding("arxiv", "Mətn"),
             "məkan": Binding("məkan", "Mətn"),
             "say": Binding("say", "Tam"),
+            "ana": Binding("ana", "Mətn"),
+            "gül": Binding("gül", "Mətn"),
         }
         self.move = FunctionSignature(
             "köçür",
@@ -22,13 +25,34 @@ class MorphTypecheckTests(unittest.TestCase):
             ),
         )
 
-    def test_ablative_candidate(self):
+    def test_back_vowel_ablative(self):
         a = analyse_identifier("qovluqdan", self.bindings)
         self.assertEqual([(x.stem, x.case) for x in a], [("qovluq", "ABL")])
 
-    def test_dative_candidate(self):
+    def test_front_vowel_dative(self):
         a = analyse_identifier("arxivə", self.bindings)
         self.assertEqual([(x.stem, x.case) for x in a], [("arxiv", "DAT")])
+
+    def test_vowel_final_buffer_y(self):
+        a = analyse_identifier("anaya", self.bindings)
+        self.assertEqual([(x.stem, x.case) for x in a], [("ana", "DAT")])
+
+    def test_vowel_final_buffer_n_accusative(self):
+        a = analyse_identifier("ananı", self.bindings)
+        self.assertEqual([(x.stem, x.case) for x in a], [("ana", "ACC")])
+
+    def test_rounded_back_harmony(self):
+        self.assertEqual(suffixes_for_stem("qovluq")["GEN"], "un")
+        self.assertEqual(suffixes_for_stem("qovluq")["ACC"], "u")
+
+    def test_rounded_front_harmony(self):
+        self.assertEqual(suffixes_for_stem("gül")["GEN"], "ün")
+        self.assertEqual(suffixes_for_stem("gül")["ACC"], "ü")
+
+    def test_explicit_q_to_gh_stem_variant(self):
+        a = analyse_identifier("qovluğun", self.bindings)
+        self.assertEqual([(x.stem, x.case, x.matched_stem) for x in a],
+                         [("qovluq", "GEN", "qovluğ")])
 
     def test_reordered_arguments_resolve(self):
         result = resolve_call(self.move, ("arxivə", "qovluqdan"), self.bindings)
@@ -48,17 +72,8 @@ class MorphTypecheckTests(unittest.TestCase):
         self.assertEqual(ctx.exception.code, "UNRESOLVED_ARGUMENT")
 
     def test_type_mismatch_rejected(self):
-        sig = FunctionSignature(
-            "move_count",
-            (
-                FunctionParameter("source", "Mətn", "SOURCE"),
-                FunctionParameter("destination", "Mətn", "GOAL"),
-            ),
-        )
-        local = dict(self.bindings)
-        local["say"] = Binding("say", "Tam")
         with self.assertRaises(ResolutionError) as ctx:
-            resolve_call(sig, ("saydan", "arxivə"), local)
+            resolve_call(self.move, ("saydan", "arxivə"), self.bindings)
         self.assertEqual(ctx.exception.code, "NO_VALID_ASSIGNMENT")
 
     def test_arity_mismatch(self):
@@ -66,15 +81,13 @@ class MorphTypecheckTests(unittest.TestCase):
             resolve_call(self.move, ("qovluqdan",), self.bindings)
         self.assertEqual(ctx.exception.code, "ARITY_MISMATCH")
 
-    def test_case_sensitive_registry_is_not_assumed(self):
-        # This prototype case-folds for candidate matching; production policy
-        # must be decided separately and must not silently inherit this choice.
-        a = analyse_identifier("QOVLUQDAN", self.bindings)
-        self.assertEqual(a[0].stem, "qovluq")
+    def test_nfc_normalization(self):
+        decomposed = unicodedata.normalize("NFD", "məkan")
+        self.assertEqual(canonical_identifier(decomposed), canonical_identifier("məkan"))
+        self.assertEqual(analyse_identifier(decomposed + "a", self.bindings)[0].case, "DAT")
 
-    def test_all_case_classes_have_inventory(self):
-        from morph_typecheck import SUFFIXES
-        self.assertEqual(set(SUFFIXES), {"GEN", "ACC", "DAT", "LOC", "ABL"})
+    def test_casefold_is_still_prototype_policy(self):
+        self.assertEqual(analyse_identifier("QOVLUQDAN", self.bindings)[0].stem, "qovluq")
 
 
 if __name__ == "__main__":
