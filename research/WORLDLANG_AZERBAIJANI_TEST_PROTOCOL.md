@@ -208,7 +208,7 @@ The baseline expectation from the inspected lexer is exact-string keyword matchi
 ## 9. Interpretation rules
 
 - Passing T01–T04 demonstrates basic execution of the tested Azerbaijani output, variable, conditional, and function constructs, not full language support.
-- Current reported runtime outcomes: T01–T06 PASS (T05 covers Unicode identifiers; T06 covers logical operators); the second Unicode identifier probe also PASS. T07 (`əgərim`) and T09 (`əgərxyz`) were rejected with syntax errors as expected for non-keyword spellings. T10 and T11 basic `dən` loops PASS. T12 (`qır`) and T13 (`davam_et`) also PASS for the tested forms; the loop's upper bound is exclusive in these examples.
+- Current reported runtime outcomes: T01–T06 PASS (T05 covers Unicode identifiers; T06 covers logical operators); the second Unicode identifier probe also PASS. T07 (`əgərim`) and T09 (`əgərxyz`) were rejected with syntax errors as expected for non-keyword spellings. T10 and T11 basic `dən` loops PASS. T12 (`qır`) and T13 (`davam_et`) also PASS for the tested forms; the loop's upper bound is exclusive in these examples. T14 (NFC identifier) and T15 (NFD identifier) each PASS when used consistently. T16 (uppercase `ƏGƏR`) was rejected. NFC/NFD cross-form equivalence remains untested.
 - A failure may be caused by the runtime setup or an incorrect language identifier; isolate these before attributing it to the language pack.
 - Exact-match rejection of inflected keywords would support the description of the inspected lexer design, but does not by itself establish that no other morphology handling exists elsewhere.
 - Do not claim that WorldLang has no morphology support beyond the inspected files and tests.
@@ -271,6 +271,29 @@ son
 ```
 
 Observed: PASS; stdout lines `1`, `2`, `4`; `ERROR: None`; `RESULT: 0`. The value 3 is skipped. The value 5 is not expected because the tested loop's upper bound is exclusive, consistent with T10 and T11. This supports basic `davam_et` execution for this loop form.
+
+### T14 — NFC identifier
+
+Input used the precomposed NFC spelling `şəhər` as a variable name and then referenced it.
+
+Observed: PASS; stdout `Bakı`; `ERROR: None`; `RESULT: Bakı,`.
+
+### T15 — NFD identifier
+
+Input used the decomposed NFD spelling of the visually identical identifier. Python reported:
+- NFC: `'şəhər'`
+- NFD: `'şəhər'`
+- NFC == NFD: `False`
+
+Observed: PASS; stdout `Bakı`; `ERROR: None`; `RESULT: Bakı,`.
+
+Interpretation: both code-point sequences are accepted as identifiers when each spelling is used consistently for declaration and reference. This does **not** establish that the lexer normalizes NFC and NFD or treats them as the same identifier. A cross-form lookup test is still required.
+
+### T16 — Uppercase keyword spelling
+
+Input began with uppercase `ƏGƏR` in place of lowercase `əgər`.
+
+Observed: rejected with `Invalid Syntax: Token cannot appear after previous tokens`; caret points to the uppercase keyword. This is consistent with exact-case keyword matching, but a broader case-folding policy should not be inferred from one probe.
 
 ## 11. Source references
 
