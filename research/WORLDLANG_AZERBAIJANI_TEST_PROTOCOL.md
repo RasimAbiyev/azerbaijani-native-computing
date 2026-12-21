@@ -208,7 +208,7 @@ The baseline expectation from the inspected lexer is exact-string keyword matchi
 ## 9. Interpretation rules
 
 - Passing T01–T04 demonstrates basic execution of the tested Azerbaijani output, variable, conditional, and function constructs, not full language support.
-- Current reported runtime outcomes: T01–T06 PASS (T05 covers Unicode identifiers; T06 covers logical operators); the second Unicode identifier probe also PASS. T07 (`əgərim`) and T09 (`əgərxyz`) were rejected with syntax errors as expected for non-keyword spellings. T10 and T11 basic `dən` loops PASS. `qır` and `davam_et` semantics remain pending.
+- Current reported runtime outcomes: T01–T06 PASS (T05 covers Unicode identifiers; T06 covers logical operators); the second Unicode identifier probe also PASS. T07 (`əgərim`) and T09 (`əgərxyz`) were rejected with syntax errors as expected for non-keyword spellings. T10 and T11 basic `dən` loops PASS. T12 (`qır`) and T13 (`davam_et`) also PASS for the tested forms; the loop's upper bound is exclusive in these examples.
 - A failure may be caused by the runtime setup or an incorrect language identifier; isolate these before attributing it to the language pack.
 - Exact-match rejection of inflected keywords would support the description of the inspected lexer design, but does not by itself establish that no other morphology handling exists elsewhere.
 - Do not claim that WorldLang has no morphology support beyond the inspected files and tests.
@@ -245,6 +245,32 @@ son
 Observed: PASS; stdout lines `1`, `3`; `ERROR: None`; `RESULT: 0`.
 
 These tests establish that the two tested loop forms execute. They do not yet establish the exact endpoint convention for all ranges, negative steps, nested loops, or loop-control statements. The observed outputs are consistent with an exclusive upper bound for these particular inputs, but a dedicated boundary test is required before documenting that as language semantics.
+
+### T12 — Break statement
+
+```text
+dən i = 1 ilə 5 et
+    əgər i == 3 et
+        qır
+    son
+    çap_et(i)
+son
+```
+
+Observed: PASS; stdout lines `1`, `2`; `ERROR: None`; `RESULT: 0`. The loop terminates when the condition becomes true.
+
+### T13 — Continue statement
+
+```text
+dən i = 1 ilə 5 et
+    əgər i == 3 et
+        davam_et
+    son
+    çap_et(i)
+son
+```
+
+Observed: PASS; stdout lines `1`, `2`, `4`; `ERROR: None`; `RESULT: 0`. The value 3 is skipped. The value 5 is not expected because the tested loop's upper bound is exclusive, consistent with T10 and T11. This supports basic `davam_et` execution for this loop form.
 
 ## 11. Source references
 
