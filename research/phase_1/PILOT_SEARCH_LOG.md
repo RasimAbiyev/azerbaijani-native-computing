@@ -90,3 +90,16 @@ ACL Anthology confirms the 60-problem / 811-unit-test benchmark and the English,
 | Isbarov et al. — Open foundation models for Azerbaijani language | 2024 | SIGTURK conference paper | E2 | DOLLMA corpus (651.1M words), aLLMA encoder models, Azerbaijani NLU datasets and benchmark |
 
 Primary record: https://aclanthology.org/2024.sigturk-1.2/ ; DOI 10.18653/v1/2024.sigturk-1.2 ; OpenAlex ID W4402683392. The paper and associated dataset cards were inspected. This is prior art for Azerbaijani corpus/model/NLU benchmark development, not evidence of code-generation capability.
+
+
+## 8. AZ-Eval and TurkicNLP (2026-12-21)
+
+| Record | Evidence | Finding | Audit limitation |
+|---|---|---|---|
+| AZ-Eval v0.1.0, Zenodo 22050777 | E2 | 356 parallel Azerbaijani-English factual QA items; morphology aliases; nested normalization; human verification | Version-specific archive not independently executed |
+| AZ-Eval v2.0.1, Zenodo record 22695092 | E2 | Zenodo description reports 1,006 items, 708 control items, 200-item second-annotator sample with 93.5% agreement, raw outputs and 37 model evaluations | Release DOI/manifest and archive need exact metadata reconciliation; GitHub main README/HF card still expose 356-item snapshot |
+| TurkicNLP, GitHub/arXiv | E2 | Turkic-wide toolkit with Azerbaijani scripts, FST/neural morphology, POS/lemma/dependency and transliteration components | Source README/roadmap inspected; no local install or independent Azerbaijani evaluation |
+
+Primary artifacts: https://zenodo.org/records/22050777 ; https://zenodo.org/records/22695092 ; https://github.com/nihatgaribli/AZ-Eval ; https://huggingface.co/datasets/nihatgaribli/az-eval ; https://github.com/turkic-nlp/turkicnlp ; https://arxiv.org/abs/2602.19174 .
+
+AZ-Eval is factual short-answer QA, not code generation. It is prior art for parallel AZ/EN evaluation, morphology-aware aliases, and script normalization. TurkicNLP is optional NLP infrastructure, not a compiler; its own roadmap reports low Azerbaijani Apertium coverage and segmentation-evaluation limitations. See `AZ_EVAL_TURKICNLP_PRIOR_ART_AUDIT.md`.
