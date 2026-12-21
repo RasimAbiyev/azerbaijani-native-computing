@@ -8,7 +8,7 @@ analyser and semantic argument resolver. It is not a complete compiler.
 - Adds consonant-final 3SG possessive `-I` forms.
 - Preserves the ambiguity of `evi` as ACC/NONE versus NOM/3SG.
 - Composes 3SG possessive forms with provisional dative and ablative suffixes,
-  including `evinə` and `evindən`.
+  including `evinə` and `evindən`; both forms preserve 2SG/3SG homonymy.
 
 ## Added in 0.3.4 — possessive + case composition
 
