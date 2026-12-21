@@ -169,3 +169,35 @@ Correct source register:
 - `SRC-005`: Garibova and Aliyeva, *A Grammar of Contemporary Azerbaijani*. Keep bibliographic/page details pending direct verification; do not assign it to SRC-003.
 
 **Seed-batch correction:** the records sourced from SRC-003 are retained only as comparative reference records. They are marked `variety: Iranian Azerbaijani` and `analysis_status: out_of_scope_reference`; they must be excluded from Standard Azerbaijani evaluation and from training rules for the Standard Azerbaijani core unless independently re-attested in an in-scope source. The single Campbell & King example `evlər` remains a provisional Standard Azerbaijani candidate.
+
+
+## 13. Suffix order and possessive/case interaction
+
+A directly accessible Azerbaijani teaching grammar (Öztopçu, *Elementary Azerbaijani*, Unit 7, p. 79 in the PDF pagination) explicitly gives the order:
+
+`stem → plural → possessive → case`
+
+It also supplies sentence examples:
+- `evinizi` — definite object form, analysed as `ev + -(I)nIz + -(n)I`;
+- `evinizə` — dative, `ev + -(I)nIz + -(y)A`;
+- `evinizdə` — locative, `ev + -(I)nIz + -dA`;
+- `evinizdən` — ablative, `ev + -(I)nIz + -dAn`;
+- `məktəbində` — locative after third-person possessive, with a linking `n`.
+
+These are **candidate examples** from a teaching grammar, not yet accepted gold items. The same source explicitly says the buffer consonant after third-person possessive is `n`, whereas first/second-person possessive forms take the case suffix directly in the examples above.
+
+Implementation implications:
+1. The morphological representation must preserve suffix order; case cannot be attached before possessive marking in these forms.
+2. A single surface form should retain the observed spelling and a separate segmented representation.
+3. The third-person linking `n` is a morphophonological boundary phenomenon and must not be generalized to first/second-person possessors.
+4. The corpus feature `possessive` identifies the possessor person/number, not merely a unique suffix string.
+5. Distinguish possessor number from possessed-noun number. For example, `onların kitabı` and `onların kitabları` differ in the number of possessed objects; the third-person possessive morphology does not map one-to-one to a simple `3PL` suffix category.
+
+### 13.1 Annotation schema clarification
+
+For future records, retain the current `features.possessive` as the possessor agreement label (`1SG`, `2PL`, etc.), but add:
+- `possessed_number`: `SG` or `PL`;
+- `possessor_number`: `SG`, `PL`, or `UNKNOWN`;
+- `possessive_exponent`: the actual exponent sequence (e.g. `-ı`, `-ları`, `-ımız`).
+
+This prevents the ambiguity in third-person forms from being hidden inside a single label. Existing records should be migrated only after a reviewed mapping, not by blind string replacement.
