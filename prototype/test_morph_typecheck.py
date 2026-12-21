@@ -2,9 +2,9 @@ import unittest
 import unicodedata
 
 from morph_typecheck import (
-    ArgumentReference, Binding, FunctionParameter, FunctionSignature, ResolutionError,
+    ArgumentReference, Binding, FunctionParameter, FunctionSignature, HarmonyFeatures, ResolutionError,
     analyse_identifier, canonical_identifier, filter_candidates_by_binding,
-    resolve_call, suffixes_for_stem,
+    harmony_features, resolve_call, suffixes_for_stem,
 )
 
 
@@ -137,6 +137,61 @@ class MorphTypecheckTests(unittest.TestCase):
                 self.assertIn(
                     expected, {(a.case, a.possessive) for a in analyses}
                 )
+
+    def test_harmony_features_back_rounded_consonant_final(self):
+        features = harmony_features("qovluq")
+        self.assertEqual(
+            features,
+            HarmonyFeatures(
+                last_vowel="u",
+                back=True,
+                rounded=True,
+                stem_ends_in_vowel=False,
+                high_vowel="u",
+                low_vowel="a",
+                nasal_buffer="",
+                glide_buffer="",
+            ),
+        )
+
+    def test_harmony_features_front_rounded_consonant_final(self):
+        features = harmony_features("gül")
+        self.assertEqual(
+            (
+                features.last_vowel, features.back, features.rounded,
+                features.stem_ends_in_vowel, features.high_vowel,
+                features.low_vowel,
+            ),
+            ("ü", False, True, False, "ü", "ə"),
+        )
+
+    def test_harmony_features_front_unrounded_vowel_final(self):
+        features = harmony_features("gəmi")
+        self.assertEqual(
+            (
+                features.last_vowel, features.back, features.rounded,
+                features.stem_ends_in_vowel, features.high_vowel,
+                features.low_vowel, features.nasal_buffer,
+                features.glide_buffer,
+            ),
+            ("i", False, False, True, "i", "ə", "n", "y"),
+        )
+
+    def test_harmony_features_back_unrounded_vowel_final(self):
+        features = harmony_features("ana")
+        self.assertEqual(
+            (
+                features.last_vowel, features.back, features.rounded,
+                features.stem_ends_in_vowel, features.high_vowel,
+                features.low_vowel, features.nasal_buffer,
+                features.glide_buffer,
+            ),
+            ("a", True, False, True, "ı", "a", "n", "y"),
+        )
+
+    def test_harmony_features_rejects_stem_without_vowel(self):
+        with self.assertRaises(ValueError):
+            harmony_features("str")
 
     def test_rounded_back_harmony(self):
         self.assertEqual(suffixes_for_stem("qovluq")["GEN"], "un")
