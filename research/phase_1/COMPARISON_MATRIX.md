@@ -20,6 +20,7 @@ A feature should not be marked as implemented merely because it appears in a roa
 |---|---|---|---|---|---|---|---|
 | TPD (2004), Sercan Tutar | Turkish-syntax beginner language | Thesis describes a compiler and Turkish-syntax language; implementation details require further source inspection | No evidence identified so far | Thesis discusses procedural/functional language and list type; full type discipline requires inspection | Java code generation reported | Not established | Early Turkish-syntax programming-language prior art; prevents broad novelty claims |
 | Chameleon (2018), Bingöl et al. | Turkish programming language | Academic paper describes language design and implementation; source-level audit pending | No evidence identified so far | Needs detailed paper/source verification | Multiple platform output reported | Not established | Academic prior art for Turkish-language programming syntax |
+| Nasimi 1.0 | Azerbaijani Latin-script and Arabic-script keyword/phrase layer | Python tokenizer plus regex rewrites; translation to Python, not an independent grammar implementation | No morphology-aware typing established | Inherits Python dynamic semantics | Python source translation and CPython execution | Not established | Direct Azerbaijani programming-language-layer prior art; supports two script modes |
 | WorldLang | 31 natural languages including Azerbaijani (project claim) | Recursive-descent parser; localization mapping used by shared parser | No; keyword/token localization rather than grammatical morphology in typing | Dynamic interpreter model | Python interpreter; optional modules and code execution | Not established | Multilingual localization baseline; demonstrates why keyword translation is not equivalent to an independent grammar |
 | AzLang | Repository associated with Azerbaijani language project; inspected keywords are English | Rust tokenizer, parser, AST, validator and transpiler | No Azerbaijani morphological typing established | Type inference and validation present but incomplete paths observed | FASM/ELF64 target documented; transpiler incomplete in inspected source | Not established | Direct Azerbaijani-associated compiler prior art; important architecture comparator |
 | Kip (2026) | Turkish morphosyntactic surface | Dedicated parser; morphological candidates retained | Yes; case suffixes influence argument alignment, overload selection, and type-directed disambiguation | Static functional type system; polymorphic ADTs and pattern matching | Current repo: Rust runtime, JS codegen, x86-64 Linux native compiler path; paper describes earlier Haskell implementation | Rocq formalization of a core calculus with progress, preservation, and elaboration correctness | Closest conceptual prior art for morphology-aware programming; AZERLANG needs an Azerbaijani-specific, measurable contribution |
@@ -45,7 +46,17 @@ Therefore, the general claim "using grammatical morphology as part of a programm
 
 MorAz establishes Azerbaijani finite-state morphology prior art. It does not establish a programming language or compiler type system. An AZERLANG design may use an analyzer through a provider interface, but it must not confuse lexical/morphological analysis with semantic validation.
 
-### 3.5 Earlier Turkish-syntax projects remain relevant
+### 3.5 Azerbaijani language-layer prior art is now confirmed
+
+Nasimi is an inspected Azerbaijani-language layer over Python with Latin and Arabic-script vocabulary packs, CLI, playground, and VS Code syntax support. Its implementation translates source to Python and executes it with Python; it does not establish an independent AST, static type system, or standalone runtime. AZERLANG must acknowledge Nasimi and avoid claims that Azerbaijani-language programming syntax itself is new. See `NASIMI_SOURCE_CODE_AUDIT.md`.
+
+The AzLang organization also has a separate website repository whose landing page describes an Azerbaijani-syntax language. This is a project-level claim and is not yet reconciled with the compiler repository snapshot inspected earlier, where the keyword table was English. The compiler repository, website, and any newer source branch/version must be cross-checked before drawing a definitive conclusion about AzLang's current syntax. See https://github.com/AzLangProgramingLanguage/website.
+
+### 3.6 Other newly surfaced Turkish-language projects
+
+Search results also identified FEYZ, Sigun, and Kavun as Turkish-keyword or Turkish-like syntax projects. They are discovery leads only; no source audit has yet been completed. They should be screened before Phase 1 is closed.
+
+### 3.7 Earlier Turkish-syntax projects remain relevant
 
 TPD and Chameleon establish that Turkish-language programming syntax predates Kip. Their precise technical capabilities and source availability should be further verified before fine-grained comparison.
 
@@ -67,6 +78,7 @@ Any claim of contribution must be tied to an experiment, formal result, dataset,
 - `AZLANG_SOURCE_CODE_AUDIT.md` — repository-level audit of AzLang.
 - `MORAZ_SOURCE_CODE_AUDIT.md` — source-level audit of MorAz.
 - `KIP_SOURCE_CODE_AUDIT.md` — paper and current repository audit of Kip.
+- `NASIMI_SOURCE_CODE_AUDIT.md` — source-level audit of Nasimi.
 - `MORPHOLOGY_INTEGRATION.md` — architecture note on optional morphology integration.
 - `NOVELTY_RESEARCH.md` — broad ANC prior-art investigation.
 
@@ -79,7 +91,9 @@ Any claim of contribution must be tied to an experiment, formal result, dataset,
 5. Review Kip's formalization repository and license independently; inspect TRmorph data provenance and redistribution terms.
 6. Systematically search OpenAlex, Crossref, Google Scholar, ACL Anthology, ACM DL, IEEE Xplore, arXiv, and patent databases for Azerbaijani programming languages, morphosyntactic programming, and Azerbaijani code generation.
 7. Build a complete BibTeX library and record search dates, query strings, inclusion criteria, and excluded records.
-8. Only then finalize the research-gap report.
+8. Screen FEYZ, Sigun, and Kavun and verify whether they are distinct projects or forks/reimplementations.
+9. Reconcile the AzLang website's Azerbaijani-syntax claims with the compiler repository and current release.
+10. Only then finalize the research-gap report.
 
 ## 7. Current assessment
 
