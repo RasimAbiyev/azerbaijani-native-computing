@@ -271,3 +271,7 @@ The first validator run parsed all 30 seed records without structural errors. It
 The register now declares SRC-006 and SRC-007 as provisional teaching-material references, with incomplete bibliographic metadata explicitly visible. Record AZNOM-0027 was reassigned from the undeclared SRC-008 to SRC-006 because its locator names *Elementary Azerbaijani*. It remains a `derived_example`, not an explicit attestation: `kitablarımızın` is an analogical target form derived from the source phrase `paltar-lar-ımız-ın rəng-lər-i`. It must not be counted as a directly attested token or accepted gold item without independent confirmation.
 
 The seven Iranian Azerbaijani records remain correctly marked `out_of_scope_reference`; their warnings are expected and are not validator failures. The remaining seed records are candidates, not gold data. A structurally clean report does not certify linguistic correctness or source-page verification.
+
+## 18. Segmentation and allomorphy policy
+
+The seed corpus uses a versioned draft policy for separating surface spelling, morphological segmentation, and morphophonological explanation. See `research/NOMINAL_SEGMENTATION_ALLOMORPHY_POLICY.md`. Literal concatenation of the segmentation array is not a validator invariant: suffix allomorphy, linkers, and stem alternations must be represented explicitly and supported by evidence. No runtime rule should be inferred from a candidate record alone.
