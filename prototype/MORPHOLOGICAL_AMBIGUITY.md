@@ -1,6 +1,6 @@
 # AZERLANG morphological ambiguity — design note (0.3 planning)
 
-Status: design contract; not an implementation claim.
+Status: design contract with the narrow `evin` 0.3.1 fixture implemented; broader paradigms remain planned.
 
 ## 1. Problem
 
