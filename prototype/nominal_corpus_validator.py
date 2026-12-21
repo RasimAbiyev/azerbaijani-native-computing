@@ -126,8 +126,30 @@ def validate_records(
             if source_id not in declared_source_ids:
                 warnings.append(f"{prefix}: source_id {source_id!r} is not declared in the protocol source register")
 
-        if record.get("attestation_type") not in ALLOWED_ATTESTATION:
+        attestation = record.get("attestation_type")
+        if attestation not in ALLOWED_ATTESTATION:
             errors.append(f"{prefix}: unknown or missing attestation_type")
+
+        # Attestation strength and review status are separate dimensions.
+        # A derived or constructed example cannot become gold solely by
+        # receiving a favourable analysis_status label.
+        if attestation in {"derived_example", "constructed", "elicited", "unknown"}:
+            if status in {"reviewed", "accepted"}:
+                errors.append(
+                    f"{prefix}: {attestation!r} records cannot be marked {status!r}; "
+                    "keep them outside the attested gold set"
+                )
+            elif status == "provisional_reviewed":
+                warnings.append(
+                    f"{prefix}: {attestation!r} is not a source-attested token; "
+                    "do not include it in attestation-based evaluation"
+                )
+
+        if attestation in {"explicit_example", "corpus_attestation", "dictionary_entry"}:
+            if status == "accepted":
+                warnings.append(
+                    f"{prefix}: accepted status requires a recorded independent review decision"
+                )
 
         if (record.get("variety") == "Standard Azerbaijani"
                 and status == "out_of_scope_reference"):
