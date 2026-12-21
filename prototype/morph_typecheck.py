@@ -1,4 +1,4 @@
-"""Experimental Azerbaijani morphology candidate analyser and call resolver.
+"""Experimental Azerbaijani morphology candidate analyser and semantic resolver.
 
 This is a deliberately limited prototype, not a complete analyser/compiler.
 """
@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import unicodedata
-from itertools import permutations
+from itertools import permutations, product
 from typing import Iterable
 
 
@@ -15,7 +15,13 @@ class Binding:
     name: str
     value_type: str
     surface_stems: tuple[str, ...] = ()
-    # Stable declaration identity; defaults to the canonical registry key.
+    binding_id: str | None = None
+
+
+@dataclass(frozen=True)
+class ArgumentReference:
+    """A source argument plus an optional identity resolved by the name resolver."""
+    surface: str
     binding_id: str | None = None
 
 
@@ -24,6 +30,8 @@ class FunctionParameter:
     name: str
     value_type: str
     role: str
+    case: str | None = None
+    possessive: str | None = None
 
 
 @dataclass(frozen=True)
@@ -129,13 +137,10 @@ def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analy
                     if candidate not in found:
                         found.append(candidate)
 
-            # 0.3.1: narrow consonant-final 2SG possessive rule.
-            # Its surface suffix is identical to GEN in forms such as ev-in.
-            # Keep both analyses instead of preferring one.
+            # Narrow 0.3.1 consonant-final 2SG possessive rule.
             if (matched_stem == canonical and matched_stem
                     and matched_stem[-1] not in BACK_VOWELS | FRONT_VOWELS):
-                gen_suffix = suffixes["GEN"]
-                if normalized == matched_stem + gen_suffix:
+                if normalized == matched_stem + suffixes["GEN"]:
                     candidate = Analysis(
                         surface, canonical, "NOM", binding, matched_stem,
                         possessive="2SG", rule_id="POSS_2SG_CONSONANT_FINAL",
@@ -146,9 +151,24 @@ def analyse_identifier(surface: str, bindings: dict[str, Binding]) -> list[Analy
     return found
 
 
+def _matches_parameter(analysis: Analysis, parameter: FunctionParameter) -> bool:
+    if analysis.binding.value_type != parameter.value_type:
+        return False
+    if parameter.case is not None and analysis.case != parameter.case:
+        return False
+    if parameter.possessive is not None and analysis.possessive != parameter.possessive:
+        return False
+
+    if parameter.role == "VALUE":
+        return analysis.case == "NOM"
+    if analysis.case == "NOM":
+        return False
+    return CASE_TO_ROLE.get(analysis.case) == parameter.role
+
+
 def resolve_call(
     signature: FunctionSignature,
-    arguments: Iterable[str],
+    arguments: Iterable[str | ArgumentReference],
     bindings: dict[str, Binding],
 ) -> tuple[tuple[str, Analysis], ...]:
     args = tuple(arguments)
@@ -159,46 +179,59 @@ def resolve_call(
             f"{signature.name} expects {len(params)} arguments, received {len(args)}.",
         )
 
-    candidates = [analyse_identifier(arg, bindings) for arg in args]
-    for arg, analyses in zip(args, candidates):
-        if not analyses:
+    surfaces = [arg.surface if isinstance(arg, ArgumentReference) else arg for arg in args]
+    candidates = [analyse_identifier(surface, bindings) for surface in surfaces]
+
+    for index, (arg, analyses) in enumerate(zip(args, candidates)):
+        if isinstance(arg, ArgumentReference) and arg.binding_id is not None:
+            candidates[index] = filter_candidates_by_binding(analyses, arg.binding_id)
+        if not candidates[index]:
             raise ResolutionError(
                 "UNRESOLVED_ARGUMENT",
-                f"No registered binding/case analysis for argument: {arg}",
+                f"No analysis for argument: {surfaces[index]}",
+                [{"surface": surfaces[index],
+                  "requested_binding_id": getattr(arg, "binding_id", None)}],
             )
 
     solutions = []
     for param_order in permutations(range(len(params))):
-        assignment = []
-        valid = True
+        per_argument_matches = []
         for analyses, param_index in zip(candidates, param_order):
             parameter = params[param_index]
-            matches = [
-                a for a in analyses
-                if a.case != "NOM"
-                and a.possessive == "NONE"
-                and CASE_TO_ROLE[a.case] == parameter.role
-                and a.binding.value_type == parameter.value_type
-            ]
-            if len(matches) != 1:
-                valid = False
+            matches = [a for a in analyses if _matches_parameter(a, parameter)]
+            if not matches:
+                per_argument_matches = []
                 break
-            assignment.append((parameter.name, matches[0]))
-        if valid:
-            solutions.append(tuple(assignment))
+            per_argument_matches.append(matches)
+
+        if not per_argument_matches:
+            continue
+
+        for selected in product(*per_argument_matches):
+            assignment = tuple(
+                (params[param_index].name, analysis)
+                for param_index, analysis in zip(param_order, selected)
+            )
+            solutions.append(assignment)
 
     unique = list(dict.fromkeys(solutions))
     if not unique:
         raise ResolutionError(
-            "NO_VALID_ASSIGNMENT",
-            "Arguments do not satisfy the function's role and type signature.",
-            [{"argument": arg, "analyses": [a.__dict__ for a in found]}
-             for arg, found in zip(args, candidates)],
+            "AZMORPH_TYPE_MISMATCH",
+            "No candidate satisfies the function's binding, role, and type constraints.",
+            [{"argument": surface, "analyses": [a.__dict__ for a in found]}
+             for surface, found in zip(surfaces, candidates)],
         )
     if len(unique) > 1:
         raise ResolutionError(
-            "AMBIGUOUS_CALL",
-            "More than one complete argument-to-parameter assignment is valid.",
+            "AZMORPH_AMBIGUOUS",
+            "More than one morphological/parameter assignment remains valid.",
+            [{"parameter_assignment": [
+                {"parameter": name, "binding_id": analysis.binding_id,
+                 "case": analysis.case, "possessive": analysis.possessive,
+                 "rule_id": analysis.rule_id}
+                for name, analysis in solution
+            ]} for solution in unique],
         )
     return unique[0]
 
@@ -207,7 +240,8 @@ def demo() -> None:
     bindings = {
         "qovluq": Binding("qovluq", "Mətn", surface_stems=("qovluğ",)),
         "arxiv": Binding("arxiv", "Mətn"),
-        "ev": Binding("ev", "Mətn"),
+        "ev": Binding("ev", "Mətn", binding_id="decl:ev:001"),
+        "evin": Binding("evin", "Mətn", binding_id="decl:evin:002"),
     }
     signature = FunctionSignature(
         "köçür",
@@ -217,7 +251,7 @@ def demo() -> None:
         ),
     )
     print(resolve_call(signature, ("arxivə", "qovluqdan"), bindings))
-    print("evin:", [(a.case, a.possessive, a.rule_id)
+    print("evin:", [(a.binding_id, a.case, a.possessive)
                     for a in analyse_identifier("evin", bindings)])
 
 
