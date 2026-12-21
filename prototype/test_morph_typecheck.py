@@ -1,6 +1,8 @@
 import unittest
 import unicodedata
 
+from morph_rules import validate_rule_tables
+
 from morph_typecheck import (
     ArgumentReference, Binding, FunctionParameter, FunctionSignature, HarmonyFeatures, ResolutionError,
     analyse_identifier, canonical_identifier, filter_candidates_by_binding,
@@ -28,6 +30,10 @@ class MorphTypecheckTests(unittest.TestCase):
                 FunctionParameter("destination", "Mətn", "GOAL"),
             ),
         )
+
+
+    def test_declarative_morphology_rule_tables_validate(self):
+        validate_rule_tables()
 
     def test_back_vowel_ablative(self):
         a = analyse_identifier("qovluqdan", self.bindings)
