@@ -16,7 +16,7 @@ A nominal analysis is represented conceptually as:
 
 `Analysis = (surface, lexical_stem, number, case, possessive, rule_id, binding_id)`
 
-The Python prototype also exposes these three grammatical features together through an immutable `MorphFeatures` value object (`number`, `case`, `possessive`). The existing individual `Analysis` attributes remain available for compatibility; `Analysis.features` provides the structured view for future AST and type-system integration.
+The Python prototype also exposes these three grammatical features together through an immutable `MorphFeatures` value object (`number`, `case`, `possessive`). The existing individual `Analysis` attributes remain available for compatibility; `Analysis.features` provides the structured view for future AST and type-system integration. The value object validates concrete analyses strictly: number is `SG` or `PL`; case is `NOM`, `GEN`, `ACC`, `DAT`, `LOC`, or `ABL`; possessive is `NONE`, `1SG`, `2SG`, or `3SG`. Unlike function-parameter constraints, these fields do not accept `None`, because an analysis must state a concrete feature value.
 
 - **surface:** observed source spelling.
 - **lexical_stem:** canonical declared identifier.
