@@ -155,3 +155,17 @@ Evidence is mixed because sources describe different things:
 3. Obtain a legally usable source of attested Azerbaijani noun forms.
 4. Add only source-located items to a versioned JSONL corpus.
 5. Generate implementation tests from the reviewed corpus without treating generated tests as independent linguistic evidence.
+
+
+## 12. Source-variety correction for the first seed batch
+
+A provenance review identified an important scope issue. The work by Parisa Erfani is *Azeri Morphosyntax: The Influence of Persian on a Turkic Language* (MA thesis, Simon Fraser University, 2012). Its fieldwork was conducted with speakers in Tabriz, Iran, and the thesis explicitly studies Iranian Azeri. It must therefore **not** be treated as direct evidence for the Standard Azerbaijani variety used as the target of this protocol.
+
+Correct source register:
+- `SRC-001`: Campbell and King, *Compendium of the World's Languages*, 3rd ed. (2013), Azerbaijani entry. The preview explicitly gives `ev` → `evlər` and a summary of plural and possessive morphology (p. 154 in the preview). This is a secondary description; confirm edition pagination before formal citation.
+- `SRC-002`: Peace Corps/Azerbaijan, *A Brief Introduction to the Azerbaijani Language*. Pedagogical source for possessive paradigms and examples.
+- `SRC-003`: Parisa Erfani, *Azeri Morphosyntax: The Influence of Persian on a Turkic Language*, MA thesis, Simon Fraser University, 2012. Iranian Azeri; Tabriz fieldwork. Use only for comparative/variety-specific research, not as an in-scope Standard Azerbaijani gold example.
+- `SRC-004`: Universal Dependencies Azerbaijani documentation and Azerbaijani-TueCL treebank. Corpus evidence requiring individual sentence and variety/register review.
+- `SRC-005`: Garibova and Aliyeva, *A Grammar of Contemporary Azerbaijani*. Keep bibliographic/page details pending direct verification; do not assign it to SRC-003.
+
+**Seed-batch correction:** the records sourced from SRC-003 are retained only as comparative reference records. They are marked `variety: Iranian Azerbaijani` and `analysis_status: out_of_scope_reference`; they must be excluded from Standard Azerbaijani evaluation and from training rules for the Standard Azerbaijani core unless independently re-attested in an in-scope source. The single Campbell & King example `evlər` remains a provisional Standard Azerbaijani candidate.
