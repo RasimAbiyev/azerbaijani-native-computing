@@ -251,3 +251,74 @@ compiler semantics, and verifiable execution.
 
 Further investigation is required before any novelty claim.
 
+## Follow-up Prior-Art Review — Azedev AzLang
+**Research date:** 2026-12-21
+
+### Project identity clarification
+
+The Azedev product page links to `https://azlang.pages.dev/`, whose GitHub link identifies the repository as `https://github.com/Prestgg1/AzLang`. This is a separate project identity from `AzLangProgramingLanguage/AzLang`, examined earlier. Findings about one repository must not be attributed to the other without evidence.
+
+### Publicly documented claims
+
+The Azedev product page lists AzLang as a beta developer tool. Its product page identifies version 0.0.2 and describes the language as Azerbaijani-language, type-safe, performance-oriented, cross-platform, and implemented in Rust. These are project-page claims, not independently benchmarked results.
+
+The public documentation landing page describes Azerbaijani keywords, a strong type system, object-oriented support, and pattern matching. Its introductory example is:
+
+```text
+Çap ("Salam Dünya")
+```
+
+The homepage also displays the following syntax elements:
+
+- `növ` for an enum/type declaration in the displayed example;
+- `funksiya` for function declaration;
+- `çap` for output;
+- `gözlə` for an async/await-related feature;
+- `al` for HTTP requests;
+- `json` for JSON parsing.
+
+These examples establish that the project publicly demonstrates Azerbaijani-language keywords and constructs. They do not establish the complete grammar, parser behavior, compiler architecture, or semantic rules.
+
+### Evidence limitations
+
+The detailed documentation routes for variables, text, functions, and conditionals were not retrievable during this review. The linked GitHub repository could not be inspected through the available repository-file interface. Therefore, the following remain unverified:
+
+- lexer and parser implementation;
+- AST representation and grammar specification;
+- compiler or transpiler pipeline;
+- type-checking rules and diagnostics;
+- runtime and standard-library implementation;
+- supported target platforms and actual portability;
+- reproducible performance claims;
+- test suite, release artifacts, and installation workflow.
+
+The website describes the project as beta. Its claims about Rust-level performance, memory safety, and zero-cost abstractions should be treated as promotional statements until supported by code inspection and reproducible measurements.
+
+### Relevance to ANC / AZERLANG
+
+Azedev AzLang is direct prior art for the broad idea of an Azerbaijani-keyword programming language. Consequently, ANC must not claim novelty merely for introducing Azerbaijani keywords such as `əgər`, `funksiya`, or `çap`.
+
+A possible distinction for AZERLANG would need to be demonstrated through concrete technical properties, such as a formally specified morphology-aware grammar, explicit handling of Azerbaijani inflection and ambiguity, a reproducible compiler pipeline, or a validated natural-language-to-code interface. These are research hypotheses, not established novelty claims.
+
+### Provisional classification
+
+| Dimension | Current evidence | Confidence |
+|---|---|---|
+| Azerbaijani keywords | Public examples and documentation | High |
+| Type system | Product/documentation claim | Medium |
+| Object-oriented support | Documentation claim | Medium |
+| Pattern matching | Documentation claim | Medium |
+| Rust implementation | Product-page claim | Medium |
+| Lexer/parser/compiler internals | Not inspected | Unknown |
+| Runtime performance | No reproducible benchmark inspected | Unknown |
+| Morphology-aware parsing | No evidence found in reviewed public pages | Unknown |
+
+### Sources
+
+- Azedev product page: https://www.azedev.com/
+- AzLang public site: https://azlang.pages.dev/
+- AzLang documentation: https://azlang.pages.dev/docs
+- Linked repository: https://github.com/Prestgg1/AzLang
+
+This review is limited to publicly accessible product and documentation pages as inspected on 2026-12-21. No source-code-level conclusion is made.
+
