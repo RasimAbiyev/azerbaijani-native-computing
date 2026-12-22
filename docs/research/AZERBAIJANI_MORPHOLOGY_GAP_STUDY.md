@@ -135,3 +135,42 @@ It contains 20 manually annotated forms/constructions covering plural, possessiv
 6. Compare MorAz output with the normalized AZERLANG feature schema; report unsupported tags rather than coercing them.
 
 The seed corpus is a starting artifact, not evidence of analyzer accuracy or a novel AZERLANG feature.
+
+
+## 10. MorAz repository source audit (static; no analyzer execution)
+
+Repository inspected: https://github.com/berkeozenc/MorAz  
+Default branch: `master`; last pushed 2018-04-24 (repository metadata checked during this audit). The repository currently exposes 15 source/build files in its root. `README.md` contains only a heading, and no LICENSE file is present in the inspected repository tree. The repository metadata also reports no declared license. Therefore, source reuse or redistribution must not be assumed permissible; obtain an explicit license clarification before copying code.
+
+### Build pipeline
+
+The Makefile invokes the HFST command-line toolchain:
+
+- `hfst-lexc` compiles `words.lexc`, `ninfl.lexc`, `vinfl.lexc`, `nounPred.lexc`, `num.lexc`, and `deriv.lexc`.
+- `hfst-twolc` compiles phonological rules.
+- `hfst-compose-intersect` composes the lexical and phonological transducers.
+- `hfst-invert` creates the analysis direction from the generation transducer.
+- `hfst-fst2fst` exports optimized-lookup files.
+
+The source repository is a morphology/FST build, not the Django REST wrapper described in the paper. The repository snapshot does not include the web application or a ready-to-run Python API. A local run therefore requires an HFST installation and a compatible command-line environment. No build was run as part of this audit.
+
+### Static observations relevant to the seed corpus
+
+The lexicon `words.lexc` contains entries for `su`, `xəstə`, `kitab`, `ev`, `küçə`, `qapı`, `dost`, and `yük`. A direct search of this lexicon did not find a standalone `nə` entry. This is a lexicon observation only; it does not prove that every possible route through the complete transducer fails for that form.
+
+In `ninfl.lexc`, the general dative path contains optional `y` before the vowel-harmony archiphoneme, while the general accusative and genitive paths use optional `n`. The special examples `suyu` and `suyun` therefore need explicit analyzer testing: the inspected generic paths do not visibly encode the expected buffer-`y` alternation for the lemma `su`. Do not label these as confirmed MorAz failures until the compiled transducer is run.
+
+The same file models plural, possessive, case, instrumental, nominal predicate, and family-name morphology. `vinfl.lexc` contains extensive verbal inflection paths, including causative/passive classes, tense, person, polarity, ability, and converb/derivational transitions. The presence of these rules is not a quality or coverage evaluation.
+
+### H1 experiment readiness decision
+
+The source audit establishes that MorAz is technically reproducible in principle through HFST, but it does not yet establish that it can be built in the current Windows/WSL environment. Before running the seed corpus:
+
+1. Confirm HFST availability and version in the intended WSL environment.
+2. Clone the upstream repository without modifying it.
+3. Check whether the Makefile completes and record the first failure if not.
+4. If compilation succeeds, run a pinned batch of lexical-generation and surface-analysis queries for the seed forms.
+5. Preserve all alternative analyses and raw output; do not normalize away distinctions.
+6. Keep `suyu`, `suyun`, and `nəyi` in the targeted edge-case subset.
+
+This audit is static. No MorAz output, build success, or runtime behavior is claimed.
