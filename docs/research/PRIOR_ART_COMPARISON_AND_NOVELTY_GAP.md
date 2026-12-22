@@ -441,3 +441,38 @@ Therefore, AZERLANG's potential contribution cannot be framed simply as “a pro
 6. Update AZERLANG's design document to state explicitly which features are inspired by or differ from Kip and related prior art.
 
 **Method note:** The new entries above are based on the linked paper, conference record, ACL Anthology record, and thesis abstracts. Full-text inspection of the two theses and source-level reproduction of Kip and MorAz remain outstanding.
+
+
+## A8. Kip Source Repository Review: Paper Snapshot vs Current Main
+
+A follow-up inspection of the public Kip repositories found an important version distinction. The 2026 paper describes an implementation of approximately 16,000 lines of Haskell plus a small C wrapper for TRmorph. The current public `kip-dili/kip` main branch is instead a Rust project (Cargo package `kip`, Rust edition 2024, minimum Rust 1.92). The paper's implementation-language description must therefore be attributed to the paper's described snapshot, not presented as the current repository architecture.
+
+### Current repository features visible in source and documentation
+
+The current repository contains distinct source modules for lexer, parser, AST, morphology, type checking, runtime/engine, compiler, and JavaScript code generation. Its README documents:
+- A `kip check` command for parsing and type-checking without evaluation.
+- An interpreter/runtime and a native compilation path for x86-64 Linux.
+- Native compilation that emits Rust source and invokes `rustc`.
+- JavaScript and ES-module code generation.
+- A language server, VS Code extension, Vim plugin, and WASM playground.
+- A fixture-based integration test suite and benchmark runner.
+
+These are current repository/documentation observations, not independently executed verification in this ANC audit.
+
+### Current source-level observations
+
+- `src/lexer.rs` defines token kinds, lexical errors, source spans, comments, literals, and tokenization.
+- The inspected `is_letter` predicate uses Unicode general categories for letter classes. Word scanning accepts letters and apostrophes. This is not the same as a full Unicode XID_Start/XID_Continue identifier policy; no NFC normalization or explicit Default_Ignorable/Bidi_Control rejection was established from the inspected lexer excerpt.
+- `src/morphology.rs` documents and implements lookup over a bundled Foma 1.0-format TRmorph transducer, including analysis and generation.
+- `src/typecheck.rs` implements type inference/checking and case-aware signatures, consistent with the paper's core design.
+- `src/codegen.rs` emits JavaScript and ES modules.
+
+### Formalization repository
+
+The separate repository https://github.com/kip-dili/metatheory contains Rocq source files for syntax, static semantics, dynamic semantics, soundness, and elaboration. Its README specifies Rocq 9.0 or newer and a Makefile-based build. The existence and organization of these proof sources is source-observed; this audit did not run Rocq or independently verify the proof build.
+
+### Updated comparison implication
+
+Kip is not merely a conceptual language or a keyword-localization example. Its current public repository documents a substantial toolchain, including parser, type checker, runtime, compiler/code generators, tests, and editor integration. It is therefore an especially close comparator for AZERLANG's planned compiler pipeline and morphology-aware language design.
+
+The exact current behavior, build status, test results, and platform limitations still require reproducible execution. Do not infer successful native compilation or passing tests solely from README instructions.
