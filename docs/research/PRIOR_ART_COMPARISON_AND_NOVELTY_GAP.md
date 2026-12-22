@@ -476,3 +476,82 @@ The separate repository https://github.com/kip-dili/metatheory contains Rocq sou
 Kip is not merely a conceptual language or a keyword-localization example. Its current public repository documents a substantial toolchain, including parser, type checker, runtime, compiler/code generators, tests, and editor integration. It is therefore an especially close comparator for AZERLANG's planned compiler pipeline and morphology-aware language design.
 
 The exact current behavior, build status, test results, and platform limitations still require reproducible execution. Do not infer successful native compilation or passing tests solely from README instructions.
+
+
+## A9. Focused AZERLANG–Kip Specification Comparison (2026-12-22)
+
+This comparison uses the current ANC specification files:
+- `research/AZERLANG_SYNTAX_GRAMMAR_ARCHITECTURE.md`
+- `research/AZERLANG_MORPHOLOGY_ENGINE_ARCHITECTURE.md`
+- `research/AZERLANG_LEXER_GRAMMAR_CONSISTENCY.md`
+- `research/AZERLANG_TOKEN_SPECIFICATION_AND_TEST_ORACLE.md`
+- `research/AZERLANG_LEXICAL_MODEL.md`
+
+It also uses source files from the current public Kip repository, including `src/lexer.rs`, `src/morphology.rs`, `src/names.rs`, `src/parser/types.rs`, `src/typecheck.rs`, `src/ast.rs`, and `src/case_order.rs`. This is a static source/specification comparison; neither project's full compiler pipeline was executed as part of this comparison.
+
+### Feature-by-feature matrix
+
+| Dimension | Kip current repository | AZERLANG current specification | Assessment |
+|---|---|---|---|
+| Primary syntax model | Turkish natural-language-like grammatical syntax | Conventional programming-language grammar with Azerbaijani keywords, braces, semicolons, explicit operators | Materially different current surface design |
+| Morphology in ordinary lexing | Lexer emits words/literals; later name resolver consults TRmorph | Lexer emits ordinary identifiers; morphology is not called during ordinary lexing | Similar boundary principle |
+| Morphology provider | Bundled TRmorph Foma-format transducer; analysis and generation | Provider-neutral interface proposed; provider and implementation not selected | AZERLANG is at design stage; Kip has an implemented provider |
+| Ambiguous analyses | Name resolver retains candidate analyses and uses lexical scope/context; type checking and case compatibility participate in resolution | Specification requires zero/one/multiple analyses and forbids arbitrary first-result selection; no parser/type constraint implementation | Conceptually aligned; Kip is more implemented |
+| Grammatical case | Case is represented in AST/type annotations and used for argument matching/order | No case-bearing grammar production or semantic rule is currently specified in the conventional EBNF | No current AZERLANG feature to compare as implemented |
+| Flexible argument order | Supported where case/type information determines argument-to-parameter mapping | Function calls use ordinary positional argument lists | Not present in AZERLANG baseline |
+| Mood/effect distinction | Turkish infinitive/imperative and converb constructions participate in pure/effectful syntax and typing | No effect system or morphology-based effect syntax specified | Not present in AZERLANG baseline |
+| Parser | Dedicated parser modules; grammar uses Turkish sentence-like constructions | Preliminary token-oriented EBNF; parser not implemented | Kip is substantially ahead in implementation |
+| Type system | Static type inference/checking, function types, overloads and case-aware constraints | Type expressions sketched; type-system rules not specified or implemented | AZERLANG design incomplete |
+| Unicode identifiers | Lexer accepts Unicode general-category letters and apostrophes; inspected excerpt does not establish XID/NFC/security policy | XID_Start/XID_Continue, NFC, pinned Unicode 15.1.0, Default_Ignorable and Bidi_Control exclusions specified and identifier module/tests exist | Potential concrete engineering difference; end-to-end lexer integration still absent |
+| Compiler/runtime | Current README documents interpreter, x86-64 Linux native compiler via generated Rust, JS codegen and runtime | Compiler/runtime not implemented | Kip is substantially ahead in implementation |
+| Diagnostics/tooling | Stable diagnostic codes, JSON check output, LSP/editor integrations documented | Lexical diagnostic codes and source spans proposed; no parser/compiler diagnostics or IDE tooling implemented | Kip is substantially ahead in implementation |
+| Formal metatheory | Separate Rocq repository contains core syntax/semantics/soundness/elaboration proofs; build not independently run here | No formal semantics or mechanized proofs | No AZERLANG counterpart currently |
+| Test evidence | Fixture-based tests documented; not executed in this audit | Human-reviewed grammar/token corpora and 27 Unicode identifier tests reported; no lexer/parser implementation to test | Test categories are not directly equivalent |
+
+### A9.1 Key distinction: current AZERLANG is not yet morphology-aware
+
+The current AZERLANG EBNF specifies conventional syntax:
+- `funksiya name(parameter: Type) -> Type { ... }`
+- `əgər (condition) { ... } əks halda { ... }`
+- `dövr (identifier içində start..end) { ... }`
+- Calls use parenthesized comma-separated argument lists.
+- Logical operators are the words `və`, `və ya`, and unary `deyil`.
+
+No current production uses Azerbaijani case suffixes to assign argument roles, reorder arguments, or resolve overloaded calls. No mood/converb construction specifies purity or effects. The morphology document proposes a future provider interface and grammar-authorized analysis points, but explicitly leaves morphology-aware syntax undecided.
+
+Therefore it would be inaccurate to describe the current AZERLANG grammar as a morphology-aware programming language. It is presently a conventional Azerbaijani-keyword syntax proposal with a possible future morphology-aware extension.
+
+### A9.2 Where AZERLANG has a real design choice
+
+The current provisional direction is a conventional semantic core with an optional, tightly scoped morphology-aware surface layer. This is not yet a demonstrated differentiator: Kip already demonstrates morphology-aware syntax and type-directed disambiguation. The design decision must be based on a specifically Azerbaijani linguistic requirement, not on the general appeal of suffix-based syntax.
+
+The current documents do not yet identify a concrete Azerbaijani phenomenon that:
+1. is linguistically validated for the intended Azerbaijani variety;
+2. is not already covered by Kip's Turkish-oriented analysis or can be shown to behave materially differently;
+3. maps to a precise programming-language construct;
+4. can be elaborated into the same well-defined core AST and typing rules; and
+5. produces a measurable improvement over conventional syntax.
+
+No such differentiating feature should be invented or added to the grammar until these conditions are investigated.
+
+### A9.3 Important implementation asymmetry
+
+Kip currently has source code for morphology lookup, candidate name resolution, case-aware type checking, and argument ordering. AZERLANG currently has a provider-neutral architecture proposal and a conventional grammar sketch, but no morphology provider, parser, type checker, or compiler.
+
+The fact that AZERLANG's proposed Unicode identifier policy is stricter in the inspected areas is a possible engineering distinction, but it does not offset the implementation gap or establish language-level novelty. It must be integrated into the actual lexer and tested end-to-end before claiming compiler behavior.
+
+## A10. Updated Decision and Next Research Gate
+
+**Decision: retain the conventional grammar as the only defined baseline. Do not add Kip-like case-driven argument ordering or mood/effect syntax at this stage.**
+
+Before authorizing morphology-aware syntax design, complete a focused Azerbaijani linguistic gap study:
+1. Select the intended language variety explicitly (the project currently targets standard Azerbaijani; the precise variety/scope should be written into the language specification).
+2. Ask an Azerbaijani linguist or qualified native-speaker reviewer to validate candidate case, possessive, person, mood, and converb phenomena and their ambiguity.
+3. For each candidate, document the exact surface forms, analyses, contexts, and counterexamples.
+4. Compare each candidate directly against Kip's current grammar and source-level resolution pipeline.
+5. Reject candidates whose only difference is replacing Turkish suffix spellings with Azerbaijani equivalents.
+6. Keep the conventional form as the control condition and define an experiment before adding an alternative form.
+
+**Implementation gate:** continue lexical specification and token-oracle review, but do not start the lexer until the remaining literal/comment/recovery decisions and corpus annotations are reconciled. Do not begin parser or type-system implementation on the assumption that morphology integration will later be straightforward.
+
+**Current novelty conclusion:** the general morphology-aware programming-language idea is established prior art (Kip, 2026). A distinct Azerbaijani-specific contribution remains possible but has not yet been identified or demonstrated.
