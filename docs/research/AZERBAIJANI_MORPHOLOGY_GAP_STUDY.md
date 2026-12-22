@@ -105,3 +105,33 @@ The strongest immediate research task is to build a small, source-cited Azerbaij
 - No MorAz or Kip executable was run for this note.
 - No Azerbaijani native-speaker or linguist validation was conducted.
 - No language-level novelty or superiority claim is established.
+
+
+## 9. MorAz evidence update and initial corpus
+
+The MorAz paper provides more concrete evidence than a generic statement that Azerbaijani is agglutinative:
+
+- It models nominal and verbal inflection, nominal predicates, and derivation as separate FST components.
+- Its two-level design separates morphotactics from phonological realization.
+- Its abstract archiphonemes encode front/back and rounding harmony, consonant alternations, and an ablative allomorph.
+- It explicitly models epenthetic y, n, ş, and s in morphological context.
+- It reports 23.92% unanalyzed tokens in a 10,890-distinct-word BBC Azerbaijani test set after excluding capitalized tokens and punctuation; analyzed words had an average of 1.96 analyses.
+- Its paper describes a manually curated lexicon and notes that coverage/configuration remained ongoing.
+
+These results matter for AZERLANG in two ways. First, an Azerbaijani morphological analyzer already exists, so building an FST analyzer is not itself novel. Second, a compiler cannot treat analyzer output as complete or unambiguous: the published evaluation reports both unknown words and multiple readings. See Özenc et al. (2018), especially Sections 3–5: https://aclanthology.org/D18-2005/
+
+A source-cited seed dataset has now been added at:
+`benchmarks/azerlang/morphology_gap_seed_v0.1.json`
+
+It contains 20 manually annotated forms/constructions covering plural, possessive, case, suffix chains, derivation, special forms such as `suyu` and `nəyi`, genitive-possessive phrases, and a nominal predicate example. It is explicitly labelled a research seed, not a gold standard. No analyzer was run to generate these annotations. Several cases are deliberately marked as requiring contextual or analyzer validation.
+
+### Updated immediate experiment
+
+1. Verify every seed annotation against the cited source and exact page/section.
+2. Obtain a reproducible local MorAz checkout and inspect its license/dependencies before using it.
+3. Run the 20 forms through MorAz locally, recording all outputs, version/commit, and environment; do not use an unpinned remote service as a benchmark dependency.
+4. Have a qualified Azerbaijani reviewer check the segmentation and grammatical labels.
+5. Add contrastive ambiguous contexts only after the single-word analyses are validated.
+6. Compare MorAz output with the normalized AZERLANG feature schema; report unsupported tags rather than coercing them.
+
+The seed corpus is a starting artifact, not evidence of analyzer accuracy or a novel AZERLANG feature.
