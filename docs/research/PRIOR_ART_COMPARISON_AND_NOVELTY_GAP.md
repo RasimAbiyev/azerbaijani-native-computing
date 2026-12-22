@@ -317,3 +317,127 @@ The ANC artifact paths above are recorded from the project work context and shou
 - No novelty, priority, security, performance, or correctness claim is established by this document.
 
 **Next review requirement:** Update this document only when new sources, reproducible tests, or verified implementation changes materially alter the comparison.
+
+
+---
+
+# Research Addendum — 2026-12-22
+
+This addendum records additional literature and project evidence identified after the initial comparison matrix. It materially changes the assessment of the proposed morphology-related differentiation of AZERLANG.
+
+## A1. Kip: Direct Prior Art for Morphology-Aware Programming
+
+**Project:** https://github.com/kip-dili/kip  
+**Paper:** Joomy Korkut, Alperen Keles, and Onur Akdemir, *Morphosyntactic Programming: Case, Mood, and Type-Directed Disambiguation for Turkish-Like Syntax* (2026).  
+**Preprint:** https://joomy.korkutblech.com/papers/kip.pdf  
+**HATRA 2026 program:** https://conf.researchr.org/details/splash-issta-2026/hatra-2026-papers/3/Morphosyntactic-Programming-Case-Mood-and-Type-Directed-Disambiguation-for-Turkish
+
+### Verified design characteristics
+
+The paper describes Kip as a statically typed functional programming language whose surface syntax is Turkish and whose type checking is guided by Turkish morphology. Specifically:
+
+- Grammatical case suffixes help identify the parameter role of each argument.
+- Arguments may be supplied in different orders when case markings identify their roles unambiguously.
+- Morphological ambiguity is retained after parsing and resolved using scope, case-role compatibility, and type constraints.
+- Noun-phrase and infinitival/imperative syntax distinguishes pure definitions from effectful computations.
+- The paper describes a Rocq mechanization covering core calculus properties and algorithmic overload elaboration.
+
+The paper reports an implementation of approximately 16,000 lines of Haskell, with a small C wrapper for morphological analysis. Parsing uses Megaparsec; morphology is supplied by TRmorph through Foma. The paper explicitly notes that the formalization is narrower than the complete implementation and does not establish one end-to-end theorem from raw source programs to fully resolved core terms.
+
+The HATRA 2026 program lists the work as an accepted paper/talk. The preprint metadata includes a PACMPL-style citation placeholder; this addendum does not independently assert a final journal/volume/issue publication.
+
+### Consequence for AZERLANG
+
+The broad hypothesis that integrating Turkic morphology into programming-language syntax or type checking is itself a new contribution is not tenable. Kip is direct prior art for that general idea.
+
+AZERLANG must not claim novelty for:
+- Turkish/Turkic case suffixes influencing argument-role assignment in general.
+- Morphological ambiguity being deferred from parsing to type-directed elaboration in general.
+- Grammatical mood or sentence form being used to distinguish pure and effectful computations in general.
+- A morphology-aware programming language as a general concept.
+
+Potential research questions remain, but they must be narrower and explicitly compared with Kip. For example:
+- Which Azerbaijani-specific morphophonological or grammatical phenomena are not represented by Kip's Turkish-oriented design?
+- Does AZERLANG adopt a fundamentally different formal semantics, or merely substitute Azerbaijani surface forms?
+- Is there a demonstrable advantage in a language-specific compiler, diagnostics, identifier policy, or language tooling?
+- Can an Azerbaijani grammar and morphology model be integrated with a reproducible compiler pipeline and evaluated against a defined task suite?
+
+A mere translation of Kip's syntax from Turkish to Azerbaijani would not establish a strong novelty claim.
+
+## A2. Azerbaijani Morphology Infrastructure: MorAz
+
+**Paper:** Berke Özenç, Razieh Ehsani, and Ercan Solak, *MorAz: an Open-source Morphological Analyzer for Azerbaijani Turkish* (EMNLP 2018).  
+**ACL Anthology:** https://aclanthology.org/D18-2005/  
+**DOI:** https://doi.org/10.18653/v1/D18-2005
+
+MorAz is a two-level Azerbaijani Turkish morphological analyzer based on Helsinki finite-state transducers, exposed through a web interface and REST service. It is NLP infrastructure, not a programming language or compiler.
+
+### Consequence for AZERLANG
+
+Azerbaijani morphological analysis is existing prior art. AZERLANG should not imply that it invents Azerbaijani morphological parsing. If a morphological analyzer is needed, the project should evaluate whether MorAz or another maintained analyzer can be reused, adapted, or serve as a baseline. The compiler-specific contribution would need to be in the language semantics, elaboration rules, diagnostics, or verified integration—not in claiming the existence of Azerbaijani morphology analysis.
+
+## A3. Generic Syntactic Parser for Turkic Languages (2011)
+
+**Thesis:** Harun Reşit Zafer, *A generic syntactic parser for Turkic languages*, Fatih University, 2011.  
+**Record:** https://tezara.org/theses/290261
+
+The thesis abstract describes a generic parser based on context-free grammar rules, morphological analysis, and validation rules. It reports implementation for Turkish and adaptation to Turkmen through language-specific files and changes.
+
+This is relevant prior art for configurable Turkic-language syntactic parsing. It is not, based on the available abstract, a general-purpose programming language compiler.
+
+### Consequence for AZERLANG
+
+A language-specific grammar/parser combined with a morphological analyzer is not a novel architecture by itself. AZERLANG's claim, if any, must concern the formal mapping from Azerbaijani linguistic structures to programming-language constructs and their static/runtime semantics.
+
+## A4. Turkish Natural-Language-to-Python Code Generation (2024)
+
+**Thesis:** Ayşegül Hatipoğlu, *Türkçe doğal dil metinlerinden Python programlama dili kodu üretilmesi* (2024), Bursa Technical University, thesis record no. 849557.  
+**Record:** https://tezara.org/theses/849557
+
+The abstract describes a Transformer-based system trained on Turkish natural-language requests to generate Python code. This is natural-language-to-code generation, not an independently specified Turkish programming language with its own compiler and runtime.
+
+### Consequence for AZERLANG
+
+Natural-language interfaces that generate code in an existing language are a related but distinct category. The prior-art review must keep separate:
+1. A native programming language with its own grammar and semantics.
+2. A localized syntax layer that translates to an existing language.
+3. A natural-language-to-code generation model.
+4. A morphological analyzer or natural-language parser.
+
+These categories overlap in user experience but differ substantially in technical contribution.
+
+## A5. Updated Prior-Art Classification
+
+| Work | Year | Main contribution | Category | Direct relevance |
+|---|---:|---|---|---|
+| Kip / Morphosyntactic Programming | 2026 | Turkish morphology in typed programming-language elaboration; case-based argument roles; mood/effect syntax; Rocq mechanization | Morphology-aware programming language | Very high |
+| MorAz | 2018 | Azerbaijani Turkish two-level morphological analyzer | Morphological NLP infrastructure | High |
+| Generic syntactic parser for Turkic languages | 2011 | CFG + morphological analysis + validation for Turkic-language parsing | Natural-language parser | Medium |
+| Turkish natural-language-to-Python thesis | 2024 | Transformer-based Turkish request to Python code generation | NL-to-code generation | Medium |
+| FEYZ | Repository audit | Turkish-keyword interpreter/compiler-like language implementation | Localized programming language | High |
+| Sigun | Repository audit | Turkish-language Java evaluator with lexer/parser | Localized programming language | High |
+| Kavun | Repository audit | Turkish-syntax Python-backed interpreter | Localized scripting language | High |
+| AzLang | Repository audit | Azerbaijani-oriented language implementation with compiler/interpreter history | Localized programming language | High |
+
+## A6. Revised Novelty Assessment
+
+**Status remains: Undetermined. The morphology-integration hypothesis is substantially narrowed.**
+
+The available evidence now establishes:
+- Turkish morphology can participate directly in programming-language type checking and elaboration (Kip, 2026).
+- Azerbaijani Turkish morphological analysis has published prior art (MorAz, 2018).
+- Generic Turkic-language syntactic parsing using morphology and CFG rules has prior art (Zafer, 2011).
+- Turkish natural-language requests have been used to generate Python code (Hatipoğlu, 2024).
+
+Therefore, AZERLANG's potential contribution cannot be framed simply as “a programming language based on Azerbaijani morphology.” A credible differentiation claim would require a specific, demonstrably distinct design or implementation, such as an Azerbaijani-specific semantic system, a rigorously evaluated compiler integration, or a verified toolchain with properties not provided by the closest prior art.
+
+## A7. Immediate Research Tasks
+
+1. Compare Kip's formal grammar, morphology pipeline, type-directed elaboration, and effect discipline against AZERLANG's current syntax and specifications.
+2. Inspect Kip's source and mechanized metatheory repositories; distinguish implemented behavior from paper-level formalization.
+3. Inspect MorAz's available code, license, maintenance status, coverage, and API before considering reuse.
+4. Obtain and inspect the full text of the 2011 and 2024 theses where accessible; do not infer implementation details from abstracts alone.
+5. Search Azerbaijani-language theses and publications specifically for native language implementations, localized compilers, and morphology-aware syntax.
+6. Update AZERLANG's design document to state explicitly which features are inspired by or differ from Kip and related prior art.
+
+**Method note:** The new entries above are based on the linked paper, conference record, ACL Anthology record, and thesis abstracts. Full-text inspection of the two theses and source-level reproduction of Kip and MorAz remain outstanding.
