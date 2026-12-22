@@ -1,0 +1,393 @@
+{
+  "corpus_id": "az_morph_gap_v0.1",
+  "language_scope": "Standard Azerbaijani, North Azerbaijani Latin orthography",
+  "status": "research_seed_not_gold",
+  "purpose": "Source-cited seed cases for comparing Azerbaijani morphological analyses and future AZERLANG grammar hypotheses.",
+  "constraints": [
+    "No MorAz executable/API result is asserted by this dataset.",
+    "Expected analyses are manually normalized hypotheses from cited grammar examples.",
+    "Ambiguous cases must preserve multiple readings; never select the first analyzer output.",
+    "Surface forms and source spellings are preserved exactly as cited.",
+    "The dataset is not sufficient for training or reporting analyzer accuracy."
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "citation": "Özenc, Ehsani & Solak (2018), MorAz",
+      "url": "https://aclanthology.org/D18-2005/",
+      "evidence": "Two-level FST, multiple analyses, nominal/verb morphology, archiphonemes, epenthesis, coverage statistics."
+    },
+    {
+      "id": "S2",
+      "citation": "Garibova & Aliyeva (2024), A Grammar of Contemporary Azerbaijani, Appendix 1",
+      "url": "https://www.academia.edu/129901902/JALA_GARIBOVA_and_SABINA_ALIYEVA_2024_A_GRAMMAR_OF_CONTEMPORARY_AZERBAIJANI",
+      "evidence": "Nominal inflection, case markers, possessive markers, examples including su/nə special forms."
+    },
+    {
+      "id": "S3",
+      "citation": "University of Texas Azerbaijani course materials",
+      "url": "https://minio.la.utexas.edu/webeditor-files/slavic/pdf/azeri.pdf",
+      "evidence": "Plural, possessive and case suffix combinations; kitablarımda example."
+    },
+    {
+      "id": "S4",
+      "citation": "Azerbaijani Elementary, Öztopçu, Unit 3",
+      "url": "https://www.theswissbay.ch/pdf/Books/Linguistics/Mega%20linguistics%20pack/Turkic/Azerbaijani%2C%20Elementary%20%28%C3%96ztop%C3%A7u%29.pdf",
+      "evidence": "Genitive possessor + possessive suffix constructions and possessive paradigms."
+    }
+  ],
+  "cases": [
+    {
+      "id": "AZM-001",
+      "surface": "kitablarımda",
+      "source": "S3",
+      "kind": "nominal_chain",
+      "segmentation": [
+        "kitab",
+        "lar",
+        "ım",
+        "da"
+      ],
+      "expected": {
+        "lemma": "kitab",
+        "pos": "NOUN",
+        "number": "PL",
+        "possession": "POSS.1SG",
+        "case": "LOC"
+      },
+      "ambiguity": "none_expected_in_this_context",
+      "note": "Plural + first-person possessive + locative; explicit example in source."
+    },
+    {
+      "id": "AZM-002",
+      "surface": "xəstəlikdən",
+      "source": "S1",
+      "kind": "derivation_plus_case",
+      "segmentation": [
+        "xəstə",
+        "lik",
+        "dən"
+      ],
+      "expected": {
+        "lemma": "xəstə",
+        "pos": "NOUN",
+        "derivation": "STATE_NOUN",
+        "case": "ABL"
+      },
+      "ambiguity": "source_shows_one_nominal_analysis",
+      "note": "MorAz paper presents this as xəstə<NOM><State><NOM><Num:Sg><Poss:No><Case:Abl>."
+    },
+    {
+      "id": "AZM-003",
+      "surface": "kitabım",
+      "source": "S2",
+      "kind": "possessive",
+      "segmentation": [
+        "kitab",
+        "ım"
+      ],
+      "expected": {
+        "lemma": "kitab",
+        "pos": "NOUN",
+        "possession": "POSS.1SG",
+        "number": "SG"
+      },
+      "ambiguity": "not_assessed"
+    },
+    {
+      "id": "AZM-004",
+      "surface": "evim",
+      "source": "S2",
+      "kind": "possessive",
+      "segmentation": [
+        "ev",
+        "im"
+      ],
+      "expected": {
+        "lemma": "ev",
+        "pos": "NOUN",
+        "possession": "POSS.1SG",
+        "number": "SG"
+      },
+      "ambiguity": "not_assessed"
+    },
+    {
+      "id": "AZM-005",
+      "surface": "dostum",
+      "source": "S2",
+      "kind": "possessive",
+      "segmentation": [
+        "dost",
+        "um"
+      ],
+      "expected": {
+        "lemma": "dost",
+        "pos": "NOUN",
+        "possession": "POSS.1SG",
+        "number": "SG"
+      },
+      "ambiguity": "not_assessed"
+    },
+    {
+      "id": "AZM-006",
+      "surface": "yüklərim",
+      "source": "S2",
+      "kind": "plural_possessive",
+      "segmentation": [
+        "yük",
+        "lər",
+        "im"
+      ],
+      "expected": {
+        "lemma": "yük",
+        "pos": "NOUN",
+        "number": "PL",
+        "possession": "POSS.1SG"
+      },
+      "ambiguity": "not_assessed"
+    },
+    {
+      "id": "AZM-007",
+      "surface": "suyun",
+      "source": "S2",
+      "kind": "lexical_allomorph",
+      "segmentation": [
+        "su",
+        "yun"
+      ],
+      "expected": {
+        "lemma": "su",
+        "pos": "NOUN",
+        "case": "GEN"
+      },
+      "ambiguity": "not_assessed",
+      "note": "Source explicitly identifies a special genitive form for su."
+    },
+    {
+      "id": "AZM-008",
+      "surface": "suyu",
+      "source": "S2",
+      "kind": "lexical_allomorph",
+      "segmentation": [
+        "su",
+        "yu"
+      ],
+      "expected_candidates": [
+        {
+          "lemma": "su",
+          "pos": "NOUN",
+          "case": "ACC"
+        }
+      ],
+      "ambiguity": "requires analyzer/context check",
+      "note": "Source lists suyu as accusative; other possible lexical/contextual readings must be checked, not assumed."
+    },
+    {
+      "id": "AZM-009",
+      "surface": "nəyi",
+      "source": "S2",
+      "kind": "lexical_allomorph",
+      "segmentation": [
+        "nə",
+        "yi"
+      ],
+      "expected_candidates": [
+        {
+          "lemma": "nə",
+          "pos": "PRON",
+          "case": "ACC"
+        }
+      ],
+      "ambiguity": "requires analyzer/context check"
+    },
+    {
+      "id": "AZM-010",
+      "surface": "evin",
+      "source": "S4",
+      "kind": "genitive",
+      "segmentation": [
+        "ev",
+        "in"
+      ],
+      "expected": {
+        "lemma": "ev",
+        "pos": "NOUN",
+        "case": "GEN"
+      },
+      "ambiguity": "not_assessed"
+    },
+    {
+      "id": "AZM-011",
+      "surface": "qapısı",
+      "source": "S4",
+      "kind": "possessive",
+      "segmentation": [
+        "qapı",
+        "sı"
+      ],
+      "expected": {
+        "lemma": "qapı",
+        "pos": "NOUN",
+        "possession": "POSS.3SG"
+      },
+      "ambiguity": "not_assessed"
+    },
+    {
+      "id": "AZM-012",
+      "surface": "evin qapısı",
+      "source": "S4",
+      "kind": "genitive_possessive_construction",
+      "segmentation": [
+        [
+          "ev",
+          "in"
+        ],
+        [
+          "qapı",
+          "sı"
+        ]
+      ],
+      "expected": {
+        "relation": "GENITIVE_POSSESSOR + POSSESSED_NOUN_POSS3SG"
+      },
+      "ambiguity": "syntactic_relation_requires_phrase_context"
+    },
+    {
+      "id": "AZM-013",
+      "surface": "mənim kitabım",
+      "source": "S4",
+      "kind": "genitive_possessive_construction",
+      "segmentation": [
+        [
+          "mən",
+          "im"
+        ],
+        [
+          "kitab",
+          "ım"
+        ]
+      ],
+      "expected": {
+        "relation": "GENITIVE_PRONOUN + POSSESSED_NOUN_POSS1SG"
+      },
+      "ambiguity": "syntactic_relation_requires_phrase_context"
+    },
+    {
+      "id": "AZM-014",
+      "surface": "evdə",
+      "source": "S2",
+      "kind": "case",
+      "segmentation": [
+        "ev",
+        "də"
+      ],
+      "expected": {
+        "lemma": "ev",
+        "pos": "NOUN",
+        "case": "LOC"
+      },
+      "ambiguity": "not_assessed"
+    },
+    {
+      "id": "AZM-015",
+      "surface": "evdən",
+      "source": "S2",
+      "kind": "case",
+      "segmentation": [
+        "ev",
+        "dən"
+      ],
+      "expected": {
+        "lemma": "ev",
+        "pos": "NOUN",
+        "case": "ABL"
+      },
+      "ambiguity": "not_assessed"
+    },
+    {
+      "id": "AZM-016",
+      "surface": "küçəyə",
+      "source": "S2",
+      "kind": "case_with_buffer",
+      "segmentation": [
+        "küçə",
+        "yə"
+      ],
+      "expected": {
+        "lemma": "küçə",
+        "pos": "NOUN",
+        "case": "DAT"
+      },
+      "ambiguity": "not_assessed"
+    },
+    {
+      "id": "AZM-017",
+      "surface": "qapıya",
+      "source": "S2",
+      "kind": "case_with_buffer",
+      "segmentation": [
+        "qapı",
+        "ya"
+      ],
+      "expected": {
+        "lemma": "qapı",
+        "pos": "NOUN",
+        "case": "DAT"
+      },
+      "ambiguity": "not_assessed"
+    },
+    {
+      "id": "AZM-018",
+      "surface": "evlər",
+      "source": "S2",
+      "kind": "plural",
+      "segmentation": [
+        "ev",
+        "lər"
+      ],
+      "expected": {
+        "lemma": "ev",
+        "pos": "NOUN",
+        "number": "PL"
+      },
+      "ambiguity": "not_assessed"
+    },
+    {
+      "id": "AZM-019",
+      "surface": "kitablar",
+      "source": "S3",
+      "kind": "plural",
+      "segmentation": [
+        "kitab",
+        "lar"
+      ],
+      "expected": {
+        "lemma": "kitab",
+        "pos": "NOUN",
+        "number": "PL"
+      },
+      "ambiguity": "not_assessed"
+    },
+    {
+      "id": "AZM-020",
+      "surface": "evdedir",
+      "source": "S1",
+      "kind": "locative_plus_predicate",
+      "segmentation": [
+        "ev",
+        "də",
+        "dir"
+      ],
+      "expected_candidates": [
+        {
+          "lemma": "ev",
+          "pos": "NOUN",
+          "case": "LOC",
+          "predicate": true,
+          "person": "3SG"
+        }
+      ],
+      "ambiguity": "paper shows locative nominal predicate analysis; exact tag mapping requires MorAz schema"
+    }
+  ]
+}
